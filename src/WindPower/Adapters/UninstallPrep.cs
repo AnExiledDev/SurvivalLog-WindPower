@@ -92,7 +92,7 @@ internal static class UninstallPrep
             item._ItemConfigId_k__BackingField = stock;
 
             var delta = items.GetItemActualWeight(item) - before;
-            var owner = item._OwnerId_k__BackingField;
+            var owner = item._ownerId;
 
             if (delta != 0) items.UpdateOwnerBagWeight(owner, delta, stock, item._ItemCount_k__BackingField);
 

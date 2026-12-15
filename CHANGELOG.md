@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.12
+
+- Fixed: UninstallPrep stopped working on Survival Log 1.1.22650.
+- Made for Survival Log 1.1.22650.
+
 ## 0.9.11
 
 - Small speed up: the mod no longer checks the turbine recipes every few seconds. It checks them only when the game shows or unlocks a recipe, or loads a save.
