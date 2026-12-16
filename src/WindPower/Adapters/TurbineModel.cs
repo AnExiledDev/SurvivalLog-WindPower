@@ -49,7 +49,7 @@ internal static class TurbineModel
 
         _log = log;
 
-        hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadPrefabWithFallback", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
+        hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadGameObject", new[] { typeof(string) }, postfix: nameof(FindRotor), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadGameObject", new[] { typeof(string), typeof(GameObject), typeof(bool) }, postfix: nameof(FindRotorParented), consequence: ifMissed);

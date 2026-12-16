@@ -17,7 +17,7 @@ namespace WindPower;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.9.12";
+    private const string Version = "0.9.13";
 
     public override void Load()
     {
