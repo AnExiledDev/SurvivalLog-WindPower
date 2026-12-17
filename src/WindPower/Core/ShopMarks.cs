@@ -33,4 +33,16 @@ public static class ShopMarks
 
         return Unlocks.NewStock(count, before, listed);
     }
+
+    /// <summary>
+    /// The setting to remember after <see cref="Count"/>. Usually the setting itself, but when the shop has sold more
+    /// than the setting now allows (a turbine turned off sets it to 0), it remembers what was sold, so turning the
+    /// turbine back on doesn't restock the ones already bought.
+    /// </summary>
+    public static int Applied(int? current, int? applied, int listed)
+    {
+        var setting = Math.Max(0, listed);
+
+        return current is int count && applied is int before ? Math.Max(setting, before - count) : setting;
+    }
 }

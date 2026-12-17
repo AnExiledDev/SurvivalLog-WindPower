@@ -154,9 +154,11 @@ internal static class ShopStock
                 isChanged = true;
             }
 
-            if (applied != Math.Max(0, listed))
+            var remembered = ShopMarks.Applied(current, applied, listed);
+
+            if (applied != remembered)
             {
-                stock[mark] = ShopMarks.Encode(listed);
+                stock[mark] = ShopMarks.Encode(remembered);
                 isChanged = true;
             }
         }

@@ -34,10 +34,10 @@ public sealed class Plugin : BasePlugin
 
         var useGameWind = Config.Bind("Wind", "UseGameWind", true,
             "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.\n" +
-            "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，阴天 50%，下雨和较轻的寒潮 75%，「重度寒潮」和暴雨 100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。");
+            "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，「阴天」50%，下雨和较轻的寒潮 75%，「重度寒潮」和「暴雨」100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。");
         var terrace = Config.Bind("Wind", "TerraceBonus", 0, new ConfigDescription(
             $"How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to {WindOutput.MostTerracePercent}.\n" +
-            $"风机装在二楼露台时多发多少电，按百分比计。0 表示露台和院子一样。最多 {WindOutput.MostTerracePercent}。",
+            $"风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 {WindOutput.MostTerracePercent}。",
             new AcceptableValueRange<int>(0, WindOutput.MostTerracePercent)));
 
         LiveSettings.Watch(useGameWind, isOn => WindSettings.UseGameWind = isOn);
@@ -105,7 +105,7 @@ public sealed class Plugin : BasePlugin
             var index = i;
             var weather = WeatherWinds.All[i];
             var (note, chineseNote) = i == WeatherWinds.SmogIndex
-                ? (" While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some wind.", "此项为 0 时，Power Manager 的「SmogOutput」设置可以让「大雾霾天」有些风。")
+                ? (" While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some of Clear's wind.", "此项为 0 时，Power Manager 的「SmogOutput」设置可以让「大雾霾天」有一部分「Clear」的风力。")
                 : i == WeatherWinds.UnknownIndex
                     ? (" Any weather a game update adds uses this too.", "游戏更新新增的天气也使用此项。")
                     : ("", "");

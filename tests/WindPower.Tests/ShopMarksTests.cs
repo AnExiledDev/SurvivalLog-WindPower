@@ -41,6 +41,26 @@ public class ShopMarksTests
         Assert.Null(ShopMarks.Count(current: null, applied: null, listed: 0));
     }
 
+    [Fact]
+    public void TurningATurbineOffAndOnDoesNotRestockWhatWasBought()
+    {
+        // The shop took 2 and the player bought one. Turning the turbine off sets the stock to 0.
+        var off = ShopMarks.Count(current: 1, applied: 2, listed: 0);
+        var remembered = ShopMarks.Applied(current: 1, applied: 2, listed: 0);
+        Assert.Equal(0, off);
+
+        // Turned back on at 2: one left, the same as before it was turned off.
+        Assert.Equal(1, ShopMarks.Count(current: off, applied: remembered, listed: 2));
+    }
+
+    [Fact]
+    public void AnOrdinarySettingChangeRemembersTheSetting()
+    {
+        Assert.Equal(4, ShopMarks.Applied(current: 1, applied: 2, listed: 4));
+        Assert.Equal(3, ShopMarks.Applied(current: null, applied: null, listed: 3));
+        Assert.Equal(0, ShopMarks.Applied(current: null, applied: null, listed: -1));
+    }
+
     // The game's sell-out event changes every count above 0, so a mark must never be one.
     [Theory]
     [InlineData(0)]

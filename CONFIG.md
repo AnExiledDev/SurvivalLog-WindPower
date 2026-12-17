@@ -9,7 +9,7 @@ Each turbine has its own section, `[SmallTurbine]`, `[MediumTurbine]` and `[Larg
 | Setting | Small default | Medium default | Large default | What it does |
 | --- | --- | --- | --- | --- |
 | `Enabled` | `false` | `false` | `true` | Whether the turbine can be crafted and bought. The Small and Medium start off because the game now has its own Small and Medium Wind Generators. When off, the turbine's recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working. |
-| `RatedPower` | `10` | `20` | `40` | The power the turbine makes on average in full wind (100%, the wind in Severe Cold), before `Variation` moves it up and down. Calmer weather gives a share of it: none on clear days or in Heavy Smog, half when it's cloudy, three quarters in rain. The Small and Medium defaults are what the game's Small and Medium Wind Generators make. Any value from `1` to `200`. |
+| `RatedPower` | `10` | `20` | `40` | The power the turbine makes on average in full wind (100%, the wind in Severe Cold), before `Variation` moves it up and down. While `UseGameWind` is on, calmer weather gives a share of it: none on clear days or in Heavy Smog, half when it's cloudy, three quarters in rain. With it off, the `Weather` settings decide the share. The Small and Medium defaults are what the game's Small and Medium Wind Generators make. Any value from `1` to `200`. |
 | `Materials` | `20004:3, 20104:1, 20210:1` | `20004:4, 20104:2, 20210:2` | `20004:5, 20104:3, 20210:3, 20373:1` | What crafting the turbine's package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe, another turbine's included) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. Taking the turbine down gives back a share of these (see `Returns` and `ReturnPercent`). |
 | `Returns` | blank | blank | blank | What taking the turbine down gives back, written like `Materials`. Leave it blank to give back the `ReturnPercent` share of its materials, or write `none` to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, or an item that does not exist) gives back the `ReturnPercent` share instead, with a line in `BepInEx\LogOutput.log` saying why. |
 | `ShopPrice` | `50` | `100` | `200` | What the Classic Furniture shop asks for the turbine before the disaster. The game's Small Wind Generator costs 50 there and the Medium 100. Any value from `0` to `9999`. |
@@ -29,7 +29,7 @@ How hard the wind blows in each weather, as a percent of full wind. These only c
 
 | Setting | Default | Weather |
 | --- | --- | --- |
-| `HeavySmog` | `0` | Heavy Smog. While this is 0, Power Manager's `SmogOutput` setting can give it some wind. |
+| `HeavySmog` | `0` | Heavy Smog. While this is 0, Power Manager's `SmogOutput` setting can give it some wind, as a share of `Clear`. |
 | `ColdClear` | `10` | Frosty/Clear, Cold/Clear and Chilly/Clear |
 | `Clear` | `12` | Clear |
 | `Cloudy` | `20` | Cloudy, and any weather a game update adds |
