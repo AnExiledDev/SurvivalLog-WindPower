@@ -274,6 +274,28 @@ public class TurbineRowsTests
         Assert.Equal(new[] { "Recipe 555 already uses the same materials, so only one of the two could be crafted" }, problems);
     }
 
+    // Since 1.2 the game sells its own Small and Medium Wind Generators, and its Chinese names were the ones the turbines
+    // had. Two items called 小型风力发电机 in one shop or bag can't be told apart.
+    [Fact]
+    public void NoTurbineIsNamedLikeTheGamesWindGenerators()
+    {
+        var game = new[] { "Small Wind Generator", "Medium Wind Generator", "小型风力发电机", "中型风力发电机", "风力发电机" };
+        var ours = TurbineRows.All.SelectMany(kind => kind.Texts).Where(text => !text.Key.EndsWith("_Des"));
+
+        Assert.All(ours, text => Assert.All(game, name => Assert.DoesNotContain(name, text.En + " " + text.Zh)));
+    }
+
+    // The 1.2 weather tooltip has a Wind Force row, 风力, for the game's wind generators. Ours shows a different number.
+    [Fact]
+    public void TheTurbineWindRowIsNamedApartFromTheGamesWindRow()
+    {
+        var label = TurbineRows.SharedTexts.Single(text => text.Key == TurbineRows.WindLabelKey);
+
+        Assert.NotEqual("风力", label.Zh);
+        Assert.NotEqual("Wind Force", label.En);
+        Assert.NotEqual("Wind", label.En);
+    }
+
     private static int? NoOtherRecipe(IReadOnlyList<int> materials) => null;
 
     private static bool IsStockId(TurbineKind kind, int id) => new[] { kind.Stock.Item, kind.Stock.Furniture, kind.Stock.Electrical, kind.Stock.Recipe, kind.Stock.Action, kind.Stock.Effect }.Contains(id);

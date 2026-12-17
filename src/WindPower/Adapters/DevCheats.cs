@@ -19,8 +19,8 @@ public static class DevCheats
 {
     private const string NotInGame = "load a save first";
 
-    [DisplayName("Show turbines\n查看风力发电机")]
-    [Description("Shows the weather and the wind now, and for each turbine what it makes in the yard and on the 2F terrace, whether its recipe is shown, its ids and its shop settings.\n显示当前天气和风力，以及每种风力发电机在屋外空地和二楼露台的发电量、配方是否已显示、编号和商店设置。")]
+    [DisplayName("Show turbines\n查看风机")]
+    [Description("Shows the weather and the wind now, and for each turbine what it makes in the yard and on the 2F terrace, whether its recipe is shown, its ids and its shop settings.\n显示当前天气和风力，以及每种风机在屋外空地和二楼露台的发电量、配方是否已显示、编号和商店设置。")]
     public static string ShowTurbines()
     {
         var (id, name) = WindPatches.Weather();
@@ -43,7 +43,7 @@ public static class DevCheats
     }
 
     [DisplayName("Show all recipes now\n立即显示所有配方")]
-    [Description("Shows every turbine's recipe at the workbench now, without the quests.\n不做任务，立即在工作台显示所有风力发电机的配方。")]
+    [Description("Shows every turbine's recipe at the workbench now, without the quests.\n不做任务，立即在工作台显示所有风机的配方。")]
     public static string ShowAllRecipes()
     {
         var tool = GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager;
@@ -68,8 +68,8 @@ public static class DevCheats
         return added.Count == 0 ? "all recipes were already shown" : $"shown now: {string.Join(", ", added)}";
     }
 
-    [DisplayName("Give 1 of each turbine\n给每种风力发电机各 1 个")]
-    [Description("Puts one Small, one Medium and one Large Wind Turbine Package in your bag.\n在背包里放入小型、中型、大型风力发电机包裹各 1 个。")]
+    [DisplayName("Give 1 of each turbine\n给每种风机各 1 个")]
+    [Description("Puts one package of each turbine in your bag.\n在背包里放入每种风机的包裹各 1 个。")]
     public static string GivePackages()
     {
         if (Bag() is not { } bag) return NotInGame;
@@ -81,8 +81,8 @@ public static class DevCheats
         return string.Join("\n", lines);
     }
 
-    [DisplayName("Give materials for each turbine\n给每种风力发电机的材料")]
-    [Description("Puts in your bag what crafting one of each turbine's package takes, following each turbine's Materials setting as it is now.\n按当前「Materials」设置，在背包里放入每种风力发电机包裹各制作一次所需的材料。")]
+    [DisplayName("Give materials for each turbine\n给每种风机的材料")]
+    [Description("Puts in your bag what crafting one of each turbine's package takes, following each turbine's Materials setting as it is now.\n按当前「Materials」设置，在背包里放入每种风机包裹各制作一次所需的材料。")]
     public static string GiveMaterials()
     {
         if (Bag() is not { } bag) return NotInGame;
@@ -100,7 +100,7 @@ public static class DevCheats
     }
 
     [DisplayName("Give 1 of each dye\n给每种染料各 1 个")]
-    [Description("Puts one of each of the game's eight dyes in your bag, for crafting the colored turbines.\n在背包里放入游戏中八种染料各 1 个，用来制作彩色风力发电机。")]
+    [Description("Puts one of each of the game's eight dyes in your bag, for crafting the colored turbines.\n在背包里放入游戏中八种染料各 1 个，用来制作彩色风机。")]
     public static string GiveDyes()
     {
         if (Bag() is not { } bag) return NotInGame;
@@ -109,7 +109,7 @@ public static class DevCheats
     }
 
     [DisplayName("Show recipes and returns\n查看配方和返还")]
-    [Description("Shows, for each turbine, what crafting it takes and what taking it down gives back now, and whether Returns or ReturnPercent decides that.\n显示每种风力发电机现在的制作材料、拆下后返还的物品，以及由「Returns」还是「ReturnPercent」决定。")]
+    [Description("Shows, for each turbine, what crafting it takes and what taking it down gives back now, and whether Returns or ReturnPercent decides that.\n显示每种风机现在的制作材料、拆下后返还的物品，以及由「Returns」还是「ReturnPercent」决定。")]
     public static string ShowRecipesAndReturns()
     {
         var config = GameSingleton.Existing<ConfigManager>();

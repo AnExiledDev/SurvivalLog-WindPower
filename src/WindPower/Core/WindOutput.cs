@@ -7,9 +7,9 @@ namespace WindPower.Core;
 
 /// <summary>
 /// How much power a wind turbine makes. It turns day and night at a share of its rating that the weather sets (see
-/// <see cref="WeatherWinds"/>, each weather's wind a setting). The game's Config_Weather.WindValue is read by
-/// nothing in the game, so the mod keeps its own table. Each turbine's rating is a setting, set below its solar
-/// panel's since the wind never stops at night.
+/// <see cref="WeatherWinds"/>, each weather's wind a setting). Since 1.2 the game has its own wind generators,
+/// which use Config_Weather.WindValue. The mod keeps its own table so its turbines and settings stay as
+/// they were. Each turbine's rating is a setting, set below its solar panel's since the wind never stops at night.
 /// </summary>
 public static class WindOutput
 {

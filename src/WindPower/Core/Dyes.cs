@@ -69,7 +69,7 @@ public static class Dyes
 
     public static string Key(TurbineKind kind, Dye dye, string part) => kind.Key($"{part}_D{dye.Slot}");
 
-    /// <summary>The names the colored rows point at: "Sage Green Large Wind Turbine Package" and its unpack lines.</summary>
+    /// <summary>The names the colored rows point at: "Sage Green Large Mast Turbine Package" and its unpack lines.</summary>
     public static IReadOnlyList<Text> Texts(TurbineKind kind, Dye dye)
     {
         var package = kind.Texts.First(text => text.Key == kind.Key("Package"));

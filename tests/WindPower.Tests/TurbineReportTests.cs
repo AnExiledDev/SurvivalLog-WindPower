@@ -89,7 +89,7 @@ public class TurbineReportTests
         var byHandChoices = TurbineChoices.Of(new[] { TurbineRows.Medium.Defaults, byHand, TurbineRows.Small.Defaults }, _ => true, _ => null);
 
         Assert.Equal(
-            "Large Wind Turbine: takes 5 Scrap Metal, 3 Wire, 3 Electronic Components, 1 Stainless Steel Plate; taking it down gives back 5 Scrap Metal, 3 Wire, 3 Electronic Components, 1 Stainless Steel Plate (ReturnPercent 100%).",
+            "Large Mast Turbine: takes 5 Scrap Metal, 3 Wire, 3 Electronic Components, 1 Stainless Steel Plate; taking it down gives back 5 Scrap Metal, 3 Wire, 3 Electronic Components, 1 Stainless Steel Plate (ReturnPercent 100%).",
             TurbineReport.Recipe(allBackChoices[1], allBack, Name));
         Assert.EndsWith("gives back 2 Stainless Steel Plate (its Returns list).", TurbineReport.Recipe(byHandChoices[1], byHand, Name));
     }

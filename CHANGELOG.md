@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.14
+
+- Made for Survival Log 1.2.24330.
+- Renamed the turbines to Small Pole Turbine, Medium Drum Turbine and Large Mast Turbine. Survival Log 1.2 added Small and Medium Wind Generators, and in Chinese they had the same names as the turbines.
+- The turbines' line in the weather box is now called Turbine Wind, since the game added a Wind Force line for its wind generators. Both can show at once and they show different numbers.
+
 ## 0.9.13
 
 - Made for Survival Log 1.2.24311.

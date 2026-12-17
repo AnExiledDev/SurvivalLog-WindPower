@@ -14,12 +14,13 @@ Wind Power adds three wind turbines to Survival Log, a Small, a Medium and a Lar
 [*][b]2F terrace bonus[/b]: the Medium and Large make 20% more on the 2F terrace than in the yard. The Small only fits the yard, since the terrace has no small spots.[/*]
 [*][b]Outdoors only[/b]: each turbine goes in an outdoor furniture spot of its size, never indoors.[/*]
 [*][b]Unlocked by the story[/b]: the Small and Medium recipes unlock with the Medium Solar Panel's, when [Main Quest] Assemble Solar Panels starts. The Large unlocks with the Lead-Acid Battery Pack's, at [Main Quest] Store the Electricity. If your save is already past those quests, you get the recipes when it loads.[/*]
-[*][b]Crafting[/b]: by default the Small Wind Turbine Package takes 3 Scrap Metal, 1 Wire and 1 Electronic Components. The Medium takes 4 Scrap Metal, 2 Wire and 2 Electronic Components. The Large takes 5 Scrap Metal, 3 Wire, 3 Electronic Components and 1 Stainless Steel Plate. Taking one down gives you back about half.[/*]
+[*][b]Crafting[/b]: by default the Small Pole Turbine Package takes 3 Scrap Metal, 1 Wire and 1 Electronic Components. The Medium takes 4 Scrap Metal, 2 Wire and 2 Electronic Components. The Large takes 5 Scrap Metal, 3 Wire, 3 Electronic Components and 1 Stainless Steel Plate. Taking one down gives you back about half.[/*]
 [*][b]Buying[/b]: before the disaster, the Classic Furniture shop sells the turbines too. By default it has 2 of each, the Small for 30, the Medium for 60 and the Large for 120.[/*]
 [*][b]Dyeable[/b]: dye them in any of the game's 8 colors like your other furniture, or pick a dye on the recipe card to craft one already colored. Only the olive paint changes color. The orange stripes and the blades stay the same.[/*]
-[*][b]Wind readout[/b]: the weather box shows a Wind line, such as Moderate (35%/100%), and hovering over a turbine shows what it's making right now and how strong the wind is. 100% is full wind, and a gust can go past it.[/*]
+[*][b]Wind readout[/b]: the weather box shows a Turbine Wind line, such as Moderate (35%/100%), and hovering over a turbine shows what it's making right now and how strong the wind is. 100% is full wind, and a gust can go past it.[/*]
 [*][b]Fully configurable[/b]: you set each turbine's power, materials, what it gives back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a turbine would give back more than its recipe costs.[/*]
 [*][b]Safe to remove[/b]: the game saves each turbine as the solar panel of its size, so your save still loads without the mod. Turn on UninstallPrep before you remove it, or the turbine packages in your bag and storage are lost. The steps are under Uninstall below.[/*]
+[*][b]Next to the game's wind generators[/b]: Survival Log 1.2 added Small and Medium Wind Generators. You can use them and these turbines side by side. The game's generators follow the Wind Force line in the weather box, and these turbines follow the Turbine Wind line.[/*]
 [*][b]English and Chinese[/b]: every name and description is in both languages.[/*]
 [/list]
 
@@ -39,7 +40,7 @@ This is what each turbine makes on average in each weather at the default settin
 [/list]
 
 [size=5]Reading the wind[/size]
-The weather box has a Wind line, such as [b]Moderate (35%/100%)[/b]. The word tells you how strong the wind is. The percent tells you how hard it's blowing compared to full wind, which is the average wind in Severe Cold at the default settings. 100% isn't the top: a gust can push it past 100%, up to 130% at the default settings.
+The weather box has a Turbine Wind line, such as [b]Moderate (35%/100%)[/b]. The word tells you how strong the wind is. The percent tells you how hard it's blowing compared to full wind, which is the average wind in Severe Cold at the default settings. 100% isn't the top: a gust can push it past 100%, up to 130% at the default settings.
 
 A turbine makes its RatedPower times that percent. The Large is set to 36, so at 35% it makes about 13, at 100% it makes 36, and in a 130% gust it makes about 47. On the 2F terrace it makes 20% more on top of that.
 
@@ -63,7 +64,7 @@ UninstallPrep only changes the save you load while it's on, so load and save eac
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.28.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
@@ -94,29 +95,30 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [line]
 [size=5]简体中文[/size]
 
-风力发电为《Survival Log》新增小型、中型和大型三种风力发电机。天黑以后它们照样发电，太阳能板停了，家里晚上也有电用。风越大，发的电越多。不过它白天晚上都在转，所以默认设置下比同尺寸的太阳能板发电少。
+风力发电为《Survival Log》新增小型、中型和大型三种风机。天黑以后它们照样发电，太阳能板停了，家里晚上也有电用。风越大，发的电越多。不过它白天晚上都在转，所以默认设置下比同尺寸的太阳能板发电少。
 
 [size=5]主要功能[/size]
 [list]
-[*][b]三种风力发电机[/b]：小型是杆子上装着三片叶片和一个尾翼，会自己转向迎风。中型是一根竖轴配两片半圆筒，哪个方向来的风都能接住。大型是高桅杆上的三片叶片，时不时来一阵风，整个机头会跟着转过去。每种都有自己的模型和图标。[/*]
+[*][b]三种风机[/b]：小型是杆子上装着三片叶片和一个尾翼，会自己转向迎风。中型是一根竖轴配两片半圆筒，哪个方向来的风都能接住。大型是高桅杆上的三片叶片，时不时来一阵风，整个机头会跟着转过去。每种都有自己的模型和图标。[/*]
 [*][b]白天晚上都发电[/b]：默认设置下「大雾霾天」完全不转，「重度寒潮」风最大，三种平均分别发 9、18 和 36。每种天气的数字见下面的「发电量」。[/*]
 [*][b]风会变[/b]：风会随时间时大时小，默认上下最多浮动 30%，发电量和叶片转速也跟着变，几天下来会平均回来。「Variation」设置控制浮动幅度，设为 0 就没有浮动。[/*]
 [*][b]二楼露台加成[/b]：中型和大型装在二楼露台，比装在屋外空地多发 20% 的电。露台没有小型家具位，所以小型只能装在屋外空地。[/*]
 [*][b]只能装在户外[/b]：每种都要装在户外同尺寸的家具位上，室内装不了。[/*]
 [*][b]跟着剧情解锁[/b]：主线任务「拼装太阳能板」开始时，小型和中型的配方会和中型太阳能发电板的配方一起出现。主线任务「把电存下来」开始时，大型的配方会和铅酸蓄电池包裹的配方一起出现。存档已经过了这两个任务的话，读档时就会拿到配方。[/*]
-[*][b]制作[/b]：默认情况下，小型风力发电机包裹需要 3 个铁皮、1 个铁丝和 1 个电器元件。中型需要 4 个铁皮、2 个铁丝和 2 个电器元件。大型需要 5 个铁皮、3 个铁丝、3 个电器元件和 1 个不锈钢板。拆掉时大约返还一半材料。[/*]
-[*][b]购买[/b]：灾难前，「经典家具综合」商店也卖风力发电机。默认三种各 2 台，小型 30，中型 60，大型 120。[/*]
+[*][b]制作[/b]：默认情况下，小型立杆风机包裹需要 3 个铁皮、1 个铁丝和 1 个电器元件。中型需要 4 个铁皮、2 个铁丝和 2 个电器元件。大型需要 5 个铁皮、3 个铁丝、3 个电器元件和 1 个不锈钢板。拆掉时大约返还一半材料。[/*]
+[*][b]购买[/b]：灾难前，「经典家具综合」商店也卖风机。默认三种各 2 台，小型 30，中型 60，大型 120。[/*]
 [*][b]可以染色[/b]：和其他家具一样能染成游戏里的 8 种颜色，也可以在配方卡上选好染料，直接做出彩色的。只有橄榄绿的漆会变色，橙色条纹和叶片不变。[/*]
-[*][b]风力显示[/b]：天气框里多一行「风力」，例如「和风 (35%/100%)」，鼠标悬停在风力发电机上，能看到它现在的发电量和风有多大。100% 是满风力，阵风时可以超过。[/*]
-[*][b]全部可以设置[/b]：每台风力发电机的发电量、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
-[*][b]可以放心移除[/b]：游戏会把每台风力发电机存成同尺寸的太阳能板，所以没有本模组存档也能读取。移除前先打开 UninstallPrep，不然背包和储物里的风力发电机包裹会丢失。步骤见下面的「卸载」。[/*]
+[*][b]风力显示[/b]：天气框里多一行「风机风力」，例如「和风 (35%/100%)」，鼠标悬停在风机上，能看到它现在的发电量和风有多大。100% 是满风力，阵风时可以超过。[/*]
+[*][b]全部可以设置[/b]：每台风机的发电量、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
+[*][b]可以放心移除[/b]：游戏会把每台风机存成同尺寸的太阳能板，所以没有本模组存档也能读取。移除前先打开 UninstallPrep，不然背包和储物里的风机包裹会丢失。步骤见下面的「卸载」。[/*]
+[*][b]和游戏里的风力发电机一起用[/b]：《Survival Log》1.2 新增了小型和中型风力发电机，可以和本模组的风机一起用。游戏的风力发电机按天气框里的「风力」发电，本模组的风机按「风机风力」发电。[/*]
 [*][b]中英双语[/b]：所有名称和说明都有中文和英文。[/*]
 [/list]
 
 [size=5]发电量[/size]
-下面是默认设置下（「RatedPower」为 9、18 和 36）每种风力发电机在各种天气里的平均发电量。在「重度寒潮」里，风力发电机正好发出设置的发电量。风会让这些数字随时间上下浮动，默认最多 30%。每种天气的风力也是一个设置，在 Weather 部分。游戏里怎么看风力，见下面的「怎么看风力」。
+下面是默认设置下（「RatedPower」为 9、18 和 36）每种风机在各种天气里的平均发电量。在「重度寒潮」里，风机正好发出设置的发电量。风会让这些数字随时间上下浮动，默认最多 30%。每种天气的风力也是一个设置，在 Weather 部分。游戏里怎么看风力，见下面的「怎么看风力」。
 [list]
-[*][b]大雾霾天[/b]：0，风力发电机不转。[/*]
+[*][b]大雾霾天[/b]：0，风机不转。[/*]
 [*][b]霜晴、寒晴和凛晴[/b]：小型 1，中型 2，大型 4。二楼露台上中型 2，大型 4。[/*]
 [*][b]晴天[/b]：小型 1，中型 2，大型 4。二楼露台上中型 3，大型 5。[/*]
 [*][b]阴天[/b]：小型 2，中型 4，大型 7。二楼露台上中型 4，大型 9。[/*]
@@ -129,21 +131,21 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [/list]
 
 [size=5]怎么看风力[/size]
-天气框里有一行「风力」，例如「和风 (35%/100%)」。前面的词告诉你风有多大，后面的百分比是现在的风相当于满风力的多少，满风力就是默认设置下「重度寒潮」里的平均风力。100% 不是上限：阵风时会超过 100%，默认设置下最高到 130%。
+天气框里有一行「风机风力」，例如「和风 (35%/100%)」。前面的词告诉你风有多大，后面的百分比是现在的风相当于满风力的多少，满风力就是默认设置下「重度寒潮」里的平均风力。100% 不是上限：阵风时会超过 100%，默认设置下最高到 130%。
 
-风力发电机的发电量，就是它的「RatedPower」设置乘以这个百分比。大型默认是 36，风力 35% 时大约发 13，100% 时发 36，130% 的阵风里大约发 47。装在二楼露台上还会再多发 20%。
+风机的发电量，就是它的「RatedPower」设置乘以这个百分比。大型默认是 36，风力 35% 时大约发 13，100% 时发 36，130% 的阵风里大约发 47。装在二楼露台上还会再多发 20%。
 
 每个词的意思，以及通常在什么天气里看到：
 [list]
-[*][b]无风[/b]（0%）：大雾霾天，风力发电机不转。[/*]
+[*][b]无风[/b]（0%）：大雾霾天，风机不转。[/*]
 [*][b]微风[/b]（1-29%）：晴天和阴天。[/*]
 [*][b]和风[/b]（30-49%）：雨天和持续阴雨。[/*]
 [*][b]强风[/b]（50-89%）：轻度寒潮、中度寒潮和暴雨。[/*]
 [*][b]大风[/b]（90% 以上）：重度寒潮。[/*]
 [/list]
-鼠标悬停在风力发电机上，能看到它现在的发电量，下面写着它的「RatedPower」设置和同样的风力，例如「额定 36, 雨天风力 和风 (35%/100%)」。
+鼠标悬停在风机上，能看到它现在的发电量，下面写着它的「RatedPower」设置和同样的风力，例如「额定 36, 雨天风力 和风 (35%/100%)」。
 
-装了 [url=https://www.nexusmods.com/survivallog/mods/126]Power Manager[/url] 0.4.0 或更新版本时，它的 WindMultiplier 设置能让所有风力发电机变强或变弱，就像它的 SolarMultiplier 设置对太阳能板一样。这时悬停显示的额定值会算上这个设置，风力显示不变。装了 Power Manager 0.5.0 或更新版本时，它的 SmogOutput 设置还能让「大雾霾天」也有风（为晴天风力的一部分），风力发电机在那时也会转动发电。
+装了 [url=https://www.nexusmods.com/survivallog/mods/126]Power Manager[/url] 0.4.0 或更新版本时，它的 WindMultiplier 设置能让所有风机变强或变弱，就像它的 SolarMultiplier 设置对太阳能板一样。这时悬停显示的额定值会算上这个设置，风力显示不变。装了 Power Manager 0.5.0 或更新版本时，它的 SmogOutput 设置还能让「大雾霾天」也有风（为晴天风力的一部分），风机在那时也会转动发电。
 
 [size=5]已知问题[/size]
 「UninstallPrep」只处理开启时读取的那个存档，所以每个想保留的存档，在移除模组前都要各自读取一次并保存。
@@ -152,10 +154,10 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 
 [size=5]前置需求[/size]
 [list]
-[*]Survival Log 1.2.24311。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.24330。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.28.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
-[*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每台风力发电机的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]
+[*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每台风机的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]
 [/list]
 
 [size=5]安装[/size]
@@ -168,7 +170,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [/list]
 
 [size=5]卸载[/size]
-没有本模组时，背包和储物里的风力发电机包裹会丢失，所以请先打开 [font=Courier New]UninstallPrep[/font] 并读取存档：所有风力发电机包裹都会变成同尺寸、同颜色的太阳能板包裹。然后存档。每个想保留的存档都要这样读取一次再存档。全部做完后退出游戏，再从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]WindPower.dll[/font]。
+没有本模组时，背包和储物里的风机包裹会丢失，所以请先打开 [font=Courier New]UninstallPrep[/font] 并读取存档：所有风机包裹都会变成同尺寸、同颜色的太阳能板包裹。然后存档。每个想保留的存档都要这样读取一次再存档。全部做完后退出游戏，再从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]WindPower.dll[/font]。
 
 [size=5]配置[/size]
 可以在游戏内 Mod Manager 的「模组」界面修改，也可以在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.windpower.cfg[/font]。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-WindPower/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。所有设置都即时生效。

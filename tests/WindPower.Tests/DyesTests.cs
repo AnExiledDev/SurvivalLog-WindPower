@@ -71,9 +71,9 @@ public class DyesTests
     {
         var texts = Dyes.Texts(TurbineRows.Large, Dyes.All[3]);
 
-        Assert.Equal("Dusk Blue Large Wind Turbine Package", texts[0].En);
-        Assert.Equal("暮蓝大型风力发电机包裹", texts[0].Zh);
-        Assert.Equal("Unpack Dusk Blue Large Wind Turbine Package", texts[1].En);
+        Assert.Equal("Dusk Blue Large Mast Turbine Package", texts[0].En);
+        Assert.Equal("暮蓝大型桅杆风机包裹", texts[0].Zh);
+        Assert.Equal("Unpack Dusk Blue Large Mast Turbine Package", texts[1].En);
     }
 
     [Fact]

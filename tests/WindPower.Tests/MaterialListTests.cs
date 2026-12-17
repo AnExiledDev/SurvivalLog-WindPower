@@ -69,7 +69,7 @@ public class MaterialListTests
         var (materials, problem) = MaterialList.Choose("20004:2, 20363:1", Kind, AnyItem, NoOtherRecipe, NothingTaken);
 
         Assert.Equal(new[] { 20004 }, materials);
-        Assert.Equal("A dye cannot be one of the materials: picking a color adds one when crafting, so the turbine keeps its default materials.\n染料不能作为材料：制作时选颜色会自动加上一份。风力发电机会改用默认材料。", problem!.Player);
+        Assert.Equal("A dye cannot be one of the materials: picking a color adds one when crafting, so the turbine keeps its default materials.\n染料不能作为材料：制作时选颜色会自动加上一份。风机会改用默认材料。", problem!.Player);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public class MaterialListTests
         var (materials, problem) = MaterialList.Choose(" ", Kind, AnyItem, NoOtherRecipe, NothingTaken);
 
         Assert.Equal(new[] { 20004 }, materials);
-        Assert.Equal("The list is empty, so the turbine keeps its default materials.\n材料清单是空的，风力发电机会改用默认材料。", problem!.Player);
+        Assert.Equal("The list is empty, so the turbine keeps its default materials.\n材料清单是空的，风机会改用默认材料。", problem!.Player);
     }
 
     [Fact]
@@ -128,9 +128,9 @@ public class MaterialListTests
         var (materials, problem) = MaterialList.Choose("20373:2, 20104:1", Kind, AnyItem, NoOtherRecipe, taken);
 
         Assert.Equal(new[] { 20004 }, materials);
-        Assert.Contains("the Large Wind Turbine already uses them", problem!.Log);
-        Assert.StartsWith("The Large Wind Turbine already takes exactly these materials.", problem.English);
-        Assert.StartsWith("大型风力发电机已经用了", problem.Chinese);
+        Assert.Contains("the Large Mast Turbine already uses them", problem!.Log);
+        Assert.StartsWith("The Large Mast Turbine already takes exactly these materials.", problem.English);
+        Assert.StartsWith("大型桅杆风机已经用了", problem.Chinese);
     }
 
     [Fact]
@@ -139,7 +139,7 @@ public class MaterialListTests
         var taken = new (TurbineKind, IReadOnlyList<int>, bool)[] { (TurbineRows.Small, new[] { 20373 }, true) };
         var (_, problem) = MaterialList.Choose("20373:1", Kind, AnyItem, NoOtherRecipe, taken);
 
-        Assert.StartsWith("These are the Small Wind Turbine's default materials", problem!.English);
+        Assert.StartsWith("These are the Small Pole Turbine's default materials", problem!.English);
     }
 
     // Returns: blank follows ReturnPercent, "none" gives nothing, a list is used as written, even items the recipe lacks.

@@ -17,24 +17,24 @@ namespace WindPower;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.9.13";
+    private const string Version = "0.9.14";
 
     public override void Load()
     {
         _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
-            "Turn this on before you remove Wind Power, then load your save. Every Wind Turbine Package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.\n" +
-            "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风力发电机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风力发电机。已安装的风力发电机，和原地打包起来的风力发电机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。");
+            "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.\n" +
+            "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。");
 
         var variation = Config.Bind("Wind", "Variation", WindVariation.DefaultPercent, new ConfigDescription(
             "How far the wind rises and falls within one weather, as a percent of that weather's average. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting. 0 keeps the wind steady for as long as the weather lasts.\n" +
-            "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。风会随时间时强时弱，所有风力发电机都一样，几天下来平均仍是该天气设置的风力。0 表示天气不变时风力也不变。",
+            "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。风会随时间时强时弱，所有风机都一样，几天下来平均仍是该天气设置的风力。0 表示天气不变时风力也不变。",
             new AcceptableValueRange<int>(0, WindVariation.MostPercent)));
 
         LiveSettings.Watch(variation, percent => WindSettings.VariationPercent = percent);
         BindWeathers();
         _returnPercent = Config.Bind("Dismantle", "ReturnPercent", MaterialList.DefaultReturnPercent, new ConfigDescription(
             "How much of a turbine's materials taking it down gives back, as a percent of its recipe. 50 is about half, like the game's furniture. 0 gives nothing back and 100 gives back everything. A turbine whose Returns list is filled in gives back that list instead.\n" +
-            "拆除风力发电机时返还多少材料，按配方的百分比计。50 约为一半，和游戏里的家具一样。0 什么都不返还，100 全部返还。填了 Returns 清单的风力发电机按清单返还。",
+            "拆除风机时返还多少材料，按配方的百分比计。50 约为一半，和游戏里的家具一样。0 什么都不返还，100 全部返还。填了 Returns 清单的风机按清单返还。",
             new AcceptableValueRange<int>(0, 100)));
         BindSettings(TurbineRows.Small, "Small Solar Panel", "小型太阳能电板", 20);
         BindSettings(TurbineRows.Medium, "Medium Solar Panel", "中型太阳能发电板", 40);
@@ -100,7 +100,7 @@ public sealed class Plugin : BasePlugin
                     : ("", "");
             var entry = Config.Bind("Weather", weather.Key, weather.DefaultPercent, new ConfigDescription(
                 $"How hard the wind blows in {weather.Name}, as a percent of full wind. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.{note}\n" +
-                $"{weather.Chinese}的风力，按满风力的百分比计。风力发电机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风力发电机不转。「Variation」会让风力随时间上下浮动。{chineseNote}",
+                $"{weather.Chinese}的风力，按满风力的百分比计。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。{chineseNote}",
                 new AcceptableValueRange<int>(0, WeatherWinds.MostPercent)));
 
             LiveSettings.Watch(entry, percent => WindSettings.SetWeather(index, percent));

@@ -95,9 +95,9 @@ public static class MaterialList
     {
         var standard = Standard(kind.Defaults.Materials);
         const string keeps = "so the turbine keeps its default materials.";
-        const string keepsZh = "风力发电机会改用默认材料。";
+        const string keepsZh = "风机会改用默认材料。";
         const string noSharing = "Two recipes cannot take the same materials, so this turbine keeps its default materials.";
-        const string noSharingZh = "两个配方不能用完全相同的材料，这台风力发电机会改用默认材料。";
+        const string noSharingZh = "两个配方不能用完全相同的材料，这台风机会改用默认材料。";
 
         MaterialProblem Problem(string log, string english, string chinese) => new($"the materials '{text}' cannot be used: {log}", english, chinese);
 

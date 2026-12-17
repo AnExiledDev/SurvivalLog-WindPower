@@ -58,14 +58,17 @@ public static class TurbineRows
     /// <summary>Added to the power hover's note for a turbine on the 2F terrace.</summary>
     public const string TerraceNoteKey = "WindPower_TerraceNote";
 
-    /// <summary>The wind row's label in the HUD's weather tooltip, next to the game's Light Intensity.</summary>
+    /// <summary>
+    /// The wind row's label in the HUD's weather tooltip. Since 1.2 the tooltip has a Wind Force row (风力) for the game's
+    /// wind generators, so ours says whose wind it is.
+    /// </summary>
     public const string WindLabelKey = "WindPower_WindLabel";
 
     public static readonly IReadOnlyList<Text> SharedTexts = WindOutput.Strengths.Select(strength => strength.Word).Concat(new[]
     {
         new Text(WindNoteKey, "{0}, wind {1}", "{0}风力 {1}"),
         new Text(TerraceNoteKey, "2F terrace +20%", "二楼露台 +20%"),
-        new Text(WindLabelKey, "Wind", "风力"),
+        new Text(WindLabelKey, "Turbine Wind", "风机风力"),
     }).ToList();
 
     /// <summary>
@@ -74,7 +77,7 @@ public static class TurbineRows
     /// </summary>
     public static readonly TurbineKind Medium = new()
     {
-        Name = "Medium Wind Turbine",
+        Name = "Medium Drum Turbine",
         Size = "Medium",
         // Far above the game's ids (1.1.20151: item 70152, furniture 90291, recipe 1703, power row 19), so an
         // update is unlikely to reach them.
@@ -93,26 +96,26 @@ public static class TurbineRows
         RewardSets = new[] { 6237, 66011, 48000 },
         Quest = 40421,
         QuestLine = new Text("Event_EventDes_40421",
-            "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Wind Turbine might be worth building too.",
-            "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型风力发电机，应该也值得。"),
+            "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
+            "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。"),
         SaveMarker = "WindPower.Turbine.Medium:",
         Defaults = new TurbineSettings(RatedPower: 18f, Materials: "20004:4, 20104:2, 20210:2", ShopPrice: 60, ShopStock: 2),
         Texts = new[]
         {
-            new Text("WindPower_Medium_Package", "Medium Wind Turbine Package", "中型风力发电机包裹"),
-            new Text("WindPower_Medium_Name", "Medium Wind Turbine", "中型风力发电机"),
+            new Text("WindPower_Medium_Package", "Medium Drum Turbine Package", "中型筒式风机包裹"),
+            new Text("WindPower_Medium_Name", "Medium Drum Turbine", "中型筒式风机"),
             new Text("WindPower_Medium_Des",
-                "Medium wind turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-                "中型风力发电机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。"),
-            new Text("WindPower_Medium_Unpack", "Unpack Medium Wind Turbine Package", "拆封 中型风力发电机包裹"),
-            new Text("WindPower_Medium_Unpacking", "Unpacking Medium Wind Turbine Package...", "拆封 中型风力发电机包裹中…"),
+                "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+                "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。"),
+            new Text("WindPower_Medium_Unpack", "Unpack Medium Drum Turbine Package", "拆封 中型筒式风机包裹"),
+            new Text("WindPower_Medium_Unpacking", "Unpacking Medium Drum Turbine Package...", "拆封 中型筒式风机包裹中…"),
         },
     };
 
     /// <summary>A three-blade turbine on a mast, whose top swings round into gusts. It is revealed with the batteries, from the storage quest on.</summary>
     public static readonly TurbineKind Large = new()
     {
-        Name = "Large Wind Turbine",
+        Name = "Large Mast Turbine",
         Size = "Large",
         Ids = new RowIds(Item: 910001, Furniture: 910001, Electrical: 910, Recipe: 9101, Action: 100910001, Effect: 100910001),
         Stock = new RowIds(Item: 14011, Furniture: 40002, Electrical: 6, Recipe: 310, Action: 100014011, Effect: 100014011),
@@ -130,20 +133,20 @@ public static class TurbineRows
         RewardSets = new[] { 6238, 66011, 48000 },
         Quest = 40422,
         QuestLine = new Text("Event_EventDes_40422",
-            "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Wind Turbine would keep it coming all night.",
-            "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型风力发电机，整夜都能有电进来。"),
+            "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Mast Turbine would keep it coming all night.",
+            "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。"),
         // The marker 0.1 to 0.3 wrote, kept so their saves still load as turbines.
         SaveMarker = "WindPower.Turbine:",
         Defaults = new TurbineSettings(RatedPower: 36f, Materials: "20004:5, 20104:3, 20210:3, 20373:1", ShopPrice: 120, ShopStock: 2),
         Texts = new[]
         {
-            new Text("WindPower_Large_Package", "Large Wind Turbine Package", "大型风力发电机包裹"),
-            new Text("WindPower_Large_Name", "Large Wind Turbine", "大型风力发电机"),
+            new Text("WindPower_Large_Package", "Large Mast Turbine Package", "大型桅杆风机包裹"),
+            new Text("WindPower_Large_Name", "Large Mast Turbine", "大型桅杆风机"),
             new Text("WindPower_Large_Des",
-                "Large wind turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-                "大型风力发电机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。"),
-            new Text("WindPower_Large_Unpack", "Unpack Large Wind Turbine Package", "拆封 大型风力发电机包裹"),
-            new Text("WindPower_Large_Unpacking", "Unpacking Large Wind Turbine Package...", "拆封 大型风力发电机包裹中…"),
+                "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+                "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。"),
+            new Text("WindPower_Large_Unpack", "Unpack Large Mast Turbine Package", "拆封 大型桅杆风机包裹"),
+            new Text("WindPower_Large_Unpacking", "Unpacking Large Mast Turbine Package...", "拆封 大型桅杆风机包裹中…"),
         },
     };
 
@@ -153,7 +156,7 @@ public static class TurbineRows
     /// </summary>
     public static readonly TurbineKind Small = new()
     {
-        Name = "Small Wind Turbine",
+        Name = "Small Pole Turbine",
         Size = "Small",
         Ids = new RowIds(Item: 910003, Furniture: 910003, Electrical: 912, Recipe: 9103, Action: 100910003, Effect: 100910003),
         Stock = new RowIds(Item: 14009, Furniture: 40000, Electrical: 1, Recipe: 308, Action: 100014009, Effect: 100014009),
@@ -171,19 +174,19 @@ public static class TurbineRows
         RewardSets = new[] { 6237, 66011, 48000 },
         Quest = 40421,
         QuestLine = new Text("Event_EventDes_40421",
-            "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Wind Turbine.",
-            "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型风力发电机。"),
+            "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Pole Turbine.",
+            "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型立杆风机。"),
         SaveMarker = "WindPower.Turbine.Small:",
         Defaults = new TurbineSettings(RatedPower: 9f, Materials: "20004:3, 20104:1, 20210:1", ShopPrice: 30, ShopStock: 2),
         Texts = new[]
         {
-            new Text("WindPower_Small_Package", "Small Wind Turbine Package", "小型风力发电机包裹"),
-            new Text("WindPower_Small_Name", "Small Wind Turbine", "小型风力发电机"),
+            new Text("WindPower_Small_Package", "Small Pole Turbine Package", "小型立杆风机包裹"),
+            new Text("WindPower_Small_Name", "Small Pole Turbine", "小型立杆风机"),
             new Text("WindPower_Small_Des",
-                "Small wind turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
-                "小型风力发电机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。"),
-            new Text("WindPower_Small_Unpack", "Unpack Small Wind Turbine Package", "拆封 小型风力发电机包裹"),
-            new Text("WindPower_Small_Unpacking", "Unpacking Small Wind Turbine Package...", "拆封 小型风力发电机包裹中…"),
+                "Small pole turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
+                "小型立杆风机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。"),
+            new Text("WindPower_Small_Unpack", "Unpack Small Pole Turbine Package", "拆封 小型立杆风机包裹"),
+            new Text("WindPower_Small_Unpacking", "Unpacking Small Pole Turbine Package...", "拆封 小型立杆风机包裹中…"),
         },
     };
 

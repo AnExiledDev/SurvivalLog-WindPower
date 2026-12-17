@@ -2,18 +2,20 @@
 
 Adds three wind turbines to Survival Log. They keep making power after dark, and the stronger the wind, the more they make. They only go outdoors: the Small in the yard, the Medium and Large in the yard or on the 2F terrace.
 
-- **Small Wind Turbine**: It has three blades and a tail vane on a pole. Its head turns to face the wind. It fits a small furniture spot.
-- **Medium Wind Turbine**: an upright rotor of two half drums that catches the wind from any side. It fits a medium furniture spot.
-- **Large Wind Turbine**: It has three blades on a mast. Every so often a gust comes through, and the whole top swings round to meet it. It fits a large furniture spot.
+- **Small Pole Turbine**: It has three blades and a tail vane on a pole. Its head turns to face the wind. It fits a small furniture spot.
+- **Medium Drum Turbine**: an upright rotor of two half drums that catches the wind from any side. It fits a medium furniture spot.
+- **Large Mast Turbine**: It has three blades on a mast. Every so often a gust comes through, and the whole top swings round to meet it. It fits a large furniture spot.
 
-Each turbine has its own model and icon, and can be dyed like the game's furniture: the olive paint takes the color, and the orange stripes and blades stay as they are. You can also craft one already colored, by picking a dye on its recipe card at the workbench. The wind picks up and dies down over the hours, and the rotors speed up and slow down smoothly with it. In Heavy Smog there's no wind at the default settings, so they stand still. Hover over a turbine to see, at its base, what it makes now and how strong the wind is. The weather box on the screen gets a Wind line too, such as Moderate (35%/100%). The word tells you how strong the wind is, and the percent is how hard it blows compared to full wind. A gust can push it past 100%, up to Gale (130%/100%) at the default settings. What each word means is under Power below.
+Survival Log 1.2 added Small and Medium Wind Generators. You can use them and these turbines side by side. The game's generators follow the Wind Force line in the weather box, and these turbines follow the Turbine Wind line.
+
+Each turbine has its own model and icon, and can be dyed like the game's furniture: the olive paint takes the color, and the orange stripes and blades stay as they are. You can also craft one already colored, by picking a dye on its recipe card at the workbench. The wind picks up and dies down over the hours, and the rotors speed up and slow down smoothly with it. In Heavy Smog there's no wind at the default settings, so they stand still. Hover over a turbine to see, at its base, what it makes now and how strong the wind is. The weather box on the screen gets a Turbine Wind line too, such as Moderate (35%/100%). The word tells you how strong the wind is, and the percent is how hard it blows compared to full wind. A gust can push it past 100%, up to Gale (130%/100%) at the default settings. What each word means is under Power below.
 
 ## Getting them
 
-- The Small and Medium Wind Turbines' recipes show up with the Medium Solar Panel's, when [Main Quest] Assemble Solar Panels begins. By default the Small Wind Turbine Package takes 3 Scrap Metal, 1 Wire and 1 Electronic Components, and the Medium takes 4 Scrap Metal, 2 Wire and 2 Electronic Components.
-- The Large Wind Turbine's recipe shows up with the Lead-Acid Battery Pack's, when [Main Quest] Store the Electricity begins. By default its package takes 5 Scrap Metal, 3 Wire, 3 Electronic Components and 1 Stainless Steel Plate.
+- The Small Pole and Medium Drum Turbines' recipes show up with the Medium Solar Panel's, when [Main Quest] Assemble Solar Panels begins. By default the Small Pole Turbine Package takes 3 Scrap Metal, 1 Wire and 1 Electronic Components, and the Medium takes 4 Scrap Metal, 2 Wire and 2 Electronic Components.
+- The Large Mast Turbine's recipe shows up with the Lead-Acid Battery Pack's, when [Main Quest] Store the Electricity begins. By default its package takes 5 Scrap Metal, 3 Wire, 3 Electronic Components and 1 Stainless Steel Plate.
 - A save that is already past those quests gets the recipes when it loads.
-- Before the disaster, the Classic Furniture shop sells the turbines too. By default it has 2 of each, the Small Wind Turbine for 30, the Medium for 60 and the Large for 120.
+- Before the disaster, the Classic Furniture shop sells the turbines too. By default it has 2 of each, the Small Pole Turbine for 30, the Medium for 60 and the Large for 120.
 - Taking a turbine down gives back about half of what its package took. The `ReturnPercent` setting changes how much, and each turbine's `Returns` setting can name exactly what it gives back instead.
 - On the Mod Manager's Mods screen (0.14.0 or newer), each turbine's materials and what it gives back show as item cards you pick from every item in the game. The screen shows what the recipe is worth, warns when taking the turbine down would give back more than that, and says when the turbine cannot use a list, such as one with exactly the same materials as another recipe.
 - **Test buttons**: with Cheat Menu installed, its Mod tests tab shows the wind now and what each turbine makes, the wind for the next 12 hours, and what each turbine takes and gives back. It can also show all the recipes right away, and put one of each turbine package, the materials for each, or one of each dye in your bag.
@@ -36,7 +38,7 @@ At the default settings, a turbine makes less than the solar panel of its size, 
 
 A Medium or Large turbine on the 2F terrace stands higher in the wind and makes 20% more, so in Severe Cold the Medium makes 22 there and the Large makes 43. The terrace has no small spots.
 
-A turbine's `RatedPower` is what it makes in full wind, which is the average wind in Severe Cold at the default settings. The Wind line in the weather box shows how hard the wind blows compared to that, such as Moderate (35%/100%). A turbine makes its `RatedPower` times that percent, so a Large set to 36 makes about 13 at 35%. 100% isn't the top, since a gust can push it past 100%. Here's what each word means, and the weather you'll usually see it in at the default settings:
+A turbine's `RatedPower` is what it makes in full wind, which is the average wind in Severe Cold at the default settings. The Turbine Wind line in the weather box shows how hard the wind blows compared to that, such as Moderate (35%/100%). A turbine makes its `RatedPower` times that percent, so a Large set to 36 makes about 13 at 35%. 100% isn't the top, since a gust can push it past 100%. Here's what each word means, and the weather you'll usually see it in at the default settings:
 
 - **Calm** (0%): Heavy Smog. The turbines stand still.
 - **Light** (1-29%): clear and cloudy days.
@@ -68,7 +70,7 @@ Then delete `WindPower.dll` from the `BepInEx\plugins` folder. To remove its set
 
 ## Requirements
 
-- Survival Log 1.2.24311.
+- Survival Log 1.2.24330.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.28.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.

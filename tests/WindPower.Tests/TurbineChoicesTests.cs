@@ -50,7 +50,7 @@ public class TurbineChoicesTests
 
         Assert.Equal("", TurbineChoices.Problem(choices, "MediumTurbine", "Materials"));
         Assert.Equal("", TurbineChoices.Problem(choices, "LargeTurbine", "Materials"));
-        Assert.StartsWith("These are the Small Wind Turbine's default materials", TurbineChoices.Problem(clash, "MediumTurbine", "Materials"));
+        Assert.StartsWith("These are the Small Pole Turbine's default materials", TurbineChoices.Problem(clash, "MediumTurbine", "Materials"));
         Assert.Equal(MaterialList.Standard(TurbineRows.Medium.Defaults.Materials), clash[0].Materials);
     }
 
@@ -60,7 +60,7 @@ public class TurbineChoicesTests
     {
         var clash = TurbineChoices.Of(Settings((kind, s) => kind == TurbineRows.Large ? s with { Materials = TurbineRows.Small.Defaults.Materials } : s), AnyItem, NoStockRecipe);
 
-        Assert.StartsWith("These are the Small Wind Turbine's default materials", TurbineChoices.Problem(clash, "LargeTurbine", "Materials"));
+        Assert.StartsWith("These are the Small Pole Turbine's default materials", TurbineChoices.Problem(clash, "LargeTurbine", "Materials"));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public class TurbineChoicesTests
     {
         var choices = TurbineChoices.Of(Settings((kind, s) => kind == TurbineRows.Large ? s with { Materials = "20104:2, 20004:4, 20210:2" } : s), AnyItem, NoStockRecipe);
 
-        Assert.StartsWith("The Medium Wind Turbine already takes exactly these materials.", TurbineChoices.Problem(choices, "LargeTurbine", "Materials"));
+        Assert.StartsWith("The Medium Drum Turbine already takes exactly these materials.", TurbineChoices.Problem(choices, "LargeTurbine", "Materials"));
     }
 
     // What a blank Returns gives back follows the materials the turbine really uses, its default when its own fail.
