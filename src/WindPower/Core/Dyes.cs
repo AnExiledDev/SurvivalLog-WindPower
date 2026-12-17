@@ -85,7 +85,8 @@ public static class Dyes
     }
 
     /// <summary>The four rows of one colored package: its recipe, the package, and its unpack action and effect.</summary>
-    public static IReadOnlyList<RowPlan> Rows(TurbineKind kind, Dye dye, IReadOnlyList<int> materials)
+    /// <param name="isCraftable">False for a turned-off turbine: the game hides the colored recipe too.</param>
+    public static IReadOnlyList<RowPlan> Rows(TurbineKind kind, Dye dye, IReadOnlyList<int> materials, bool isCraftable = true)
     {
         var ids = Ids(kind.Ids, dye);
         var stock = StockIds(kind, dye);
@@ -102,6 +103,7 @@ public static class Dyes
                 new RowField("ProductID", new[] { ids.Item }),
                 new RowField("MaterialList", recipe),
                 new RowField("perfect_item_id", recipe),
+                new RowField("IsUseable", isCraftable),
             }),
             new RowPlan(Table.Item, ids.Item, stock.Item, new[]
             {

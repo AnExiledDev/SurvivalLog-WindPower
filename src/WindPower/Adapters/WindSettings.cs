@@ -18,6 +18,12 @@ internal static class WindSettings
     /// <summary>How far the wind swings above and below the weather's average, in percent of it.</summary>
     public static int VariationPercent { get; set; } = WindVariation.DefaultPercent;
 
+    /// <summary>Whether the turbines follow the game's wind for each weather, instead of the Weather settings.</summary>
+    public static bool UseGameWind { get; set; } = true;
+
+    /// <summary>How much more a turbine on the 2F terrace makes, in percent.</summary>
+    public static int TerracePercent { get; set; }
+
     private static int[] _weatherPercents = WeatherWinds.Defaults.ToArray();
 
     /// <summary>Each weather's wind in percent of full wind, in the order of <see cref="WeatherWinds.All"/>.</summary>

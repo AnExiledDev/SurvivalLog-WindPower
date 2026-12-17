@@ -20,6 +20,17 @@ public static class Unlocks
     }
 
     /// <summary>
+    /// A reward's recipe list with every one of <paramref name="ours"/> taken out and each of <paramref name="wanted"/>
+    /// added at the end once, or null when that changes nothing. A turned-off turbine's recipe is left out.
+    /// </summary>
+    public static int[]? Recipes(IReadOnlyList<int> list, IReadOnlyCollection<int> ours, IEnumerable<int> wanted)
+    {
+        var next = list.Where(id => !ours.Contains(id)).Concat(wanted.Distinct()).ToArray();
+
+        return next.SequenceEqual(list) ? null : next;
+    }
+
+    /// <summary>
     /// A shop's stock lists, the furniture ids and how many of each, with every one of <paramref name="ours"/> taken
     /// out and then each of <paramref name="wanted"/> with a count above 0 added at the end. Null when that changes
     /// nothing. A turbine with no stock is left out, so the shop does not list it at all.
@@ -55,8 +66,14 @@ public static class Unlocks
     /// The line each quest gains in its row's Chinese text, by quest id. Two turbines can share a quest, so both of their
     /// lines are listed under it.
     /// </summary>
-    public static IReadOnlyDictionary<int, string[]> QuestLines(IEnumerable<TurbineKind> kinds) =>
-        kinds.GroupBy(kind => kind.Quest).ToDictionary(group => group.Key, group => group.Select(kind => kind.QuestLine.Zh).ToArray());
+    public static IReadOnlyDictionary<int, string[]> QuestLines(IEnumerable<TurbineKind> kinds) => QuestLines(kinds, _ => true);
+
+    /// <summary>
+    /// Each quest of <paramref name="kinds"/> with the lines of the turbines that are on. A quest whose turbines are
+    /// all off gets an empty list, which takes back what was reported for it before.
+    /// </summary>
+    public static IReadOnlyDictionary<int, string[]> QuestLines(IEnumerable<TurbineKind> kinds, Func<TurbineKind, bool> isOn) =>
+        kinds.GroupBy(kind => kind.Quest).ToDictionary(group => group.Key, group => group.Where(isOn).Select(kind => kind.QuestLine.Zh).ToArray());
 
     /// <summary>
     /// The quest text with <paramref name="line"/> added as a paragraph of its own, or null when it is already there.
@@ -68,6 +85,14 @@ public static class Unlocks
         if (string.IsNullOrEmpty(text)) return line;
 
         return text!.Contains(line) ? null : text + lineBreak + line;
+    }
+
+    /// <summary>The quest text with <paramref name="line"/> and the break before it taken out, or null when it is not there.</summary>
+    public static string? WithoutLine(string? text, string line, string lineBreak)
+    {
+        if (string.IsNullOrEmpty(text) || !text!.Contains(line)) return null;
+
+        return text == line ? "" : text.Replace(lineBreak + line, "").Replace(line, "");
     }
 
     /// <summary>

@@ -67,7 +67,7 @@ public static class TurbineRows
     public static readonly IReadOnlyList<Text> SharedTexts = WindOutput.Strengths.Select(strength => strength.Word).Concat(new[]
     {
         new Text(WindNoteKey, "{0}, wind {1}", "{0}风力 {1}"),
-        new Text(TerraceNoteKey, "2F terrace +20%", "二楼露台 +20%"),
+        new Text(TerraceNoteKey, "2F terrace +{0}%", "二楼露台 +{0}%"),
         new Text(WindLabelKey, "Turbine Wind", "风机风力"),
     }).ToList();
 
@@ -99,7 +99,7 @@ public static class TurbineRows
             "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
             "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。"),
         SaveMarker = "WindPower.Turbine.Medium:",
-        Defaults = new TurbineSettings(RatedPower: 18f, Materials: "20004:4, 20104:2, 20210:2", ShopPrice: 60, ShopStock: 2),
+        Defaults = new TurbineSettings(RatedPower: 20f, Materials: "20004:4, 20104:2, 20210:2", ShopPrice: 100, ShopStock: 2, Enabled: false),
         Texts = new[]
         {
             new Text("WindPower_Medium_Package", "Medium Drum Turbine Package", "中型筒式风机包裹"),
@@ -137,7 +137,7 @@ public static class TurbineRows
             "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。"),
         // The marker 0.1 to 0.3 wrote, kept so their saves still load as turbines.
         SaveMarker = "WindPower.Turbine:",
-        Defaults = new TurbineSettings(RatedPower: 36f, Materials: "20004:5, 20104:3, 20210:3, 20373:1", ShopPrice: 120, ShopStock: 2),
+        Defaults = new TurbineSettings(RatedPower: 40f, Materials: "20004:5, 20104:3, 20210:3, 20373:1", ShopPrice: 200, ShopStock: 2),
         Texts = new[]
         {
             new Text("WindPower_Large_Package", "Large Mast Turbine Package", "大型桅杆风机包裹"),
@@ -177,7 +177,7 @@ public static class TurbineRows
             "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Pole Turbine.",
             "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型立杆风机。"),
         SaveMarker = "WindPower.Turbine.Small:",
-        Defaults = new TurbineSettings(RatedPower: 9f, Materials: "20004:3, 20104:1, 20210:1", ShopPrice: 30, ShopStock: 2),
+        Defaults = new TurbineSettings(RatedPower: 10f, Materials: "20004:3, 20104:1, 20210:1", ShopPrice: 50, ShopStock: 2, Enabled: false),
         Texts = new[]
         {
             new Text("WindPower_Small_Package", "Small Pole Turbine Package", "小型立杆风机包裹"),
@@ -199,7 +199,8 @@ public static class TurbineRows
     /// <param name="materials">The recipe's materials, each id once per piece.</param>
     /// <param name="price">What the pre-disaster shop asks for it, in gold.</param>
     /// <param name="givenBack">What taking it down gives back, each id once per piece; by default half the materials.</param>
-    public static TurbinePlan Plan(TurbineKind kind, IReadOnlyList<int> materials, int price, IReadOnlyList<int>? givenBack = null)
+    /// <param name="isCraftable">False for a turned-off turbine: the game hides its recipe and won't craft it.</param>
+    public static TurbinePlan Plan(TurbineKind kind, IReadOnlyList<int> materials, int price, IReadOnlyList<int>? givenBack = null, bool isCraftable = true)
     {
         var ids = kind.Ids;
         var package = kind.Key("Package");
@@ -224,6 +225,7 @@ public static class TurbineRows
                 // the solar panels.
                 new RowField("show_level", 0),
                 new RowField("craft_level", 1),
+                new RowField("IsUseable", isCraftable),
             }),
             new RowPlan(Table.Item, ids.Item, kind.Stock.Item, new[]
             {

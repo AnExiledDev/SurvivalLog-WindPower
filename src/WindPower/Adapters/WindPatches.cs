@@ -60,12 +60,25 @@ internal static class WindPatches
         return id < 0 ? 0f : WindVariation.Share(WeatherShare(id), WindSettings.VariationPercent, _gameSeconds);
     }
 
-    /// <summary>The weather's average share from its setting, with any calm wind another mod gives (see <see cref="WindBoosts.AddCalm"/>).</summary>
+    /// <summary>
+    /// The weather's average share, from the game's wind or from the Weather settings (UseGameWind), with any
+    /// calm wind another mod gives (see <see cref="WindBoosts.AddCalm"/>).
+    /// </summary>
     internal static float WeatherShare(int weatherId)
     {
         WeatherId();
 
-        return WindOutput.Share(weatherId, WindSettings.WeatherPercents, _calm);
+        return WindSettings.UseGameWind
+            ? WindOutput.Share(weatherId, GameShare, _calm)
+            : WindOutput.Share(weatherId, WindSettings.WeatherPercents, _calm);
+    }
+
+    /// <summary>The share the game's wind value gives a weather; a weather the table lacks is still air.</summary>
+    private static float GameShare(int weatherId)
+    {
+        var table = GameSingleton.Existing<ConfigManager>()?._Config_Weather_Dict;
+
+        return table != null && table.TryGetValue(weatherId, out var row) && row != null ? WindOutput.GameShare(row.WindValue) : 0f;
     }
 
     /// <summary>The weather's Config_Weather id and the game clock, read at most once a second; -1 when there is no weather.</summary>
@@ -123,7 +136,7 @@ internal static class WindPatches
         return WindSettings.Of(kind).RatedPower * _boost;
     }
 
-    private static float Power(Furniture furniture, TurbineKind kind) => WindOutput.Power(Rated(kind), Wind(), IsOnTerrace(furniture));
+    private static float Power(Furniture furniture, TurbineKind kind) => WindOutput.Power(Rated(kind), Wind(), IsOnTerrace(furniture), WindSettings.TerracePercent);
 
     /// <summary>The turbine whose furniture row has this id, or null.</summary>
     private static TurbineKind? KindOf(int furnitureId)
@@ -199,9 +212,9 @@ internal static class WindPatches
             var rated = Rated(kind);
             var share = Wind();
             var isOnTerrace = IsOnTerrace(__0);
-            var note = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, "{0}, wind {1}"), Local(TurbineRows.TerraceNoteKey, "2F terrace +20%"), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace);
+            var note = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, "{0}, wind {1}"), Local(TurbineRows.TerraceNoteKey, "2F terrace +{0}%"), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace, WindSettings.TerracePercent);
 
-            __result.PowerCur = WindOutput.Shown(WindOutput.Power(rated, share, isOnTerrace));
+            __result.PowerCur = WindOutput.Shown(WindOutput.Power(rated, share, isOnTerrace, WindSettings.TerracePercent));
             __result.NoteText = note;
             __result.IsIdle = false;
         }

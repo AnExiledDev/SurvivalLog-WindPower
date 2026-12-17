@@ -150,13 +150,28 @@ public class TurbineRowsTests
         Assert.Equal(new[] { 20004, 20004, 20373 }, (int[])Field(plan, Table.Recipe, "perfect_item_id"));
     }
 
-    // The wind never stops at night, so each turbine makes less than the solar panel of its size and costs more.
+    // Power and price match the game's wind generators (Small 10 and 50, Medium 20 and 100 at full wind), and
+    // the Large doubles the Medium. The game now has its own Small and Medium, so only the Large starts on.
     [Fact]
-    public void TheDefaultsAreTheAgreedBalance()
+    public void TheDefaultsMatchTheGamesWindGenerators()
     {
-        Assert.Equal(new TurbineSettings(18f, "20004:4, 20104:2, 20210:2", 60, 2), TurbineRows.Medium.Defaults);
-        Assert.Equal(new TurbineSettings(36f, "20004:5, 20104:3, 20210:3, 20373:1", 120, 2), TurbineRows.Large.Defaults);
-        Assert.Equal(new TurbineSettings(9f, "20004:3, 20104:1, 20210:1", 30, 2), TurbineRows.Small.Defaults);
+        Assert.Equal(new TurbineSettings(20f, "20004:4, 20104:2, 20210:2", 100, 2, Enabled: false), TurbineRows.Medium.Defaults);
+        Assert.Equal(new TurbineSettings(40f, "20004:5, 20104:3, 20210:3, 20373:1", 200, 2, Enabled: true), TurbineRows.Large.Defaults);
+        Assert.Equal(new TurbineSettings(10f, "20004:3, 20104:1, 20210:1", 50, 2, Enabled: false), TurbineRows.Small.Defaults);
+    }
+
+    // A turned-off turbine keeps all its rows, so ones already placed or packed still work; only its recipe is
+    // marked unusable, which the game reads as hidden and not craftable.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TheRecipeIsUsableOnlyWhileTheTurbineIsOn(bool isOn)
+    {
+        var on = TurbineRows.Plan(TurbineRows.Small, new[] { 20004 }, 50, isCraftable: isOn);
+        var off = TurbineRows.Plan(TurbineRows.Small, new[] { 20004 }, 50, isCraftable: !isOn);
+
+        Assert.Equal(isOn, Field(on, Table.Recipe, "IsUseable"));
+        Assert.Equal(on.Rows.Select(row => (row.Table, row.Id)), off.Rows.Select(row => (row.Table, row.Id)));
     }
 
     // The medium and small turbines come with the solar quest, the large one with the storage quest that follows it.

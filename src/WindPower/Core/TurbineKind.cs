@@ -10,9 +10,10 @@ public sealed record RowIds(int Item, int Furniture, int Electrical, int Recipe,
 
 /// <summary>
 /// What the player sets for one turbine. Materials and Returns are written as id:count pairs, "20004:4, 20104:2";
-/// a blank Returns gives back ReturnPercent of the materials, and "none" gives nothing back.
+/// a blank Returns gives back ReturnPercent of the materials, and "none" gives nothing back. A turbine that is not
+/// Enabled can't be crafted or bought, but ones already placed or packed keep working.
 /// </summary>
-public sealed record TurbineSettings(float RatedPower, string Materials, int ShopPrice, int ShopStock, int ReturnPercent = MaterialList.DefaultReturnPercent, string Returns = "");
+public sealed record TurbineSettings(float RatedPower, string Materials, int ShopPrice, int ShopStock, int ReturnPercent = MaterialList.DefaultReturnPercent, string Returns = "", bool Enabled = true);
 
 /// <summary>
 /// One turbine the mod adds: the solar panel it copies (its rows, its prefab and the slot it fits), its own ids, model

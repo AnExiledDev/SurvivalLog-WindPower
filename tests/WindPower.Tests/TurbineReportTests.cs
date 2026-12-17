@@ -22,11 +22,11 @@ public class TurbineReportTests
         Assert.Equal("weather Severe Cold (6), wind 100%", TurbineReport.Weather(6, "Severe Cold", WindOutput.Share(6)));
     }
 
-    // Full wind: 40 in the yard, 40 x 1.2 = 48 on the terrace.
+    // Full wind with TerraceBonus at 20: 40 in the yard, 40 x 1.2 = 48 on the terrace.
     [Fact]
     public void ATurbineLineGivesYardAndTerracePowerFromItsSetting()
     {
-        var line = TurbineReport.Turbine(TurbineRows.Large, Settings, 1f, recipeShown: true);
+        var line = TurbineReport.Turbine(TurbineRows.Large, Settings, 1f, recipeShown: true, terracePercent: 20);
 
         Assert.Contains("rated 40, now 40 in the yard and 48 on the 2F terrace", line);
         Assert.Contains($"Recipe {TurbineRows.Large.Ids.Recipe} shown.", line);
@@ -39,7 +39,14 @@ public class TurbineReportTests
     [InlineData(null, "unknown")]
     public void ATurbineLineSaysWhenItsRecipeIsNotShown(bool? shown, string word)
     {
-        Assert.Contains($"Recipe {TurbineRows.Medium.Ids.Recipe} {word}.", TurbineReport.Turbine(TurbineRows.Medium, Settings, 0.5f, shown));
+        Assert.Contains($"Recipe {TurbineRows.Medium.Ids.Recipe} {word}.", TurbineReport.Turbine(TurbineRows.Medium, Settings, 0.5f, shown, terracePercent: 0));
+    }
+
+    [Fact]
+    public void ATurbineLineSaysWhenItIsTurnedOff()
+    {
+        Assert.Contains("shown, turned off.", TurbineReport.Turbine(TurbineRows.Small, Settings with { Enabled = false }, 1f, true, 0));
+        Assert.DoesNotContain("turned off", TurbineReport.Turbine(TurbineRows.Small, Settings, 1f, true, 0));
     }
 
     // The forecast is what lets the varying wind be checked without waiting game hours, so it must be the wind the

@@ -26,6 +26,16 @@ public class DyesTests
     }
 
     [Fact]
+    public void ATurnedOffTurbinesColorRecipesAreUnusableToo()
+    {
+        foreach (var dye in Dyes.All)
+        {
+            Assert.Equal(false, Fields(Dyes.Rows(TurbineRows.Medium, dye, Materials, isCraftable: false).Single(row => row.Table == Table.Recipe))["IsUseable"]);
+            Assert.Equal(true, Fields(Dyes.Rows(TurbineRows.Medium, dye, Materials).Single(row => row.Table == Table.Recipe))["IsUseable"]);
+        }
+    }
+
+    [Fact]
     public void EachColorPackageUnpacksIntoThePlainTurbineThroughItsOwnAction()
     {
         foreach (var kind in TurbineRows.All)

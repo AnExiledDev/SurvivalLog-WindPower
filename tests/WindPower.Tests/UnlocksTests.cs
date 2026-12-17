@@ -14,6 +14,46 @@ public class UnlocksTests
         Assert.Equal(new[] { TurbineRows.Large.QuestLine.Zh }, lines[40422]);
     }
 
+    // A quest whose turbines are all off still gets an entry, an empty one, so what was reported before is taken back.
+    [Fact]
+    public void ATurnedOffTurbinesQuestLineIsLeftOut()
+    {
+        var lines = Unlocks.QuestLines(new[] { TurbineRows.Small, TurbineRows.Medium, TurbineRows.Large }, kind => kind == TurbineRows.Large);
+
+        Assert.Empty(lines[40421]);
+        Assert.Equal(new[] { TurbineRows.Large.QuestLine.Zh }, lines[40422]);
+    }
+
+    [Fact]
+    public void TurningATurbineOffTakesItsRecipeOutOfTheReward()
+    {
+        Assert.Equal(new[] { 309, 9101 }, Unlocks.Recipes(new[] { 309, 9102, 9101 }, new[] { 9101, 9102 }, new[] { 9101 }));
+    }
+
+    [Fact]
+    public void TurningATurbineOnAddsItsRecipeOnceAtTheEnd()
+    {
+        Assert.Equal(new[] { 309, 9102 }, Unlocks.Recipes(new[] { 309 }, new[] { 9102 }, new[] { 9102, 9102 }));
+        Assert.Null(Unlocks.Recipes(new[] { 309, 9102 }, new[] { 9102 }, new[] { 9102 }));
+    }
+
+    [Fact]
+    public void TurningOffTakesTheQuestLineAndItsBreakBackOut()
+    {
+        Assert.Equal("Build a solar panel.", Unlocks.WithoutLine("Build a solar panel.\nAlso a turbine.", "Also a turbine.", "\n"));
+        Assert.Equal("", Unlocks.WithoutLine("Also a turbine.", "Also a turbine.", "\n"));
+        Assert.Null(Unlocks.WithoutLine("Build a solar panel.", "Also a turbine.", "\n"));
+    }
+
+    [Fact]
+    public void AQuestLineTakenOutAndPutBackReadsAsBefore()
+    {
+        const string text = "Build a solar panel.";
+        var with = Unlocks.WithLine(text, "Also a turbine.", "\n")!;
+
+        Assert.Equal(text, Unlocks.WithoutLine(with, "Also a turbine.", "\n"));
+    }
+
     [Fact]
     public void AShopListsOnlyTheTurbinesWithStock()
     {

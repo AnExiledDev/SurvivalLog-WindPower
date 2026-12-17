@@ -15,14 +15,14 @@ public static class TurbineReport
             : $"weather {weatherName} ({weatherId}), wind {WindOutput.Percent(share)}%";
 
     /// <summary>One turbine: what it makes now in the yard and on the terrace, whether its recipe is shown, and its ids.</summary>
-    public static string Turbine(TurbineKind kind, TurbineSettings settings, float share, bool? recipeShown)
+    public static string Turbine(TurbineKind kind, TurbineSettings settings, float share, bool? recipeShown, int terracePercent)
     {
-        var yard = WindOutput.Shown(WindOutput.Power(settings.RatedPower, share, false));
-        var terrace = WindOutput.Shown(WindOutput.Power(settings.RatedPower, share, true));
+        var yard = WindOutput.Shown(WindOutput.Power(settings.RatedPower, share, false, terracePercent));
+        var terrace = WindOutput.Shown(WindOutput.Power(settings.RatedPower, share, true, terracePercent));
         var recipe = recipeShown switch { true => "shown", false => "not shown yet", null => "unknown" };
         var rated = settings.RatedPower.ToString("0.##", CultureInfo.InvariantCulture);
 
-        return $"{kind.Name}: rated {rated}, now {yard} in the yard and {terrace} on the 2F terrace. Recipe {kind.Ids.Recipe} {recipe}. Package item {kind.Ids.Item}. Shop price {settings.ShopPrice}, stock {settings.ShopStock}.";
+        return $"{kind.Name}: rated {rated}, now {yard} in the yard and {terrace} on the 2F terrace. Recipe {kind.Ids.Recipe} {recipe}{(settings.Enabled ? "" : ", turned off")}. Package item {kind.Ids.Item}. Shop price {settings.ShopPrice}, stock {settings.ShopStock}.";
     }
 
     /// <summary>

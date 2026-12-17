@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0
+
+- The turbines now feel the same wind as the game's Wind Generators. They stand still on clear days and in Heavy Smog, run at half power when it's cloudy, three quarters in rain and the milder cold snaps, and full power in Severe Cold and Heavy Rain. The wind still rises and falls over the hours. Turn off the new `UseGameWind` setting to go back to the old wind and set each weather yourself.
+- The Small Pole and Medium Drum Turbines are now off by default, since the game has its own Small and Medium Wind Generators. Turn on `Enabled` in their sections to get them back. While one is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.
+- New default power: Small 10, Medium 20 and Large 40, the same as the game's generators. New default shop prices: Small 50, Medium 100 and Large 200. If you had changed these settings before, your values stay.
+- The 2F terrace bonus is now the `TerraceBonus` setting, and it starts at 0. Set it to 20 to get the old 20% back.
+- The wind words in the weather box moved to fit the game's winds: Moderate from 40%, Strong from 70% and Gale from 95%.
+
 ## 0.9.14
 
 - Made for Survival Log 1.2.24330.

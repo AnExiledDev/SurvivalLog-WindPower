@@ -10,7 +10,7 @@ public class WindOutputTests
     // A round rating so each weather's share reads easily; the turbines' own ratings are settings.
     private const float Rated = 48f;
 
-    // Weather ids from Config_Weather. The table is the mod's own: the game's WindValue is read by nothing.
+    // Weather ids from Config_Weather. This is the mod's own table, used while UseGameWind is off.
     [Theory]
     [InlineData(12, 0)]   // Heavy Smog: still air
     [InlineData(1, 6)]    // Clear
@@ -24,17 +24,65 @@ public class WindOutputTests
     [InlineData(6, 48)]   // Severe Cold: the full rating
     public void EachWeatherGivesItsShareOfTheRatingInTheYard(int weatherId, int power)
     {
-        Assert.Equal(power, WindOutput.Shown(WindOutput.Power(Rated, WindOutput.Share(weatherId), isOnTerrace: false)));
+        Assert.Equal(power, WindOutput.Shown(WindOutput.Power(Rated, WindOutput.Share(weatherId), isOnTerrace: false, terracePercent: 0)));
     }
 
-    // Severe Cold on the terrace is 48 x 1.2, more than the rating: the terrace is the better spot, not a cap.
+    // With TerraceBonus at 20, Severe Cold on the terrace is 48 x 1.2, more than the rating.
     [Theory]
     [InlineData(6, 58)]
     [InlineData(3, 20)]
     [InlineData(12, 0)]
-    public void TheTerraceGivesAFifthMoreThanTheYard(int weatherId, int power)
+    public void TheTerraceBonusSettingAddsItsShare(int weatherId, int power)
     {
-        Assert.Equal(power, WindOutput.Shown(WindOutput.Power(Rated, WindOutput.Share(weatherId), isOnTerrace: true)));
+        Assert.Equal(power, WindOutput.Shown(WindOutput.Power(Rated, WindOutput.Share(weatherId), isOnTerrace: true, terracePercent: 20)));
+    }
+
+    // The default is 0: the game's wind generators get nothing extra there either.
+    [Fact]
+    public void WithNoTerraceBonusTheTerraceMatchesTheYard()
+    {
+        Assert.Equal(WindOutput.Power(Rated, 0.75f, isOnTerrace: false, terracePercent: 0), WindOutput.Power(Rated, 0.75f, isOnTerrace: true, terracePercent: 0));
+    }
+
+    [Fact]
+    public void ATerraceBonusPastTheMostCountsAsTheMost()
+    {
+        Assert.Equal(2f * Rated, WindOutput.Power(Rated, 1f, isOnTerrace: true, terracePercent: 500));
+        Assert.Equal(Rated, WindOutput.Power(Rated, 1f, isOnTerrace: true, terracePercent: -50));
+    }
+
+    // The game's wind values: 0 clear, 1 cloudy, 1.5 rain and the milder cold, 2 Severe Cold and Heavy Rain.
+    // A turbine rated like the game's Medium generator at full wind makes what that generator makes in every weather.
+    [Theory]
+    [InlineData(0f, 0)]
+    [InlineData(1f, 50)]
+    [InlineData(1.5f, 75)]
+    [InlineData(2f, 100)]
+    public void TheGamesWindGivesHalfItsValueAsAPercent(float windValue, int percent)
+    {
+        Assert.Equal(percent, WindOutput.Percent(WindOutput.GameShare(windValue)));
+        Assert.Equal(windValue * 10f, WindOutput.Power(20f, WindOutput.GameShare(windValue), isOnTerrace: false, terracePercent: 0), 4);
+    }
+
+    [Fact]
+    public void ABrokenGameWindValueCountsAsStillAndAHugeOneIsCapped()
+    {
+        Assert.Equal(0f, WindOutput.GameShare(float.NaN));
+        Assert.Equal(0f, WindOutput.GameShare(-3f));
+        Assert.Equal(WeatherWinds.MostPercent / 100f, WindOutput.GameShare(1000f));
+    }
+
+    // Power Manager's smog setting gives Heavy Smog a share of a clear day's wind, from whichever table is in use.
+    // In the game's table a clear day is still, so it gives nothing there.
+    [Fact]
+    public void SmogWindBorrowsFromWhicheverClearDayWindIsInUse()
+    {
+        float Game(int id) => id == 2 ? 0.5f : 0f;
+        float Breezy(int id) => id == 1 ? 0.4f : 0f;
+
+        Assert.Equal(0f, WindOutput.Share(12, Game, 1f));
+        Assert.Equal(0.2f, WindOutput.Share(12, Breezy, 0.5f), 4);
+        Assert.Equal(0.5f, WindOutput.Share(2, Game, 1f));
     }
 
     [Fact]
@@ -46,7 +94,7 @@ public class WindOutputTests
     [Fact]
     public void ABadShareCountsAsStill()
     {
-        Assert.Equal(0f, WindOutput.Power(Rated, -1f, isOnTerrace: true));
+        Assert.Equal(0f, WindOutput.Power(Rated, -1f, isOnTerrace: true, terracePercent: 20));
         Assert.Equal(0, WindOutput.Percent(-1f));
     }
 
@@ -56,8 +104,8 @@ public class WindOutputTests
     {
         var share = WindOutput.Share(3);
 
-        Assert.Equal(WindOutput.Power(36f, share, isOnTerrace: false) / 2f, WindOutput.Power(18f, share, isOnTerrace: false), 4);
-        Assert.Equal(0f, WindOutput.Power(-5f, share, isOnTerrace: false));
+        Assert.Equal(WindOutput.Power(36f, share, isOnTerrace: false, terracePercent: 0) / 2f, WindOutput.Power(18f, share, isOnTerrace: false, terracePercent: 0), 4);
+        Assert.Equal(0f, WindOutput.Power(-5f, share, isOnTerrace: false, terracePercent: 0));
     }
 
     private static int[] With(string key, int percent)
@@ -153,47 +201,48 @@ public class WindOutputTests
     [Fact]
     public void TheNoteShowsThatTurbinesOwnRating()
     {
-        Assert.StartsWith("Rated 18,", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +20%", "Rainy", 18f, WindOutput.Share(3), "Moderate", isOnTerrace: false));
+        Assert.StartsWith("Rated 18,", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", 18f, WindOutput.Share(3), "Moderate", isOnTerrace: false, terracePercent: 0));
     }
 
     [Fact]
     public void TheNoteShowsTheRatingTheWeatherAndTheWindsShare()
     {
-        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%)", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +20%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: false));
+        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%)", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: false, terracePercent: 20));
     }
 
     [Fact]
     public void ATerraceTurbinesNoteAddsTheTerracesBonus()
     {
-        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%), 2F terrace +20%", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +20%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: true));
+        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%), 2F terrace +20%", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: true, terracePercent: 20));
+    }
+
+    [Fact]
+    public void ATerraceTurbinesNoteSaysNothingExtraWithNoBonus()
+    {
+        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%)", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: true, terracePercent: 0));
     }
 
     // A player read a bare "30" as a wind speed and asked whether 30 was the most. The word says how strong the wind
     // is, and the "/100%" says 100% is full wind, so a gust past it reads as one.
     [Theory]
-    [InlineData(12, "Calm")]       // Heavy Smog makes nothing
-    [InlineData(1, "Light")]       // Clear
-    [InlineData(2, "Light")]       // Cloudy
-    [InlineData(3, "Moderate")]    // Rainy
-    [InlineData(11, "Moderate")]   // Continuous Rain
-    [InlineData(4, "Strong")]      // Mild Cold
-    [InlineData(10, "Strong")]     // Heavy Rain
-    [InlineData(5, "Strong")]      // Moderate Cold
-    [InlineData(6, "Gale")]        // Severe Cold: the full rating
-    public void EachWeathersAverageWindHasItsWord(int weatherId, string word)
+    [InlineData(0f, "Calm")]       // clear days and Heavy Smog
+    [InlineData(1f, "Moderate")]   // Cloudy
+    [InlineData(1.5f, "Strong")]   // rain and the milder cold snaps
+    [InlineData(2f, "Gale")]       // Severe Cold and Heavy Rain: the full rating
+    public void EachOfTheGamesWindsHasItsWord(float windValue, string word)
     {
-        Assert.Equal(word, WindOutput.Strength(WindOutput.Percent(WindOutput.Share(weatherId))).En);
+        Assert.Equal(word, WindOutput.Strength(WindOutput.Percent(WindOutput.GameShare(windValue))).En);
     }
 
     [Theory]
     [InlineData(0, "Calm")]
     [InlineData(1, "Light")]
-    [InlineData(29, "Light")]
-    [InlineData(30, "Moderate")]
-    [InlineData(49, "Moderate")]
-    [InlineData(50, "Strong")]
-    [InlineData(89, "Strong")]
-    [InlineData(90, "Gale")]
+    [InlineData(39, "Light")]
+    [InlineData(40, "Moderate")]
+    [InlineData(69, "Moderate")]
+    [InlineData(70, "Strong")]
+    [InlineData(94, "Strong")]
+    [InlineData(95, "Gale")]
     [InlineData(130, "Gale")]
     public void TheWordChangesAtEachBandsStart(int percent, string word)
     {

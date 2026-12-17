@@ -6,15 +6,25 @@ using System.Text;
 namespace WindPower.Core;
 
 /// <summary>
-/// How much power a wind turbine makes. It turns day and night at a share of its rating that the weather sets (see
-/// <see cref="WeatherWinds"/>, each weather's wind a setting). Since 1.2 the game has its own wind generators,
-/// which use Config_Weather.WindValue. The mod keeps its own table so its turbines and settings stay as
-/// they were. Each turbine's rating is a setting, set below its solar panel's since the wind never stops at night.
+/// How much power a wind turbine makes. It turns day and night at a share of its rating that the weather sets. By
+/// default that share comes from the game's wind (Config_Weather.WindValue, which the game's wind generators
+/// in 1.2 use), so the turbines and the game's generators feel the same wind. The UseGameWind setting can switch to
+/// the mod's own table instead (see <see cref="WeatherWinds"/>, each weather's wind a setting).
 /// </summary>
 public static class WindOutput
 {
-    /// <summary>The 2F terrace stands higher and more open than the yard.</summary>
-    public const float TerraceBonus = 1.2f;
+    /// <summary>The game's strongest wind (Severe Cold and Heavy Rain). The turbines count it as full wind, 100%.</summary>
+    public const float GameFullWind = 2f;
+
+    /// <summary>The weather whose wind Heavy Smog borrows a share of (see <see cref="WindBoosts.AddCalm"/>).</summary>
+    public const int ClearWeatherId = 1;
+
+    /// <summary>
+    /// The share of the rating the game's wind value gives: its full wind of 2 is 100%. A missing or broken value
+    /// counts as still air, and no value goes past the most a weather setting allows.
+    /// </summary>
+    public static float GameShare(float windValue) =>
+        float.IsNaN(windValue) ? 0f : Math.Clamp(windValue / GameFullWind, 0f, WeatherWinds.MostPercent / 100f);
 
     /// <summary>The share of the rating each weather gives at the default settings, by Config_Weather id.</summary>
     public static float Share(int weatherId) => Share(weatherId, WeatherWinds.Defaults);
@@ -38,18 +48,27 @@ public static class WindOutput
     /// (0 to 1) of a clear day's wind (another mod's smog setting, see <see cref="WindBoosts.AddCalm"/>). Every other
     /// weather keeps its own, 0 included.
     /// </summary>
-    public static float Share(int weatherId, IReadOnlyList<int> percents, float calm)
+    public static float Share(int weatherId, IReadOnlyList<int> percents, float calm) => Share(weatherId, id => Share(id, percents), calm);
+
+    /// <summary>
+    /// The weather's share from <paramref name="shareOf"/> (the mod's settings or the game's wind), with Heavy Smog,
+    /// while it has no wind of its own, given <paramref name="calm"/> (0 to 1) of a clear day's wind.
+    /// </summary>
+    public static float Share(int weatherId, Func<int, float> shareOf, float calm)
     {
-        var share = Share(weatherId, percents);
+        var share = shareOf(weatherId);
 
         if (share > 0f || WeatherWinds.IndexOfWeather(weatherId) != WeatherWinds.SmogIndex) return share;
 
-        var clear = WeatherWinds.ClearIndex < percents.Count ? Math.Clamp(percents[WeatherWinds.ClearIndex], 0, WeatherWinds.MostPercent) / 100f : 0f;
-
-        return float.IsNaN(calm) ? 0f : Math.Clamp(calm, 0f, 1f) * clear;
+        return float.IsNaN(calm) ? 0f : Math.Clamp(calm, 0f, 1f) * shareOf(ClearWeatherId);
     }
 
-    public static float Power(float rated, float share, bool isOnTerrace) => Math.Max(0f, rated) * Math.Max(0f, share) * (isOnTerrace ? TerraceBonus : 1f);
+    /// <summary>The most extra a turbine on the 2F terrace can be set to make, in percent.</summary>
+    public const int MostTerracePercent = 100;
+
+    /// <param name="terracePercent">How much more a turbine on the 2F terrace makes, in percent (the TerraceBonus setting).</param>
+    public static float Power(float rated, float share, bool isOnTerrace, int terracePercent) =>
+        Math.Max(0f, rated) * Math.Max(0f, share) * (isOnTerrace ? 1f + Math.Clamp(terracePercent, 0, MostTerracePercent) / 100f : 1f);
 
     /// <summary>The whole number the game's power panel shows and adds up, rounded the way the game rounds.</summary>
     public static int Shown(float power) => (int)Math.Round(power);
@@ -57,16 +76,17 @@ public static class WindOutput
     public static int Percent(float share) => (int)Math.Round(Math.Max(0f, share) * 100f);
 
     /// <summary>
-    /// The word for how hard the wind blows, by its percent of the rating. Smog is still air; clear and cloudy days
-    /// stay light; rain is moderate; the cold snaps and Heavy Rain are strong, and Severe Cold is a gale.
+    /// The word for how hard the wind blows, by its percent of the rating. With the game's wind, clear days and smog
+    /// are still air, Cloudy (50%) is moderate, rain and the milder cold snaps (75%) are strong, and Severe Cold and
+    /// Heavy Rain (100%) are a gale.
     /// </summary>
     public static readonly IReadOnlyList<(int From, Text Word)> Strengths = new[]
     {
         (0, new Text("WindPower_WindCalm", "Calm", "无风")),
         (1, new Text("WindPower_WindLight", "Light", "微风")),
-        (30, new Text("WindPower_WindModerate", "Moderate", "和风")),
-        (50, new Text("WindPower_WindStrong", "Strong", "强风")),
-        (90, new Text("WindPower_WindGale", "Gale", "大风")),
+        (40, new Text("WindPower_WindModerate", "Moderate", "和风")),
+        (70, new Text("WindPower_WindStrong", "Strong", "强风")),
+        (95, new Text("WindPower_WindGale", "Gale", "大风")),
     };
 
     /// <summary>The strongest word whose start the percent has reached.</summary>
@@ -86,14 +106,15 @@ public static class WindOutput
 
     /// <summary>
     /// The line under the turbine's output in the power hover, built like the solar panel's: the game's
-    /// "Rated {0}" text, the weather and how hard the wind blows (its word and its share of the rating), then the terrace's bonus
-    /// when the turbine stands there.
+    /// "Rated {0}" text, the weather and how hard the wind blows (its word and its share of the rating), then the
+    /// terrace's bonus when the turbine stands there and the bonus is above 0.
     /// </summary>
-    public static string Note(string ratedFormat, string windFormat, string terraceText, string weatherName, float rated, float share, string strength, bool isOnTerrace)
+    public static string Note(string ratedFormat, string windFormat, string terraceFormat, string weatherName, float rated, float share, string strength, bool isOnTerrace, int terracePercent)
     {
         var note = string.Format(CultureInfo.InvariantCulture, ratedFormat, Shown(rated)) + ", " + string.Format(CultureInfo.InvariantCulture, windFormat, weatherName, Reading(strength, Percent(share)));
+        var bonus = Math.Clamp(terracePercent, 0, MostTerracePercent);
 
-        return isOnTerrace ? note + ", " + terraceText : note;
+        return isOnTerrace && bonus > 0 ? note + ", " + string.Format(CultureInfo.InvariantCulture, terraceFormat, bonus) : note;
     }
 
     /// <summary>

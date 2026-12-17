@@ -121,7 +121,7 @@ internal sealed class TurbineTables
 
             if (returnsProblem != null) _log($"{kind.Name}: {returnsProblem.Log}, so taking it down gives back {wanted.ReturnPercent}% of its materials");
 
-            var plan = TurbineRows.Plan(kind, materials, wanted.ShopPrice, back);
+            var plan = TurbineRows.Plan(kind, materials, wanted.ShopPrice, back, wanted.Enabled);
             var problems = TurbineRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list, recipe => _ours.Contains(recipe.Pointer)));
 
             if (problems.Count > 0)
@@ -139,7 +139,7 @@ internal sealed class TurbineTables
 
             foreach (var reason in refused) _log($"{kind.Name} field not set: {reason}");
 
-            WriteDyed(kind, materials, views, recipes, english, chinese);
+            WriteDyed(kind, materials, wanted.Enabled, views, recipes, english, chinese);
             written.Add((kind, wanted, materials));
         }
 
@@ -154,19 +154,22 @@ internal sealed class TurbineTables
         // The colored recipe lookups rebuild themselves when this is empty.
         config._dyedRecipeToBase = null;
 
+        // A turned-off turbine keeps its rows, so ones already placed or packed still work, but the game hides its
+        // recipe (IsUseable), and it drops out of the quest rewards, the quest text and the shops.
         var kinds = written.Select(done => done.Kind).ToList();
+        var enabled = written.Where(done => done.Settings.Enabled).Select(done => done.Kind).ToList();
 
-        Step("quest rewards", () => AddToRewards(tables.RewardSets, kinds));
-        Step("quest text", () => AddToQuests(tables.Events, kinds, english, chinese));
-        Step("shop lists", () => AddToShops(tables.Shops, written.Select(done => (done.Kind.Ids.Furniture, done.Settings.ShopStock)).ToList()));
+        Step("quest rewards", () => AddToRewards(tables.RewardSets, kinds, enabled));
+        Step("quest text", () => AddToQuests(tables.Events, kinds, enabled, english, chinese));
+        Step("shop lists", () => AddToShops(tables.Shops, written.Select(done => (done.Kind.Ids.Furniture, done.Settings.Enabled ? done.Settings.ShopStock : 0)).ToList()));
         ShopStock.Restock();
-        KeepReveals(recipes, kinds);
+        KeepReveals(recipes, enabled);
 
         foreach (var (kind, wanted, materials) in written)
         {
             var ids = kind.Ids;
 
-            _log($"{kind.Name} added: item {ids.Item}, furniture {ids.Furniture}, recipe {ids.Recipe}, power row {ids.Electrical}; rated {wanted.RatedPower}, materials {MaterialText(materials)}, price {wanted.ShopPrice}, stock {wanted.ShopStock}");
+            _log($"{kind.Name} added: item {ids.Item}, furniture {ids.Furniture}, recipe {ids.Recipe}, power row {ids.Electrical}; rated {wanted.RatedPower}, materials {MaterialText(materials)}, price {wanted.ShopPrice}, stock {wanted.ShopStock}{(wanted.Enabled ? "" : "; turned off, so it can't be crafted or bought")}");
         }
     }
 
@@ -174,13 +177,13 @@ internal sealed class TurbineTables
     /// Writes a turbine's colored packages, one for each dye whose solar panel rows are there to copy. A dye that
     /// cannot be written is left out and the others still are: the plain turbine works without them.
     /// </summary>
-    private void WriteDyed(TurbineKind kind, int[] materials, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    private void WriteDyed(TurbineKind kind, int[] materials, bool isCraftable, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
     {
         var skipped = new List<string>();
 
         foreach (var dye in Dyes.All)
         {
-            var plan = new TurbinePlan(Dyes.Rows(kind, dye, materials), Dyes.Texts(kind, dye));
+            var plan = new TurbinePlan(Dyes.Rows(kind, dye, materials, isCraftable), Dyes.Texts(kind, dye));
             var problems = TurbineRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list, recipe => _ours.Contains(recipe.Pointer)));
 
             if (problems.Count > 0)
@@ -230,8 +233,11 @@ internal sealed class TurbineTables
         _log("the turbines can be dyed");
     }
 
-    /// <summary>Adds each turbine's recipe to the quest rewards that show its solar panel or battery.</summary>
-    private void AddToRewards(Il2CppDictionary.Dictionary<int, Config_RewardSet>? sets, IReadOnlyList<TurbineKind> kinds)
+    /// <summary>
+    /// Adds each turned-on turbine's recipe to the quest rewards that show its solar panel or battery, and takes a
+    /// turned-off one's back out.
+    /// </summary>
+    private void AddToRewards(Il2CppDictionary.Dictionary<int, Config_RewardSet>? sets, IReadOnlyList<TurbineKind> kinds, IReadOnlyList<TurbineKind> enabled)
     {
         if (sets == null || sets.Count == 0) return;
 
@@ -245,8 +251,9 @@ internal sealed class TurbineTables
             }
 
             var set = sets[setId];
-            var recipes = kinds.Where(kind => kind.RewardSets.Contains(setId)).Select(kind => kind.Ids.Recipe).ToList();
-            var next = Unlocks.WithRecipes(ToArray(set.ShowProductionList), recipes);
+            var ours = kinds.Where(kind => kind.RewardSets.Contains(setId)).Select(kind => kind.Ids.Recipe).ToList();
+            var recipes = enabled.Where(kind => kind.RewardSets.Contains(setId)).Select(kind => kind.Ids.Recipe).ToList();
+            var next = Unlocks.Recipes(ToArray(set.ShowProductionList), ours, recipes);
 
             if (next != null) set.ShowProductionList = RowFields.ToList(next);
 
@@ -254,8 +261,11 @@ internal sealed class TurbineTables
         }
     }
 
-    /// <summary>Adds each turbine's line at the end of its quest's text, in both languages and in the quest row itself.</summary>
-    private void AddToQuests(Il2CppDictionary.Dictionary<int, Config_Event>? events, IReadOnlyList<TurbineKind> kinds, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    /// <summary>
+    /// Adds each turned-on turbine's line at the end of its quest's text, in both languages and in the quest row
+    /// itself, and takes a turned-off one's line back out.
+    /// </summary>
+    private void AddToQuests(Il2CppDictionary.Dictionary<int, Config_Event>? events, IReadOnlyList<TurbineKind> kinds, IReadOnlyList<TurbineKind> enabled, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
     {
         if (events == null || events.Count == 0) return;
 
@@ -273,16 +283,18 @@ internal sealed class TurbineTables
             var quest = events[kind.Quest];
             var key = string.IsNullOrEmpty(quest.EventDes) ? kind.QuestLine.Key : quest.EventDes;
 
-            if (english.ContainsKey(key) && Unlocks.WithLine(english[key], kind.QuestLine.En, "\n") is { } en) english[key] = en;
+            Func<string?, string, string, string?> change = enabled.Contains(kind) ? Unlocks.WithLine : Unlocks.WithoutLine;
 
-            if (chinese.ContainsKey(key) && Unlocks.WithLine(chinese[key], kind.QuestLine.Zh, "\n") is { } zh) chinese[key] = zh;
+            if (english.ContainsKey(key) && change(english[key], kind.QuestLine.En, "\n") is { } en) english[key] = en;
 
-            if (Unlocks.WithLine(quest.EventDes_Local, kind.QuestLine.Zh, "\\n") is { } local) quest.EventDes_Local = local;
+            if (chinese.ContainsKey(key) && change(chinese[key], kind.QuestLine.Zh, "\n") is { } zh) chinese[key] = zh;
+
+            if (change(quest.EventDes_Local, kind.QuestLine.Zh, "\\n") is { } local) quest.EventDes_Local = local;
 
             done.Add(kind);
         }
 
-        foreach (var (quest, lines) in Unlocks.QuestLines(done))
+        foreach (var (quest, lines) in Unlocks.QuestLines(done, enabled.Contains))
             Claims.AddedTo(Plugin.Guid, nameof(Config_Event), quest, nameof(Config_Event.EventDes_Local), lines);
     }
 

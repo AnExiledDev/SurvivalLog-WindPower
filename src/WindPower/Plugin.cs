@@ -17,7 +17,7 @@ namespace WindPower;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.9.14";
+    private const string Version = "0.10.0";
 
     public override void Load()
     {
@@ -31,6 +31,17 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueRange<int>(0, WindVariation.MostPercent)));
 
         LiveSettings.Watch(variation, percent => WindSettings.VariationPercent = percent);
+
+        var useGameWind = Config.Bind("Wind", "UseGameWind", true,
+            "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.\n" +
+            "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，阴天 50%，下雨和较轻的寒潮 75%，「重度寒潮」和暴雨 100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。");
+        var terrace = Config.Bind("Wind", "TerraceBonus", 0, new ConfigDescription(
+            $"How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to {WindOutput.MostTerracePercent}.\n" +
+            $"风机装在二楼露台时多发多少电，按百分比计。0 表示露台和院子一样。最多 {WindOutput.MostTerracePercent}。",
+            new AcceptableValueRange<int>(0, WindOutput.MostTerracePercent)));
+
+        LiveSettings.Watch(useGameWind, isOn => WindSettings.UseGameWind = isOn);
+        LiveSettings.Watch(terrace, percent => WindSettings.TerracePercent = percent);
         BindWeathers();
         _returnPercent = Config.Bind("Dismantle", "ReturnPercent", MaterialList.DefaultReturnPercent, new ConfigDescription(
             "How much of a turbine's materials taking it down gives back, as a percent of its recipe. 50 is about half, like the game's furniture. 0 gives nothing back and 100 gives back everything. A turbine whose Returns list is filled in gives back that list instead.\n" +
@@ -99,8 +110,8 @@ public sealed class Plugin : BasePlugin
                     ? (" Any weather a game update adds uses this too.", "游戏更新新增的天气也使用此项。")
                     : ("", "");
             var entry = Config.Bind("Weather", weather.Key, weather.DefaultPercent, new ConfigDescription(
-                $"How hard the wind blows in {weather.Name}, as a percent of full wind. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.{note}\n" +
-                $"{weather.Chinese}的风力，按满风力的百分比计。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。{chineseNote}",
+                $"How hard the wind blows in {weather.Name}, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.{note}\n" +
+                $"{weather.Chinese}的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。{chineseNote}",
                 new AcceptableValueRange<int>(0, WeatherWinds.MostPercent)));
 
             LiveSettings.Watch(entry, percent => WindSettings.SetWeather(index, percent));
@@ -114,13 +125,17 @@ public sealed class Plugin : BasePlugin
         var name = kind.Name;
         var chinese = kind.ChineseName;
         var defaults = kind.Defaults;
-        var terrace = kind == TurbineRows.Small ? "" : ", and a turbine on the 2F terrace makes 20% more";
-        var terraceChinese = kind == TurbineRows.Small ? "" : "，装在二楼露台的多发 20%";
+        var (match, matchChinese) = kind == TurbineRows.Small ? (" The game's Small Wind Generator makes 10 in the same wind.", "游戏的「小型风力发电机」在同样的风里发 10。")
+            : kind == TurbineRows.Medium ? (" The game's Medium Wind Generator makes 20 in the same wind.", "游戏的「中型风力发电机」在同样的风里发 20。")
+            : ("", "");
+        var (enabledNote, enabledChinese) = kind == TurbineRows.Large
+            ? ($"Whether the {name} can be crafted and bought. The game has no wind generator this big.", $"是否可以制作和购买{chinese}。游戏里没有这么大的风力发电机。")
+            : ($"Whether the {name} can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size.", $"是否可以制作和购买{chinese}。默认关闭，因为游戏现在有同尺寸的风力发电机。");
         var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={MaterialList.MostKinds}", $"ModManager.MaxCount={MaterialList.MostOfOne}" };
 
         var rated = Config.Bind(section, "RatedPower", defaults.RatedPower, new ConfigDescription(
-            $"The power the {name} makes on average in full wind (100%, which is the wind in Severe Cold at the default Weather settings). In calmer weather it makes a share of this{terrace}. Variation moves the power up and down over the hours.\n" +
-            $"{chinese}在满风力（100%，默认 Weather 设置下就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分{terraceChinese}。「Variation」会让它随时间上下浮动。",
+            $"The power the {name} makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours.{match}\n" +
+            $"{chinese}在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。{matchChinese}",
             new AcceptableValueRange<float>(1f, 200f)));
         var materials = Config.Bind(section, TurbineChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
             $"What crafting a {name} Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
@@ -140,10 +155,14 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueRange<int>(0, 20)));
 
         // Uninstall prep holds the stock at 0, so the shops stop listing the turbine.
-        TurbineSettings Read() => new(rated.Value, materials.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, _returnPercent!.Value, returns.Value);
+        var enabled = Config.Bind(section, "Enabled", defaults.Enabled,
+            $"{enabledNote} When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.\n" +
+            $"{enabledChinese}关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。");
+
+        TurbineSettings Read() => new(rated.Value, materials.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, _returnPercent!.Value, returns.Value, enabled.Value);
 
         _reads[kind] = Read;
-        LiveSettings.Watch(() => WindSettings.Set(kind, Read()), rated, materials, returns, price, stock, _uninstallPrep!, _returnPercent!);
+        LiveSettings.Watch(() => WindSettings.Set(kind, Read()), rated, materials, returns, price, stock, enabled, _uninstallPrep!, _returnPercent!);
     }
 
     private ConfigEntry<bool>? _uninstallPrep;
