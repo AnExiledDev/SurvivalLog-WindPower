@@ -4,6 +4,8 @@ using System.Linq;
 
 namespace WindPower.Core;
 
+// text-rules: the weather names here go only into the config descriptions Plugin binds, which keep both languages.
+
 /// <summary>One weather's wind setting: the Config_Weather ids it covers and its default percent of full wind.</summary>
 public sealed record WeatherWind(string Key, string Name, string Chinese, int[] Ids, int DefaultPercent);
 
