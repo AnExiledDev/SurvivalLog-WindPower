@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace WindPower.Core;
 
@@ -23,8 +24,8 @@ public static class TurbineChoices
 
     /// <param name="settings">Each turbine's settings, in the order of <see cref="TurbineRows.All"/>.</param>
     /// <param name="recipeUsing">The id of a stock recipe made of these materials in any order, or null.</param>
-    /// <param name="recipeName">The name of what a stock recipe makes, in both languages, when it can be found.</param>
-    public static IReadOnlyList<TurbineChoice> Of(IReadOnlyList<TurbineSettings> settings, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, Func<int, (string English, string Chinese)?>? recipeName = null)
+    /// <param name="recipeName">The name of what a stock recipe makes, when it can be found.</param>
+    public static IReadOnlyList<TurbineChoice> Of(IReadOnlyList<TurbineSettings> settings, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, Func<int, Phrase?>? recipeName = null)
     {
         var chosen = new List<TurbineChoice>();
 
@@ -45,11 +46,11 @@ public static class TurbineChoices
         return chosen;
     }
 
-    /// <summary>Why the turbine cannot use the list in this setting, "English\nChinese", or "" when it can.</summary>
-    public static string Problem(IReadOnlyList<TurbineChoice> choices, string section, string key) => Find(choices, section) is not { } choice ? "" : key switch
+    /// <summary>Why the turbine cannot use the list in this setting, in the player's language, or "" when it can.</summary>
+    public static string Problem(IReadOnlyList<TurbineChoice> choices, string section, string key, bool isChinese) => Find(choices, section) is not { } choice ? "" : key switch
     {
-        MaterialsKey => choice.MaterialsProblem?.Player ?? "",
-        ReturnsKey => choice.ReturnsProblem?.Player ?? "",
+        MaterialsKey => choice.MaterialsProblem?.Reason.Pick(isChinese) ?? "",
+        ReturnsKey => choice.ReturnsProblem?.Reason.Pick(isChinese) ?? "",
         _ => "",
     };
 
@@ -57,10 +58,9 @@ public static class TurbineChoices
     public static string Blank(IReadOnlyList<TurbineChoice> choices, string section, string key) =>
         key == ReturnsKey && Find(choices, section) is { } choice ? MaterialList.Pairs(choice.Share) : "";
 
-    public static string BlankNote(IReadOnlyList<TurbineChoice> choices, string section, string key) =>
-        key == ReturnsKey && Find(choices, section) is { } choice
-            ? $"Follows Return percent: {choice.Percent}% of the materials.\n按「Return percent」返还材料的 {choice.Percent}%。"
-            : "";
+    /// <summary>The line under a blank Returns, in the player's language.</summary>
+    public static string BlankNote(IReadOnlyList<TurbineChoice> choices, string section, string key, bool isChinese) =>
+        key == ReturnsKey && Find(choices, section) is { } choice ? Texts.ReturnsNotes.Blank.Say(isChinese, choice.Percent) : "";
 
     private static TurbineChoice? Find(IReadOnlyList<TurbineChoice> choices, string section) => choices.FirstOrDefault(choice => choice.Kind.Section == section);
 }

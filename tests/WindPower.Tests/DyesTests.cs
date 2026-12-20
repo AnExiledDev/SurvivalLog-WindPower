@@ -79,7 +79,7 @@ public class DyesTests
     [Fact]
     public void APackageIsNamedForItsColor()
     {
-        var texts = Dyes.Texts(TurbineRows.Large, Dyes.All[3]);
+        var texts = Dyes.Lines(TurbineRows.Large, Dyes.All[3]);
 
         Assert.Equal("Dusk Blue Large Mast Turbine Package", texts[0].En);
         Assert.Equal("暮蓝大型桅杆风机包裹", texts[0].Zh);

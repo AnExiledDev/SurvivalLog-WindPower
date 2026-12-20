@@ -105,7 +105,7 @@ public static class DevCheats
     {
         if (Bag() is not { } bag) return NotInGame;
 
-        return string.Join("\n", Dyes.All.Select(dye => Give(bag, dye.Item, 1, dye.En + " Dye")));
+        return string.Join("\n", Dyes.All.Select(dye => Give(bag, dye.Item, 1, dye.Name.En + " Dye")));
     }
 
     [DisplayName("Show recipes and returns\n查看配方和返还")]

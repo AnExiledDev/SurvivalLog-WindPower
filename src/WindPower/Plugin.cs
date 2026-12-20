@@ -13,11 +13,11 @@ using WindPower.Core;
 namespace WindPower;
 
 [BepInPlugin(Guid, "Wind Power", Version)]
-[BepInDependency("com.dev.survivallog.exiledtoolkit", ">=0.28.0")]
+[BepInDependency("com.dev.survivallog.exiledtoolkit", ">=0.33.0")]
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.10.0";
+    private const string Version = "0.10.1";
 
     public override void Load()
     {
@@ -123,7 +123,7 @@ public sealed class Plugin : BasePlugin
     {
         var section = kind.Section;
         var name = kind.Name;
-        var chinese = kind.ChineseName;
+        var chinese = kind.DisplayName.Zh;
         var defaults = kind.Defaults;
         var (match, matchChinese) = kind == TurbineRows.Small ? (" The game's Small Wind Generator makes 10 in the same wind.", "游戏的「小型风力发电机」在同样的风里发 10。")
             : kind == TurbineRows.Medium ? (" The game's Medium Wind Generator makes 20 in the same wind.", "游戏的「中型风力发电机」在同样的风里发 20。")

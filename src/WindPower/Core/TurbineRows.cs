@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using ExiledToolkit.Kit;
 
 namespace WindPower.Core;
 
@@ -21,9 +22,20 @@ public sealed record RowField(string Name, object Value);
 /// <summary>A row to add: a copy of the stock row <paramref name="CopyFrom"/> under <paramref name="Id"/>, with these fields changed.</summary>
 public sealed record RowPlan(Table Table, int Id, int CopyFrom, IReadOnlyList<RowField> Fields);
 
-public sealed record Text(string Key, string En, string Zh);
+/// <summary>A line the mod writes into the game's text tables under <paramref name="Key"/>.</summary>
+public sealed record Text(string Key, FilledPhrase Line)
+{
+    public Text(string key, Phrase phrase)
+        : this(key, phrase.With())
+    {
+    }
 
-public sealed record TurbinePlan(IReadOnlyList<RowPlan> Rows, IReadOnlyList<Text> Texts);
+    public string En => Line.En;
+
+    public string Zh => Line.Zh;
+}
+
+public sealed record TurbinePlan(IReadOnlyList<RowPlan> Rows, IReadOnlyList<Text> Lines);
 
 /// <summary>What the game's tables hold at one id, as far as writing our rows is concerned.</summary>
 public enum Slot
@@ -64,11 +76,11 @@ public static class TurbineRows
     /// </summary>
     public const string WindLabelKey = "WindPower_WindLabel";
 
-    public static readonly IReadOnlyList<Text> SharedTexts = WindOutput.Strengths.Select(strength => strength.Word).Concat(new[]
+    public static readonly IReadOnlyList<Text> SharedLines = WindOutput.Strengths.Select(strength => strength.Word).Concat(new[]
     {
-        new Text(WindNoteKey, "{0}, wind {1}", "{0}风力 {1}"),
-        new Text(TerraceNoteKey, "2F terrace +{0}%", "二楼露台 +{0}%"),
-        new Text(WindLabelKey, "Turbine Wind", "风机风力"),
+        new Text(WindNoteKey, Texts.WindNote),
+        new Text(TerraceNoteKey, Texts.TerraceNote),
+        new Text(WindLabelKey, Texts.WindLabel),
     }).ToList();
 
     /// <summary>
@@ -77,7 +89,7 @@ public static class TurbineRows
     /// </summary>
     public static readonly TurbineKind Medium = new()
     {
-        Name = "Medium Drum Turbine",
+        DisplayName = Texts.Medium.Name,
         Size = "Medium",
         // Far above the game's ids (1.1.20151: item 70152, furniture 90291, recipe 1703, power row 19), so an
         // update is unlikely to reach them.
@@ -95,27 +107,19 @@ public static class TurbineRows
         RevealedWith = 309,
         RewardSets = new[] { 6237, 66011, 48000 },
         Quest = 40421,
-        QuestLine = new Text("Event_EventDes_40421",
-            "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
-            "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。"),
+        QuestKey = "Event_EventDes_40421",
+        QuestLine = Texts.Medium.QuestLine,
         SaveMarker = "WindPower.Turbine.Medium:",
         Defaults = new TurbineSettings(RatedPower: 20f, Materials: "20004:4, 20104:2, 20210:2", ShopPrice: 100, ShopStock: 2, Enabled: false),
-        Texts = new[]
-        {
-            new Text("WindPower_Medium_Package", "Medium Drum Turbine Package", "中型筒式风机包裹"),
-            new Text("WindPower_Medium_Name", "Medium Drum Turbine", "中型筒式风机"),
-            new Text("WindPower_Medium_Des",
-                "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-                "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。"),
-            new Text("WindPower_Medium_Unpack", "Unpack Medium Drum Turbine Package", "拆封 中型筒式风机包裹"),
-            new Text("WindPower_Medium_Unpacking", "Unpacking Medium Drum Turbine Package...", "拆封 中型筒式风机包裹中…"),
-        },
+        Package = Texts.Medium.Package,
+        Description = Texts.Medium.Description,
+        DyedPackage = Texts.Medium.DyedPackage,
     };
 
     /// <summary>A three-blade turbine on a mast, whose top swings round into gusts. It is revealed with the batteries, from the storage quest on.</summary>
     public static readonly TurbineKind Large = new()
     {
-        Name = "Large Mast Turbine",
+        DisplayName = Texts.Large.Name,
         Size = "Large",
         Ids = new RowIds(Item: 910001, Furniture: 910001, Electrical: 910, Recipe: 9101, Action: 100910001, Effect: 100910001),
         Stock = new RowIds(Item: 14011, Furniture: 40002, Electrical: 6, Recipe: 310, Action: 100014011, Effect: 100014011),
@@ -132,22 +136,14 @@ public static class TurbineRows
         RevealedWith = 311,
         RewardSets = new[] { 6238, 66011, 48000 },
         Quest = 40422,
-        QuestLine = new Text("Event_EventDes_40422",
-            "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Mast Turbine would keep it coming all night.",
-            "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。"),
+        QuestKey = "Event_EventDes_40422",
+        QuestLine = Texts.Large.QuestLine,
         // The marker 0.1 to 0.3 wrote, kept so their saves still load as turbines.
         SaveMarker = "WindPower.Turbine:",
         Defaults = new TurbineSettings(RatedPower: 40f, Materials: "20004:5, 20104:3, 20210:3, 20373:1", ShopPrice: 200, ShopStock: 2),
-        Texts = new[]
-        {
-            new Text("WindPower_Large_Package", "Large Mast Turbine Package", "大型桅杆风机包裹"),
-            new Text("WindPower_Large_Name", "Large Mast Turbine", "大型桅杆风机"),
-            new Text("WindPower_Large_Des",
-                "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-                "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。"),
-            new Text("WindPower_Large_Unpack", "Unpack Large Mast Turbine Package", "拆封 大型桅杆风机包裹"),
-            new Text("WindPower_Large_Unpacking", "Unpacking Large Mast Turbine Package...", "拆封 大型桅杆风机包裹中…"),
-        },
+        Package = Texts.Large.Package,
+        Description = Texts.Large.Description,
+        DyedPackage = Texts.Large.DyedPackage,
     };
 
     /// <summary>
@@ -156,7 +152,7 @@ public static class TurbineRows
     /// </summary>
     public static readonly TurbineKind Small = new()
     {
-        Name = "Small Pole Turbine",
+        DisplayName = Texts.Small.Name,
         Size = "Small",
         Ids = new RowIds(Item: 910003, Furniture: 910003, Electrical: 912, Recipe: 9103, Action: 100910003, Effect: 100910003),
         Stock = new RowIds(Item: 14009, Furniture: 40000, Electrical: 1, Recipe: 308, Action: 100014009, Effect: 100014009),
@@ -173,21 +169,13 @@ public static class TurbineRows
         RevealedWith = 308,
         RewardSets = new[] { 6237, 66011, 48000 },
         Quest = 40421,
-        QuestLine = new Text("Event_EventDes_40421",
-            "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Pole Turbine.",
-            "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型立杆风机。"),
+        QuestKey = "Event_EventDes_40421",
+        QuestLine = Texts.Small.QuestLine,
         SaveMarker = "WindPower.Turbine.Small:",
         Defaults = new TurbineSettings(RatedPower: 10f, Materials: "20004:3, 20104:1, 20210:1", ShopPrice: 50, ShopStock: 2, Enabled: false),
-        Texts = new[]
-        {
-            new Text("WindPower_Small_Package", "Small Pole Turbine Package", "小型立杆风机包裹"),
-            new Text("WindPower_Small_Name", "Small Pole Turbine", "小型立杆风机"),
-            new Text("WindPower_Small_Des",
-                "Small pole turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
-                "小型立杆风机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。"),
-            new Text("WindPower_Small_Unpack", "Unpack Small Pole Turbine Package", "拆封 小型立杆风机包裹"),
-            new Text("WindPower_Small_Unpacking", "Unpacking Small Pole Turbine Package...", "拆封 小型立杆风机包裹中…"),
-        },
+        Package = Texts.Small.Package,
+        Description = Texts.Small.Description,
+        DyedPackage = Texts.Small.DyedPackage,
     };
 
     // The small one last, so its line in the solar quest comes after the medium one's and older settings keep their place.
@@ -209,7 +197,9 @@ public static class TurbineRows
         var unpack = kind.Key("Unpack");
         var unpacking = kind.Key("Unpacking");
 
-        string Zh(string key) => kind.Texts.First(text => text.Key == key).Zh;
+        var lines = kind.Lines;
+
+        string Zh(string key) => lines.First(text => text.Key == key).Zh;
 
         var rows = new[]
         {
@@ -273,7 +263,7 @@ public static class TurbineRows
             }),
         };
 
-        return new TurbinePlan(rows, kind.Texts);
+        return new TurbinePlan(rows, lines);
     }
 
     /// <summary>

@@ -34,7 +34,7 @@ internal sealed class WeatherPage
         if (turn.Send == PageSend.Nothing) return;
 
         var percent = WindPatches.WindPercent();
-        var reading = PageCalls.Reading(percent, WindPatches.Local(TurbineRows.WindLabelKey, "Turbine Wind"), WindPatches.StrengthWord(percent));
+        var reading = PageCalls.Reading(percent, WindPatches.Local(TurbineRows.WindLabelKey, Texts.WindLabel.En), WindPatches.StrengthWord(percent));
         var javaScript = turn.Send == PageSend.Install ? PageCalls.Install(Script(), reading) : PageCalls.Check(reading);
 
         if (Run(javaScript, now) is { } line) _log(line);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.
+- If you play with a community translation pack, the turbine names, descriptions and wind words now show. Before, you could see text keys in their place.
+- In Chinese, the Mod Manager note for a materials list that can't be read now says what is wrong with it, like the English one does.
+
 ## 0.10.0
 
 - The turbines now feel the same wind as the game's Wind Generators. They stand still on clear days and in Heavy Smog, run at half power when it's cloudy, three quarters in rain and the milder cold snaps, and full power in Severe Cold and Heavy Rain. The wind still rises and falls over the hours. Turn off the new `UseGameWind` setting to go back to the old wind and set each weather yourself.

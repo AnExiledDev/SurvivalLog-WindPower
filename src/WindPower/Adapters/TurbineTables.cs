@@ -26,8 +26,8 @@ internal sealed class TurbineTables
     private const float CheckSeconds = 1f;
     private const double RevealPollSeconds = 5;
 
-    // The six row tables, the reward sets, the quests, the shop lists, and the two languages.
-    private const int Watched = 11;
+    // The six row tables, the reward sets, the quests, the shop lists, and the English, Chinese and pack text.
+    private const int Watched = 12;
 
     private readonly Action<string> _log;
     private readonly IntPtr[] _seen = new IntPtr[Watched];
@@ -59,10 +59,9 @@ internal sealed class TurbineTables
         _nextCheckAt = now + CheckSeconds;
 
         var config = GameSingleton.Existing<ConfigManager>();
-        var english = config?.customCache?.EnglishLanguageMap;
-        var chinese = config?.customCache?.ChineseLanguageMap;
+        var text = GameText.Of(config);
 
-        if (config == null || english == null || chinese == null) return;
+        if (config == null || text == null) return;
 
         KeepDyeable(config);
 
@@ -70,19 +69,19 @@ internal sealed class TurbineTables
 
         if (!tables.HasRows) return;
 
-        tables.Pointers(_seen, english, chinese);
+        tables.Pointers(_seen, text);
 
         var settings = WindSettings.Current;
 
         if (ReferenceEquals(settings, _appliedSettings) && _seen.AsSpan().SequenceEqual(_applied)) return;
 
         // Marked as applied only once the write is through, so one that fails partway is tried again at the next check.
-        Write(config, tables, english, chinese, settings);
+        Write(config, tables, text, settings);
         _seen.CopyTo(_applied, 0);
         _appliedSettings = settings;
     }
 
-    private void Write(ConfigManager config, Tables tables, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese, IReadOnlyList<TurbineSettings> settings)
+    private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<TurbineSettings> settings)
     {
         var views = new Dictionary<Table, ITableView>
         {
@@ -104,7 +103,7 @@ internal sealed class TurbineTables
         foreach (var (table, id) in RowsOf(ids))
             views[table].Keep(id, before, _ours);
 
-        SetTexts(TurbineRows.SharedTexts, english, chinese);
+        WriteLines(text, TurbineRows.SharedLines);
 
         var written = new List<(TurbineKind Kind, TurbineSettings Settings, int[] Materials)>();
         var items = tables.Items!;
@@ -131,7 +130,7 @@ internal sealed class TurbineTables
                 continue;
             }
 
-            SetTexts(plan.Texts, english, chinese);
+            WriteLines(text, plan.Lines);
 
             var refused = new List<string>();
 
@@ -139,7 +138,7 @@ internal sealed class TurbineTables
 
             foreach (var reason in refused) _log($"{kind.Name} field not set: {reason}");
 
-            WriteDyed(kind, materials, wanted.Enabled, views, recipes, english, chinese);
+            WriteDyed(kind, materials, wanted.Enabled, views, recipes, text);
             written.Add((kind, wanted, materials));
         }
 
@@ -160,7 +159,7 @@ internal sealed class TurbineTables
         var enabled = written.Where(done => done.Settings.Enabled).Select(done => done.Kind).ToList();
 
         Step("quest rewards", () => AddToRewards(tables.RewardSets, kinds, enabled));
-        Step("quest text", () => AddToQuests(tables.Events, kinds, enabled, english, chinese));
+        Step("quest text", () => AddToQuests(tables.Events, kinds, enabled, text));
         Step("shop lists", () => AddToShops(tables.Shops, written.Select(done => (done.Kind.Ids.Furniture, done.Settings.Enabled ? done.Settings.ShopStock : 0)).ToList()));
         ShopStock.Restock();
         KeepReveals(recipes, enabled);
@@ -177,27 +176,27 @@ internal sealed class TurbineTables
     /// Writes a turbine's colored packages, one for each dye whose solar panel rows are there to copy. A dye that
     /// cannot be written is left out and the others still are: the plain turbine works without them.
     /// </summary>
-    private void WriteDyed(TurbineKind kind, int[] materials, bool isCraftable, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    private void WriteDyed(TurbineKind kind, int[] materials, bool isCraftable, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, GameText text)
     {
         var skipped = new List<string>();
 
         foreach (var dye in Dyes.All)
         {
-            var plan = new TurbinePlan(Dyes.Rows(kind, dye, materials, isCraftable), Dyes.Texts(kind, dye));
+            var plan = new TurbinePlan(Dyes.Rows(kind, dye, materials, isCraftable), Dyes.Lines(kind, dye));
             var problems = TurbineRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list, recipe => _ours.Contains(recipe.Pointer)));
 
             if (problems.Count > 0)
             {
-                skipped.Add($"{dye.En} ({string.Join("; ", problems)})");
+                skipped.Add($"{dye.Name.En} ({string.Join("; ", problems)})");
 
                 continue;
             }
 
-            SetTexts(plan.Texts, english, chinese);
+            WriteLines(text, plan.Lines);
 
             foreach (var row in plan.Rows)
             foreach (var reason in views[row.Table].Write(row, _ours))
-                _log($"{dye.En} {kind.Name} field not set: {reason}");
+                _log($"{dye.Name.En} {kind.Name} field not set: {reason}");
         }
 
         if (skipped.Count > 0) _log($"the {kind.Name} cannot be crafted in these colors: {string.Join(", ", skipped)}");
@@ -262,10 +261,10 @@ internal sealed class TurbineTables
     }
 
     /// <summary>
-    /// Adds each turned-on turbine's line at the end of its quest's text, in both languages and in the quest row
+    /// Adds each turned-on turbine's line at the end of its quest's text, in every text table and in the quest row
     /// itself, and takes a turned-off one's line back out.
     /// </summary>
-    private void AddToQuests(Il2CppDictionary.Dictionary<int, Config_Event>? events, IReadOnlyList<TurbineKind> kinds, IReadOnlyList<TurbineKind> enabled, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    private void AddToQuests(Il2CppDictionary.Dictionary<int, Config_Event>? events, IReadOnlyList<TurbineKind> kinds, IReadOnlyList<TurbineKind> enabled, GameText text)
     {
         if (events == null || events.Count == 0) return;
 
@@ -281,13 +280,11 @@ internal sealed class TurbineTables
             }
 
             var quest = events[kind.Quest];
-            var key = string.IsNullOrEmpty(quest.EventDes) ? kind.QuestLine.Key : quest.EventDes;
+            var key = string.IsNullOrEmpty(quest.EventDes) ? kind.QuestKey : quest.EventDes;
 
             Func<string?, string, string, string?> change = enabled.Contains(kind) ? Unlocks.WithLine : Unlocks.WithoutLine;
 
-            if (english.ContainsKey(key) && change(english[key], kind.QuestLine.En, "\n") is { } en) english[key] = en;
-
-            if (chinese.ContainsKey(key) && change(chinese[key], kind.QuestLine.Zh, "\n") is { } zh) chinese[key] = zh;
+            text.Change(key, kind.QuestLine, (line, part) => change(line, part, "\n"));
 
             if (change(quest.EventDes_Local, kind.QuestLine.Zh, "\\n") is { } local) quest.EventDes_Local = local;
 
@@ -401,13 +398,9 @@ internal sealed class TurbineTables
         return null;
     }
 
-    private static void SetTexts(IEnumerable<Text> texts, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    private static void WriteLines(GameText text, IEnumerable<Text> lines)
     {
-        foreach (var text in texts)
-        {
-            english[text.Key] = text.En;
-            chinese[text.Key] = text.Zh;
-        }
+        foreach (var line in lines) text.Write(line.Key, line.Line);
     }
 
     private static string MaterialText(IEnumerable<int> materials) => string.Join(", ", materials.GroupBy(id => id).Select(group => $"{group.Key}:{group.Count()}"));
@@ -464,8 +457,10 @@ internal sealed class TurbineTables
         /// <summary>Whether all six row tables are loaded. The others are optional: without one, its step is skipped.</summary>
         public bool HasRows => IsLoaded(Items) && IsLoaded(Furniture) && IsLoaded(Electrical) && IsLoaded(Recipes) && IsLoaded(Actions) && IsLoaded(Effects);
 
-        public void Pointers(IntPtr[] into, Il2CppObjectBase english, Il2CppObjectBase chinese)
+        public void Pointers(IntPtr[] into, GameText text)
         {
+            var (english, chinese, pack) = text.Pointers;
+
             into[0] = Pointer(Items);
             into[1] = Pointer(Furniture);
             into[2] = Pointer(Electrical);
@@ -475,8 +470,9 @@ internal sealed class TurbineTables
             into[6] = Pointer(RewardSets);
             into[7] = Pointer(Events);
             into[8] = Pointer(Shops);
-            into[9] = english.Pointer;
-            into[10] = chinese.Pointer;
+            into[9] = english;
+            into[10] = chinese;
+            into[11] = pack;
         }
 
         private static bool IsLoaded<T>(Il2CppDictionary.Dictionary<int, T>? table) => table != null && table.Count > 0;

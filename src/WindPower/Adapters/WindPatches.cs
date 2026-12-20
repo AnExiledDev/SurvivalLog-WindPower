@@ -212,7 +212,7 @@ internal static class WindPatches
             var rated = Rated(kind);
             var share = Wind();
             var isOnTerrace = IsOnTerrace(__0);
-            var note = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, "{0}, wind {1}"), Local(TurbineRows.TerraceNoteKey, "2F terrace +{0}%"), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace, WindSettings.TerracePercent);
+            var note = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, Texts.WindNote.En), Local(TurbineRows.TerraceNoteKey, Texts.TerraceNote.En), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace, WindSettings.TerracePercent);
 
             __result.PowerCur = WindOutput.Shown(WindOutput.Power(rated, share, isOnTerrace, WindSettings.TerracePercent));
             __result.NoteText = note;
@@ -301,8 +301,7 @@ internal static class WindPatches
         }
     }
 
-    /// <summary>The game's text for <paramref name="key"/> in the player's language, or <paramref name="fallback"/> when it has none.</summary>
-    /// <summary>The game-language word for a wind of this percent.</summary>
+    /// <summary>The word for a wind of this percent, in the player's language.</summary>
     internal static string StrengthWord(int percent)
     {
         var word = WindOutput.Strength(percent);
@@ -310,6 +309,7 @@ internal static class WindPatches
         return Local(word.Key, word.En);
     }
 
+    /// <summary>The game's text for <paramref name="key"/> in the player's language, or <paramref name="fallback"/> when it has none.</summary>
     internal static string Local(string key, string fallback)
     {
         var text = string.IsNullOrEmpty(key) ? null : ConstantTextTools.GetLocalText(key);

@@ -82,11 +82,11 @@ public static class WindOutput
     /// </summary>
     public static readonly IReadOnlyList<(int From, Text Word)> Strengths = new[]
     {
-        (0, new Text("WindPower_WindCalm", "Calm", "无风")),
-        (1, new Text("WindPower_WindLight", "Light", "微风")),
-        (40, new Text("WindPower_WindModerate", "Moderate", "和风")),
-        (70, new Text("WindPower_WindStrong", "Strong", "强风")),
-        (95, new Text("WindPower_WindGale", "Gale", "大风")),
+        (0, new Text("WindPower_WindCalm", Texts.Winds.Calm)),
+        (1, new Text("WindPower_WindLight", Texts.Winds.Light)),
+        (40, new Text("WindPower_WindModerate", Texts.Winds.Moderate)),
+        (70, new Text("WindPower_WindStrong", Texts.Winds.Strong)),
+        (95, new Text("WindPower_WindGale", Texts.Winds.Gale)),
     };
 
     /// <summary>The strongest word whose start the percent has reached.</summary>

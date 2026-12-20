@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace WindPower.Core;
 
-/// <summary>One of the game's eight dyes: its color slot (1 to 8), the dye item, and its name as the packages carry it.</summary>
-public sealed record Dye(int Slot, int Item, string En, string Zh)
+/// <summary>One of the game's eight dyes: its color slot (1 to 8), the dye item, and its color as the packages name it.</summary>
+public sealed record Dye(int Slot, int Item, Phrase Name)
 {
     /// <summary>The color the dye shader draws, from <see cref="Paint.GameDyes"/>.</summary>
     public DyeColour Colour => Paint.GameDyes[Slot - 1];
@@ -21,14 +22,14 @@ public static class Dyes
 {
     public static readonly IReadOnlyList<Dye> All = new Dye[]
     {
-        new(1, 20363, "Sage Green", "鼠尾草绿"),
-        new(2, 20364, "Terracotta", "陶土橙"),
-        new(3, 20365, "Cream Yellow", "奶油黄"),
-        new(4, 20366, "Dusk Blue", "暮蓝"),
-        new(5, 20368, "Cherry Blossom", "樱花粉"),
-        new(6, 20367, "Oat White", "燕麦白"),
-        new(7, 20369, "Mist Purple", "雾紫"),
-        new(8, 20370, "Ochre Red", "赭红"),
+        new(1, 20363, Texts.DyeColors.SageGreen),
+        new(2, 20364, Texts.DyeColors.Terracotta),
+        new(3, 20365, Texts.DyeColors.CreamYellow),
+        new(4, 20366, Texts.DyeColors.DuskBlue),
+        new(5, 20368, Texts.DyeColors.CherryBlossom),
+        new(6, 20367, Texts.DyeColors.OatWhite),
+        new(7, 20369, Texts.DyeColors.MistPurple),
+        new(8, 20370, Texts.DyeColors.OchreRed),
     };
 
     public static bool IsDye(int item) => All.Any(dye => dye.Item == item);
@@ -70,17 +71,15 @@ public static class Dyes
     public static string Key(TurbineKind kind, Dye dye, string part) => kind.Key($"{part}_D{dye.Slot}");
 
     /// <summary>The names the colored rows point at: "Sage Green Large Mast Turbine Package" and its unpack lines.</summary>
-    public static IReadOnlyList<Text> Texts(TurbineKind kind, Dye dye)
+    public static IReadOnlyList<Text> Lines(TurbineKind kind, Dye dye)
     {
-        var package = kind.Texts.First(text => text.Key == kind.Key("Package"));
-        var en = $"{dye.En} {package.En}";
-        var zh = dye.Zh + package.Zh;
+        var package = kind.DyedPackage.With(dye.Name);
 
         return new[]
         {
-            new Text(Key(kind, dye, "Package"), en, zh),
-            new Text(Key(kind, dye, "Unpack"), "Unpack " + en, "拆封 " + zh),
-            new Text(Key(kind, dye, "Unpacking"), $"Unpacking {en}...", $"拆封 {zh}中…"),
+            new Text(Key(kind, dye, "Package"), package),
+            new Text(Key(kind, dye, "Unpack"), Texts.Unpack.With(package)),
+            new Text(Key(kind, dye, "Unpacking"), Texts.Unpacking.With(package)),
         };
     }
 
@@ -90,7 +89,7 @@ public static class Dyes
     {
         var ids = Ids(kind.Ids, dye);
         var stock = StockIds(kind, dye);
-        var texts = Texts(kind, dye);
+        var texts = Lines(kind, dye);
         var recipe = materials.Append(dye.Item).ToArray();
 
         return new[]

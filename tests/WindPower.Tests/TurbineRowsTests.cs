@@ -94,7 +94,7 @@ public class TurbineRowsTests
     public void EveryTextKeyHasEnglishAndChineseAndEachLocalFieldMatchesItsKey(string size)
     {
         var plan = Plan(Kind(size));
-        var texts = plan.Texts.ToDictionary(text => text.Key);
+        var texts = plan.Lines.ToDictionary(text => text.Key);
 
         foreach (var row in plan.Rows)
         {
@@ -107,7 +107,7 @@ public class TurbineRowsTests
             }
         }
 
-        Assert.All(plan.Texts.Append(Kind(size).QuestLine), text =>
+        Assert.All(plan.Lines.Select(text => (text.En, text.Zh)).Append((Kind(size).QuestLine.En, Kind(size).QuestLine.Zh)), text =>
         {
             Assert.False(string.IsNullOrWhiteSpace(text.En));
             Assert.False(string.IsNullOrWhiteSpace(text.Zh));
@@ -117,7 +117,7 @@ public class TurbineRowsTests
     [Fact]
     public void NoTextKeyIsUsedTwice()
     {
-        var keys = TurbineRows.All.SelectMany(kind => kind.Texts).Concat(TurbineRows.SharedTexts).Select(text => text.Key).ToList();
+        var keys = TurbineRows.All.SelectMany(kind => kind.Lines).Concat(TurbineRows.SharedLines).Select(text => text.Key).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }
@@ -181,9 +181,9 @@ public class TurbineRowsTests
         Assert.Equal((40421, 6237, 309), (TurbineRows.Medium.Quest, TurbineRows.Medium.RewardSets[0], TurbineRows.Medium.RevealedWith));
         Assert.Equal((40422, 6238, 311), (TurbineRows.Large.Quest, TurbineRows.Large.RewardSets[0], TurbineRows.Large.RevealedWith));
         Assert.Equal((40421, 6237, 308), (TurbineRows.Small.Quest, TurbineRows.Small.RewardSets[0], TurbineRows.Small.RevealedWith));
-        Assert.Equal("Event_EventDes_40421", TurbineRows.Medium.QuestLine.Key);
-        Assert.Equal("Event_EventDes_40421", TurbineRows.Small.QuestLine.Key);
-        Assert.Equal("Event_EventDes_40422", TurbineRows.Large.QuestLine.Key);
+        Assert.Equal("Event_EventDes_40421", TurbineRows.Medium.QuestKey);
+        Assert.Equal("Event_EventDes_40421", TurbineRows.Small.QuestKey);
+        Assert.Equal("Event_EventDes_40422", TurbineRows.Large.QuestKey);
     }
 
     [Fact]
@@ -295,7 +295,7 @@ public class TurbineRowsTests
     public void NoTurbineIsNamedLikeTheGamesWindGenerators()
     {
         var game = new[] { "Small Wind Generator", "Medium Wind Generator", "小型风力发电机", "中型风力发电机", "风力发电机" };
-        var ours = TurbineRows.All.SelectMany(kind => kind.Texts).Where(text => !text.Key.EndsWith("_Des"));
+        var ours = TurbineRows.All.SelectMany(kind => kind.Lines).Where(text => !text.Key.EndsWith("_Des"));
 
         Assert.All(ours, text => Assert.All(game, name => Assert.DoesNotContain(name, text.En + " " + text.Zh)));
     }
@@ -304,7 +304,7 @@ public class TurbineRowsTests
     [Fact]
     public void TheTurbineWindRowIsNamedApartFromTheGamesWindRow()
     {
-        var label = TurbineRows.SharedTexts.Single(text => text.Key == TurbineRows.WindLabelKey);
+        var label = TurbineRows.SharedLines.Single(text => text.Key == TurbineRows.WindLabelKey);
 
         Assert.NotEqual("风力", label.Zh);
         Assert.NotEqual("Wind Force", label.En);

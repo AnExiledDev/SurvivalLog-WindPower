@@ -260,7 +260,7 @@ public class WindOutputTests
     public void EveryStrengthWordHasChinese()
     {
         Assert.All(WindOutput.Strengths, strength => Assert.False(string.IsNullOrWhiteSpace(strength.Word.Zh)));
-        Assert.All(WindOutput.Strengths, strength => Assert.Contains(strength.Word, TurbineRows.SharedTexts));
+        Assert.All(WindOutput.Strengths, strength => Assert.Contains(strength.Word, TurbineRows.SharedLines));
     }
 
     private const string Panel =
