@@ -13,7 +13,7 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has, plus a Small and a Medium you can turn on. They keep making power after dark, and the stronger the wind, the more they make. By default they feel the same wind as the game's Wind Generators, and the Large makes twice what the game's Medium does.
@@ -45,7 +45,7 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 风力发电新增一台大型桅杆风机，比游戏里的风力发电机更大，另有小型和中型可以自己打开。天黑以后它们照样发电，风越大，发的电越多。默认设置下风机和游戏的风力发电机吹同样的风，大型的发电量是游戏中型的两倍。
