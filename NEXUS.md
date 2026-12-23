@@ -21,7 +21,7 @@ Wind Power adds a Large Mast Turbine to Survival Log, a bigger wind generator th
 [*][b]Fully configurable[/b]: you set each turbine's power, whether it's on, materials, what it gives back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a turbine would give back more than its recipe costs.[/*]
 [*][b]Safe to remove[/b]: the game saves each turbine as the solar panel of its size, so your save still loads without the mod. Turn on UninstallPrep before you remove it, or the turbine packages in your bag and storage are lost. The steps are under Uninstall below.[/*]
 [*][b]Matches the game's wind generators[/b]: by default the turbines use the game's wind for each weather, the one on the Wind Force line, so a turbine and the game's generator of the same size make the same power on average. Turn UseGameWind off to set each weather's wind yourself, like earlier versions of the mod.[/*]
-[*][b]English and Chinese[/b]: every name and description is in both languages.[/*]
+[*][b]Six languages[/b]: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
 [/list]
 
 [size=5]Power output[/size]
@@ -106,7 +106,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [*][b]全部可以设置[/b]：每台风机的发电量、是否启用、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
 [*][b]可以放心移除[/b]：游戏会把每台风机存成同尺寸的太阳能板，所以没有本模组存档也能读取。移除前先打开 UninstallPrep，不然背包和储物里的风机包裹会丢失。步骤见下面的「卸载」。[/*]
 [*][b]和游戏的风力发电机一致[/b]：默认设置下风机用游戏里每种天气的风力，也就是天气框里「风力」那一行，所以同尺寸的风机和游戏的风力发电机平均发电一样多。关掉「UseGameWind」就能像旧版本一样自己设置每种天气的风力。[/*]
-[*][b]中英双语[/b]：所有名称和说明都有中文和英文。[/*]
+[*][b]六种语言[/b]：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.46.0 或更高版本。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [size=5]发电量[/size]
