@@ -10,7 +10,7 @@ Survival Log 1.2 added Small and Medium Wind Generators, so the Small Pole and M
 
 Each turbine has its own model and icon, and can be dyed like the game's furniture: the olive paint takes the color, and the orange stripes and blades stay as they are. You can also craft one already colored, by picking a dye on its recipe card at the workbench. The wind picks up and dies down over the hours, and the rotors speed up and slow down smoothly with it. On clear days and in Heavy Smog there's no wind at the default settings, so they stand still, the same as the game's generators. Hover over a turbine to see, at its base, what it makes now and how strong the wind is. The weather box on the screen gets a Turbine Wind line too, such as Moderate (50%/100%). The word tells you how strong the wind is, and the percent is how hard it blows compared to full wind. A gust can push it past 100%, up to Gale (130%/100%) at the default settings. What each word means is under Power below.
 
-The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's `Language` setting.
+The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's `Language` setting.
 
 ## Getting them
 

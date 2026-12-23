@@ -27,7 +27,7 @@ Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has,
 [*][b]Dyeable:[/b] dye it in any of the game's 8 colors, or pick a dye on the recipe card.[/*]
 [*][b]Wind readout:[/b] the weather box gets a Turbine Wind line, and hovering over a turbine shows what it makes now.[/*]
 [*][b]Fully configurable:[/b] power, materials, prices, shop stock, how much the wind changes, and an optional 2F terrace bonus.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -60,7 +60,7 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 [*][b]可以染色：[/b]能染成游戏里的 8 种颜色，也可以在配方卡上选好染料。[/*]
 [*][b]风力显示：[/b]天气框里多一行「风机风力」，鼠标悬停在风机上能看到它现在的发电量。[/*]
 [*][b]全部可以设置：[/b]发电量、材料、价格、商店库存、风的浮动幅度，还有可选的二楼露台加成。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.46.0 或更高版本。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

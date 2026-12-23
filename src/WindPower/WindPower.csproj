@@ -40,6 +40,7 @@
     <EmbeddedResource Include="..\..\assets\WindTurbineSmall.glb" LogicalName="WindTurbineSmall.glb" />
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_WindTurbine_S.png" LogicalName="UI_Item_Icon_WindTurbine_S.png" />
     <EmbeddedResource Include="windpower.js" LogicalName="WindPower.windpower.js" />
+    <EmbeddedResource Include="translations\*.json" LogicalName="WindPower.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->

@@ -1,0 +1,429 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "WindPower.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "{0}を開ける"
+    },
+    "WindPower.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "{0}を開けています..."
+    },
+    "WindPower.Texts.WindNote": {
+      "en": "{0}, wind {1}",
+      "zh": "{0}风力 {1}",
+      "text": "{0}、風 {1}"
+    },
+    "WindPower.Texts.TerraceNote": {
+      "en": "2F terrace +{0}%",
+      "zh": "二楼露台 +{0}%",
+      "text": "2階テラス +{0}%"
+    },
+    "WindPower.Texts.WindLabel": {
+      "en": "Turbine Wind",
+      "zh": "风机风力",
+      "text": "タービンの風"
+    },
+    "WindPower.Texts.Medium.Package": {
+      "en": "Medium Drum Turbine Package",
+      "zh": "中型筒式风机包裹",
+      "text": "中型ドラムタービンのパッケージ"
+    },
+    "WindPower.Texts.Medium.Name": {
+      "en": "Medium Drum Turbine",
+      "zh": "中型筒式风机",
+      "text": "中型ドラムタービン"
+    },
+    "WindPower.Texts.Medium.Description": {
+      "en": "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
+      "text": "中型ドラムタービンです。2つの半円ドラムがどの方向の風も受けるので、昼も夜も回り、風が強いほど多く発電します。屋外の庭か2階テラスにしか設置できません。"
+    },
+    "WindPower.Texts.Medium.DyedPackage": {
+      "en": "{0} Medium Drum Turbine Package",
+      "zh": "{0}中型筒式风机包裹",
+      "text": "{0}の中型ドラムタービンのパッケージ"
+    },
+    "WindPower.Texts.Medium.QuestLine": {
+      "en": "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
+      "zh": "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。",
+      "text": "金属くずで風も受けられそうだ。半円のドラム2つに曲げて軸に付ければ、昼も夜も回る。中型ドラムタービンも作ってみる価値がありそうだ。"
+    },
+    "WindPower.Texts.Large.Package": {
+      "en": "Large Mast Turbine Package",
+      "zh": "大型桅杆风机包裹",
+      "text": "大型マストタービンのパッケージ"
+    },
+    "WindPower.Texts.Large.Name": {
+      "en": "Large Mast Turbine",
+      "zh": "大型桅杆风机",
+      "text": "大型マストタービン"
+    },
+    "WindPower.Texts.Large.Description": {
+      "en": "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
+      "text": "大型マストタービンです。昼も夜も回り、風が強いほど多く発電します。屋外の庭か2階テラスにしか設置できません。"
+    },
+    "WindPower.Texts.Large.DyedPackage": {
+      "en": "{0} Large Mast Turbine Package",
+      "zh": "{0}大型桅杆风机包裹",
+      "text": "{0}の大型マストタービンのパッケージ"
+    },
+    "WindPower.Texts.Large.QuestLine": {
+      "en": "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Mast Turbine would keep it coming all night.",
+      "zh": "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。",
+      "text": "日が暮れてソーラーパネルが止まっても、風は吹き続ける。電気をためる場所があれば、大型マストタービンが一晩中発電してくれる。"
+    },
+    "WindPower.Texts.Small.Package": {
+      "en": "Small Pole Turbine Package",
+      "zh": "小型立杆风机包裹",
+      "text": "小型ポールタービンのパッケージ"
+    },
+    "WindPower.Texts.Small.Name": {
+      "en": "Small Pole Turbine",
+      "zh": "小型立杆风机",
+      "text": "小型ポールタービン"
+    },
+    "WindPower.Texts.Small.Description": {
+      "en": "Small pole turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
+      "zh": "小型立杆风机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。",
+      "text": "小型ポールタービンです。尾翼がいつも風の方を向かせるので、昼も夜も回り、風が強いほど多く発電します。庭の小さいスポットにしか設置できません。"
+    },
+    "WindPower.Texts.Small.DyedPackage": {
+      "en": "{0} Small Pole Turbine Package",
+      "zh": "{0}小型立杆风机包裹",
+      "text": "{0}の小型ポールタービンのパッケージ"
+    },
+    "WindPower.Texts.Small.QuestLine": {
+      "en": "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Pole Turbine.",
+      "zh": "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型立杆风机。",
+      "text": "庭の小さいスポットには、もっと小さいのが合う。ポールに羽根3枚と尾翼を付けた、小型ポールタービンだ。"
+    },
+    "WindPower.Texts.DyeColors.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "セージグリーン"
+    },
+    "WindPower.Texts.DyeColors.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "テラコッタ"
+    },
+    "WindPower.Texts.DyeColors.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "クリームイエロー"
+    },
+    "WindPower.Texts.DyeColors.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "ダスクブルー"
+    },
+    "WindPower.Texts.DyeColors.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "桜色"
+    },
+    "WindPower.Texts.DyeColors.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "オートホワイト"
+    },
+    "WindPower.Texts.DyeColors.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "ミストパープル"
+    },
+    "WindPower.Texts.DyeColors.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "オーカーレッド"
+    },
+    "WindPower.Texts.Winds.Calm": {
+      "en": "Calm",
+      "zh": "无风",
+      "text": "無風"
+    },
+    "WindPower.Texts.Winds.Light": {
+      "en": "Light",
+      "zh": "微风",
+      "text": "弱い"
+    },
+    "WindPower.Texts.Winds.Moderate": {
+      "en": "Moderate",
+      "zh": "和风",
+      "text": "ふつう"
+    },
+    "WindPower.Texts.Winds.Strong": {
+      "en": "Strong",
+      "zh": "强风",
+      "text": "強い"
+    },
+    "WindPower.Texts.Winds.Gale": {
+      "en": "Gale",
+      "zh": "大风",
+      "text": "強風"
+    },
+    "WindPower.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "リストに材料がありません"
+    },
+    "WindPower.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "「{0}」はアイテムid:個数の形ではありません"
+    },
+    "WindPower.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "「{0}」のアイテムidは0より大きく、個数は1から{1}までにしてください"
+    },
+    "WindPower.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "アイテム{0}が{1}個あり、上限の{2}個を超えています"
+    },
+    "WindPower.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "材料が{0}種類あり、レシピに表示できる{1}種類を超えています"
+    },
+    "WindPower.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so the turbine keeps its default materials.",
+      "zh": "材料清单是空的，风机会改用默认材料。",
+      "text": "リストが空です。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so the turbine keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），风机会改用默认材料。",
+      "text": "リストを読み取れません（{0}）。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so the turbine keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，风机会改用默认材料。",
+      "text": "ゲームにアイテム{0}はありません。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.Dye": {
+      "en": "A dye cannot be one of the materials: picking a color adds one when crafting, so the turbine keeps its default materials.",
+      "zh": "染料不能作为材料：制作时选颜色会自动加上一份。风机会改用默认材料。",
+      "text": "染料は材料にできません。製作時に色を選ぶと染料が1つ追加されます。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.GameRecipe": {
+      "en": "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "ゲームの{0}のレシピがまったく同じ材料を使っています。2つのレシピで同じ材料は使えません。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.SomeGameRecipe": {
+      "en": "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "ゲームに元からあるレシピがまったく同じ材料を使っています。2つのレシピで同じ材料は使えません。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.OthersDefault": {
+      "en": "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "これは{0}のデフォルトの材料です。そのリストが使えない場合のために残してあります。2つのレシピで同じ材料は使えません。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.MaterialsNotes.OtherUses": {
+      "en": "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "{0}がすでにまったく同じ材料を使っています。2つのレシピで同じ材料は使えません。タービンはデフォルトの材料のままです。"
+    },
+    "WindPower.Texts.ReturnsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so taking the turbine down gives back its Return percent share.",
+      "zh": "这份清单无法读取（{0}），拆除时改按「Return percent」返还。",
+      "text": "リストを読み取れません（{0}）。タービンを解体すると、Return percentの割合で戻ります。"
+    },
+    "WindPower.Texts.ReturnsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so taking the turbine down gives back its Return percent share.",
+      "zh": "游戏里没有物品 {0}，拆除时改按「Return percent」返还。",
+      "text": "ゲームにアイテム{0}はありません。タービンを解体すると、Return percentの割合で戻ります。"
+    },
+    "WindPower.Texts.ReturnsNotes.Blank": {
+      "en": "Follows Return percent: {0}% of the materials.",
+      "zh": "按「Return percent」返还材料的 {0}%。",
+      "text": "Return percentに従います：材料の{0}%。"
+    },
+    "WindPower.about.Name": {
+      "en": "Wind Power",
+      "zh": "风力发电",
+      "text": "Wind Power"
+    },
+    "WindPower.about.Description": {
+      "en": "Adds three craftable wind turbines, a small, a medium and a large, that make power outdoors, day and night.",
+      "zh": "新增三种可制作的风机，有小型、中型和大型，装在户外，昼夜发电。",
+      "text": "製作できる風力タービンを小型、中型、大型の3種類追加します。屋外で昼も夜も発電します。"
+    },
+    "WindPower.config.Dismantle.ReturnPercent": {
+      "en": "How much of a turbine's materials taking it down gives back, as a percent of its recipe. 50 is about half, like the game's furniture. 0 gives nothing back and 100 gives back everything. A turbine whose Returns list is filled in gives back that list instead.",
+      "zh": "拆除风机时返还多少材料，按配方的百分比计。50 约为一半，和游戏里的家具一样。0 什么都不返还，100 全部返还。填了 Returns 清单的风机按清单返还。",
+      "text": "タービンを解体した時に戻る材料の割合（パーセント）です。50ならゲームの家具と同じく約半分です。0なら何も戻らず、100ならすべて戻ります。Returnsのリストを書いたタービンは、代わりにそのリストの物が戻ります。"
+    },
+    "WindPower.config.LargeTurbine.RatedPower": {
+      "en": "The power the Large Mast Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours.",
+      "zh": "大型桅杆风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。",
+      "text": "大型マストタービンが最大の風（100%、「厳しい寒さ」の風）で平均して作る電力です。風が弱い天気では、その割合だけ発電します。Variationの分だけ、時間とともに上下します。"
+    },
+    "WindPower.config.LargeTurbine.Materials": {
+      "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "大型マストタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は針金、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.LargeTurbine.Returns": {
+      "en": "What taking a Large Mast Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除大型桅杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "大型マストタービンを解体した時に戻る物です。Materialsと同じ形で書きます。空欄なら材料がReturnPercent（Dismantleの中）の割合で戻り、noneと書くと何も戻りません。リストを書くとそのとおりの物が戻り、ゲーム内のどのアイテムでも使えます。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム）の場合はReturnPercentの割合で戻り、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.LargeTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Large Mast Turbine before the disaster. The Large Solar Panel costs 80 there.",
+      "zh": "灾难前「经典家具综合」商店卖大型桅杆风机的价格。大型太阳能发电板在那里卖 80。",
+      "text": "災害前に「クラシック家具」ショップで大型マストタービンが売られる価格です。大型ソーラーパネルはそこで80です。"
+    },
+    "WindPower.config.LargeTurbine.ShopStock": {
+      "en": "How many Large Mast Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台大型桅杆风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "災害前に「クラシック家具」ショップで売られる大型マストタービンの数です。0なら店頭に並びません。すでにこれより多くある場合は、この数まで減ります。買ったタービンはなくなりません。"
+    },
+    "WindPower.config.LargeTurbine.Enabled": {
+      "en": "Whether the Large Mast Turbine can be crafted and bought. The game has no wind generator this big. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买大型桅杆风机。游戏里没有这么大的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "大型マストタービンを製作、購入できるかどうかです。ゲームにこの大きさの風力発電機はありません。オフにするとレシピが隠れ、店でも売られなくなります。すでに設置した物やしまった物はそのまま使えます。"
+    },
+    "WindPower.config.MediumTurbine.RatedPower": {
+      "en": "The power the Medium Drum Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours. The game's Medium Wind Generator makes 20 in the same wind.",
+      "zh": "中型筒式风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。游戏的「中型风力发电机」在同样的风里发 20。",
+      "text": "中型ドラムタービンが最大の風（100%、「厳しい寒さ」の風）で平均して作る電力です。風が弱い天気では、その割合だけ発電します。Variationの分だけ、時間とともに上下します。ゲームの中型風力発電機は同じ風で20発電します。"
+    },
+    "WindPower.config.MediumTurbine.Materials": {
+      "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "中型ドラムタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は針金、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.MediumTurbine.Returns": {
+      "en": "What taking a Medium Drum Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除中型筒式风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "中型ドラムタービンを解体した時に戻る物です。Materialsと同じ形で書きます。空欄なら材料がReturnPercent（Dismantleの中）の割合で戻り、noneと書くと何も戻りません。リストを書くとそのとおりの物が戻り、ゲーム内のどのアイテムでも使えます。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム）の場合はReturnPercentの割合で戻り、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.MediumTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Medium Drum Turbine before the disaster. The Medium Solar Panel costs 40 there.",
+      "zh": "灾难前「经典家具综合」商店卖中型筒式风机的价格。中型太阳能发电板在那里卖 40。",
+      "text": "災害前に「クラシック家具」ショップで中型ドラムタービンが売られる価格です。中型ソーラーパネルはそこで40です。"
+    },
+    "WindPower.config.MediumTurbine.ShopStock": {
+      "en": "How many Medium Drum Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台中型筒式风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "災害前に「クラシック家具」ショップで売られる中型ドラムタービンの数です。0なら店頭に並びません。すでにこれより多くある場合は、この数まで減ります。買ったタービンはなくなりません。"
+    },
+    "WindPower.config.MediumTurbine.Enabled": {
+      "en": "Whether the Medium Drum Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买中型筒式风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "中型ドラムタービンを製作、購入できるかどうかです。今はゲームに同じ大きさの風力発電機があるので、最初はオフです。オフにするとレシピが隠れ、店でも売られなくなります。すでに設置した物やしまった物はそのまま使えます。"
+    },
+    "WindPower.config.SmallTurbine.RatedPower": {
+      "en": "The power the Small Pole Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours. The game's Small Wind Generator makes 10 in the same wind.",
+      "zh": "小型立杆风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。游戏的「小型风力发电机」在同样的风里发 10。",
+      "text": "小型ポールタービンが最大の風（100%、「厳しい寒さ」の風）で平均して作る電力です。風が弱い天気では、その割合だけ発電します。Variationの分だけ、時間とともに上下します。ゲームの小型風力発電機は同じ風で10発電します。"
+    },
+    "WindPower.config.SmallTurbine.Materials": {
+      "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "小型ポールタービンのパッケージの製作に必要な材料です。アイテムid:個数の組をカンマで区切って書きます。20004は金属くず、20104は針金、20210は電子部品、20373はステンレス鋼板です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ材料）の場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.SmallTurbine.Returns": {
+      "en": "What taking a Small Pole Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除小型立杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "小型ポールタービンを解体した時に戻る物です。Materialsと同じ形で書きます。空欄なら材料がReturnPercent（Dismantleの中）の割合で戻り、noneと書くと何も戻りません。リストを書くとそのとおりの物が戻り、ゲーム内のどのアイテムでも使えます。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム）の場合はReturnPercentの割合で戻り、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.SmallTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Small Pole Turbine before the disaster. The Small Solar Panel costs 20 there.",
+      "zh": "灾难前「经典家具综合」商店卖小型立杆风机的价格。小型太阳能电板在那里卖 20。",
+      "text": "災害前に「クラシック家具」ショップで小型ポールタービンが売られる価格です。小型ソーラーパネルはそこで20です。"
+    },
+    "WindPower.config.SmallTurbine.ShopStock": {
+      "en": "How many Small Pole Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台小型立杆风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "災害前に「クラシック家具」ショップで売られる小型ポールタービンの数です。0なら店頭に並びません。すでにこれより多くある場合は、この数まで減ります。買ったタービンはなくなりません。"
+    },
+    "WindPower.config.SmallTurbine.Enabled": {
+      "en": "Whether the Small Pole Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买小型立杆风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "小型ポールタービンを製作、購入できるかどうかです。今はゲームに同じ大きさの風力発電機があるので、最初はオフです。オフにするとレシピが隠れ、店でも売られなくなります。すでに設置した物やしまった物はそのまま使えます。"
+    },
+    "WindPower.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
+      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Wind Powerを外す前にオンにして、セーブを読み込んでください。セーブ内のタービンのパッケージは、バッグ、収納、床のどこにあっても、同じ大きさと色のソーラーパネルのパッケージに変わり、店でもタービンが売られなくなります。設置したタービンと、その場でしまったタービンは、もともとソーラーパネルとして保存されているので何もいりません。その後ゲームをセーブして終了し、WindPower.dllを削除してください。変わった物はLogOutput.logに書かれます。もう一度オフにしても、パッケージは元に戻りません。"
+    },
+    "WindPower.config.Weather.HeavySmog": {
+      "en": "How hard the wind blows in Heavy Smog, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some of Clear's wind.",
+      "zh": "「大雾霾天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。此项为 0 时，Power Manager 的「SmogOutput」设置可以让「大雾霾天」有一部分「Clear」的风力。",
+      "text": "「濃いスモッグ」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。これが0の間は、Power ManagerのSmogOutputの設定で「濃いスモッグ」に「晴れ」の風の一部を与えられます。"
+    },
+    "WindPower.config.Weather.ColdClear": {
+      "en": "How hard the wind blows in Frosty/Clear, Cold/Clear and Chilly/Clear, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「霜晴」「寒晴」和「凛晴」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「極寒/晴れ」「寒い/晴れ」「肌寒い/晴れ」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.Clear": {
+      "en": "How hard the wind blows in Clear, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「晴天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「晴れ」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.Cloudy": {
+      "en": "How hard the wind blows in Cloudy, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. Any weather a game update adds uses this too.",
+      "zh": "「阴天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。游戏更新新增的天气也使用此项。",
+      "text": "「くもり」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。ゲームのアップデートで増えた天気にもこれを使います。"
+    },
+    "WindPower.config.Weather.Rainy": {
+      "en": "How hard the wind blows in Rainy, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「雨天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「雨」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.ContinuousRain": {
+      "en": "How hard the wind blows in Continuous Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「持续阴雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「長雨」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.MildCold": {
+      "en": "How hard the wind blows in Mild Cold and Mild Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「轻度寒潮」和「轻度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「軽い寒さ」と「軽い寒さの雨」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.HeavyRain": {
+      "en": "How hard the wind blows in Heavy Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「暴雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「大雨」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.ModerateCold": {
+      "en": "How hard the wind blows in Moderate Cold and Moderate Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「中度寒潮」和「中度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「中程度の寒さ」と「中程度の寒さの雨」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Weather.SevereCold": {
+      "en": "How hard the wind blows in Severe Cold and Severe Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「重度寒潮」和「重度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "「厳しい寒さ」と「厳しい寒さの雨」の風の強さです。最大の風に対するパーセントです。UseGameWind（Windの中）がオフの時だけ使います。タービンはRatedPowerにこの割合を掛けた分を発電します。100は最大の風、0は無風でタービンが止まります。Variationの分だけ、風は時間とともに上下します。"
+    },
+    "WindPower.config.Wind.Variation": {
+      "en": "How far the wind rises and falls within one weather, as a percent of that weather's average. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting. 0 keeps the wind steady for as long as the weather lasts.",
+      "zh": "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。风会随时间时强时弱，所有风机都一样，几天下来平均仍是该天气设置的风力。0 表示天气不变时风力也不变。",
+      "text": "同じ天気の中で風がどれだけ上下するかを、その天気の平均に対するパーセントで決めます。風は時間とともに強くなったり弱くなったりし、どのタービンにも同じように吹きます。数日で平均すると、その天気の設定と同じになります。0なら、その天気の間は風が一定です。"
+    },
+    "WindPower.config.Wind.UseGameWind": {
+      "en": "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.",
+      "zh": "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，「阴天」50%，下雨和较轻的寒潮 75%，「重度寒潮」和「暴雨」100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。",
+      "text": "タービンがゲームの風力発電機と同じ風を受けます。晴れの日と「濃いスモッグ」では止まり、くもりで50%、雨と弱めの寒さで75%、「厳しい寒さ」と「大雨」で100%です。オフにすると、天気ごとの風をWeatherで自分で決められます。"
+    },
+    "WindPower.config.Wind.TerraceBonus": {
+      "en": "How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to 100.",
+      "zh": "风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 100。",
+      "text": "2階テラスに置いたタービンの発電量が何パーセント増えるかです。0ならテラスも庭も同じです。最大100。"
+    }
+  }
+}
