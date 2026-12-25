@@ -15,11 +15,6 @@
       "zh": "拆封 {0}中…",
       "text": "{0}を開けています..."
     },
-    "WindPower.Texts.WindNote": {
-      "en": "{0}, wind {1}",
-      "zh": "{0}风力 {1}",
-      "text": "{0}、風 {1}"
-    },
     "WindPower.Texts.TerraceNote": {
       "en": "2F terrace +{0}%",
       "zh": "二楼露台 +{0}%",

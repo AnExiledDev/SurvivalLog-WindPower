@@ -64,9 +64,6 @@ public static class TurbineRows
 
     public const string WebIconFolder = "Res/Mods/WindPower";
 
-    /// <summary>The wind part of the power hover's note: {0} the weather, {1} the wind's word and its share of the rating.</summary>
-    public const string WindNoteKey = "WindPower_WindNote";
-
     /// <summary>Added to the power hover's note for a turbine on the 2F terrace.</summary>
     public const string TerraceNoteKey = "WindPower_TerraceNote";
 
@@ -78,7 +75,6 @@ public static class TurbineRows
 
     public static readonly IReadOnlyList<Text> SharedLines = WindOutput.Strengths.Select(strength => strength.Word).Concat(new[]
     {
-        new Text(WindNoteKey, Texts.WindNote),
         new Text(TerraceNoteKey, Texts.TerraceNote),
         new Text(WindLabelKey, Texts.WindLabel),
     }).ToList();

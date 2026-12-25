@@ -197,28 +197,30 @@ public class WindOutputTests
             Assert.Single(WeatherWinds.All, weather => Array.IndexOf(weather.Ids, id) >= 0);
     }
 
-    [Fact]
-    public void TheNoteShowsThatTurbinesOwnRating()
-    {
-        Assert.StartsWith("Rated 18,", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", 18f, WindOutput.Share(3), "Moderate", isOnTerrace: false, terracePercent: 0));
-    }
+    private static string Note(float rated, float windValue, bool isOnTerrace, int terracePercent) =>
+        WindOutput.Note("Rated {0}", "2F terrace +{0}%", "Rainy", rated, WindOutput.GameShare(windValue), isOnTerrace, terracePercent);
 
-    [Fact]
-    public void TheNoteShowsTheRatingTheWeatherAndTheWindsShare()
+    // The game writes "Rated 20 x Rainy 1.5" for a generator with BasePower 20. A setting must not change what Rated means.
+    [Theory]
+    [InlineData(40f, 1.5f, "Rated 20 \u00d7 Rainy 1.5")]
+    [InlineData(40f, 2f, "Rated 20 \u00d7 Rainy 2")]
+    [InlineData(25f, 1f, "Rated 12.5 \u00d7 Rainy 1")]
+    [InlineData(10f, 0.35f, "Rated 5 \u00d7 Rainy 0.35")]
+    public void TheNoteReadsLikeTheGamesWindGenerators(float rated, float windValue, string note)
     {
-        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%)", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: false, terracePercent: 20));
+        Assert.Equal(note, Note(rated, windValue, isOnTerrace: false, terracePercent: 20));
     }
 
     [Fact]
     public void ATerraceTurbinesNoteAddsTheTerracesBonus()
     {
-        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%), 2F terrace +20%", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: true, terracePercent: 20));
+        Assert.Equal("Rated 20 \u00d7 Rainy 1, 2F terrace +20%", Note(40f, 1f, isOnTerrace: true, terracePercent: 20));
     }
 
     [Fact]
     public void ATerraceTurbinesNoteSaysNothingExtraWithNoBonus()
     {
-        Assert.Equal("Rated 48, Rainy, wind Moderate (35%/100%)", WindOutput.Note("Rated {0}", "{0}, wind {1}", "2F terrace +{0}%", "Rainy", Rated, WindOutput.Share(3), "Moderate", isOnTerrace: true, terracePercent: 0));
+        Assert.Equal("Rated 20 \u00d7 Rainy 1", Note(40f, 1f, isOnTerrace: true, terracePercent: 0));
     }
 
     // A player read a bare "30" as a wind speed and asked whether 30 was the most. The word says how strong the wind

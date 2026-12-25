@@ -114,17 +114,21 @@ public static class WindOutput
         word + " (" + Math.Max(0, percent).ToString(CultureInfo.InvariantCulture) + "%/100%)";
 
     /// <summary>
-    /// The line under the turbine's output in the power hover, built like the solar panel's: the game's
-    /// "Rated {0}" text, the weather and how hard the wind blows (its word and its share of the rating), then the
-    /// terrace's bonus when the turbine stands there and the bonus is above 0.
+    /// The line under the turbine's output in the power hover, written the way the game writes it for its wind
+    /// generators, such as "Rated 20 x Cloudy 1": the power at a wind of 1, the weather and its wind. The terrace's bonus
+    /// follows when the turbine stands there and the bonus is above 0.
     /// </summary>
-    public static string Note(string ratedFormat, string windFormat, string terraceFormat, string weatherName, float rated, float share, string strength, bool isOnTerrace, int terracePercent)
+    public static string Note(string ratedFormat, string terraceFormat, string weatherName, float rated, float share, bool isOnTerrace, int terracePercent)
     {
-        var note = string.Format(CultureInfo.InvariantCulture, ratedFormat, Shown(rated)) + ", " + string.Format(CultureInfo.InvariantCulture, windFormat, weatherName, Reading(strength, Percent(share)));
+        var wind = Number(Math.Max(0f, share) * GameFullWind);
+        var note = string.Format(CultureInfo.InvariantCulture, ratedFormat, Number(BasePower(rated))) + " \u00d7 " + weatherName + " " + wind;
         var bonus = Math.Clamp(terracePercent, 0, MostTerracePercent);
 
         return isOnTerrace && bonus > 0 ? note + ", " + string.Format(CultureInfo.InvariantCulture, terraceFormat, bonus) : note;
     }
+
+    /// <summary>A number as the game's hover writes it: two decimals at most.</summary>
+    private static string Number(float value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
     /// <summary>
     /// Rewrites the turbines' rows in the power panel's facility list, for when their power is not what the game worked out.

@@ -51,6 +51,20 @@ public class HookTargetsGameBuildTests
         Assert.NotEmpty(Problems(Assert.Single(ModHooks.In(source).Hooks)));
     }
 
+    // Read in 1.2.25264: CalcWindOutput is called by the supply, the hover, an old hover nothing uses, the power panel,
+    // the achievement in SettlePower, and three that turn the blades. BuildHoverFloatData has three callers, but the
+    // interop DLL counts two and leaves out SendSolarHover. A different number means the game shows or counts wind
+    // somewhere new: read the callers, see whether a hook must move, then change the number here.
+    [Theory]
+    [InlineData("CalcWindOutput", 8)]
+    [InlineData("CalculateGeneration", 3)]
+    [InlineData("BuildHoverFloatData", 2)]
+    [InlineData("CollectFacilitiesJson", 1)]
+    public void TheGameWorksOutWindInTheSamePlaces(string method, int callers)
+    {
+        Assert.Equal(callers, Assert.Single(GameTypes.Methods("PowerManager", method)).Callers);
+    }
+
     private static IEnumerable<string> Problems(ModHook hook)
     {
         var name = hook.Type + "." + hook.Method;

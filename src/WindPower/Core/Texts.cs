@@ -74,8 +74,6 @@ public static class Texts
     }
 
     // The power hover's note and the weather tooltip's wind row.
-    /// <summary>{0} is the weather, {1} the wind's word and its share of the rating.</summary>
-    public static readonly Phrase WindNote = new("{0}, wind {1}", "{0}风力 {1}");
     public static readonly Phrase TerraceNote = new("2F terrace +{0}%", "二楼露台 +{0}%");
     public static readonly Phrase WindLabel = new("Turbine Wind", "风机风力");
 

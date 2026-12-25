@@ -22,6 +22,7 @@ internal static class WindPatches
 {
     private const float WindCheckSeconds = 1f;
     private const string RatedKey = "ConstantText_Text_SR_Web_GeneratorFloatPopup_1";
+    private const string NoWindKey = "ConstantText_Text_SR_Web_CoreUI1_131";
 
     /// <summary>How far above the turbine's foot the power hover points: about a person's chest.</summary>
     private const float HoverAboveFoot = 1.2f;
@@ -261,7 +262,9 @@ internal static class WindPatches
         var power = WindOutput.Power(rated, share, isOnTerrace, WindSettings.TerracePercent);
 
         hover.PowerCur = WindOutput.Shown(power);
-        hover.NoteText = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, Texts.WindNote.En), Local(TurbineRows.TerraceNoteKey, Texts.TerraceNote.En), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace, WindSettings.TerracePercent);
+        hover.NoteText = share <= 0f
+            ? Local(NoWindKey, "No wind")
+            : WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.TerraceNoteKey, Texts.TerraceNote.En), _weatherName, rated, share, isOnTerrace, WindSettings.TerracePercent);
         hover.IsIdle = power <= 0f;
     }
 
@@ -282,7 +285,8 @@ internal static class WindPatches
         hover.ScreenY = Math.Clamp(1f - point.y, 0f, 1f);
     }
 
-    private static void ShowWindInPowerPanel(ref int __1, ref string __result)
+    /// <summary>The total is taken by its name, so an argument the game adds in front of it cannot take its place.</summary>
+    private static void ShowWindInPowerPanel(ref int genRowSum, ref string __result)
     {
         try
         {
@@ -311,7 +315,7 @@ internal static class WindPatches
             var (json, added) = WindOutput.Rewrite(__result, powerById, Wind() <= 0f);
 
             __result = json;
-            __1 += added;
+            genRowSum += added;
         }
         catch (Exception ex)
         {
