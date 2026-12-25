@@ -3,7 +3,7 @@
 ## 0.11.0
 
 - Made for Survival Log 1.2.25264.
-- The turbines now work exactly like the game's Wind Generators. Before, the mod made their wind rise and fall by up to 30%. Now a turbine makes the same power as the game's generator of its size in every weather, and the Large makes twice the Medium.
+- The turbines now work exactly like the game's Wind Generators. Before, the mod made their wind rise and fall by up to 30%. Now, at the default settings, a turbine makes the same power as the game's generator of its size in every weather, and the Large makes twice the Medium.
 - `Variation` now only does something while `UseGameWind` is off.
 - Fixed: hovering over a turbine always showed 0 power, even in strong wind. The turbine was still powering your home.
 - Fixed: the power panel's total could leave out the turbines during a blackout.

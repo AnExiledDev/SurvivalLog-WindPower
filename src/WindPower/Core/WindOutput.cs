@@ -133,7 +133,7 @@ public static class WindOutput
     /// <summary>
     /// Rewrites the turbines' rows in the power panel's facility list, for when their power is not what the game worked out.
     /// Each row named in <paramref name="powerById"/> gets its power and the status the game gives a wind generator:
-    /// "gen", or "idle" when it makes nothing, with the reason "no_wind" when the air is still
+    /// "gen" in any wind, or "idle" with the reason "no_wind" when the air is still
     /// (<paramref name="isStill"/>). Its name and any other field stay. Returns the new list and how much the panel's
     /// total must change.
     /// </summary>
@@ -143,7 +143,7 @@ public static class WindOutput
 
         foreach (var pair in powerById)
         {
-            var status = pair.Value > 0 ? "\"status\":\"gen\"," : isStill ? "\"status\":\"idle\",\"reason\":\"no_wind\"," : "\"status\":\"idle\",";
+            var status = isStill ? "\"status\":\"idle\",\"reason\":\"no_wind\"," : "\"status\":\"gen\",";
             var prefix = "{\"id\":\"" + pair.Key + "\",";
             var from = 0;
 

@@ -316,13 +316,13 @@ public class WindOutputTests
         Assert.Equal(0, added);
     }
 
-    // RatedPower at 0: there is wind, so "No wind" would be wrong.
+    // RatedPower at 0. The game only looks at the wind to pick the status, so its own generators say "gen" here too.
     [Fact]
-    public void ATurbineThatMakesNothingInWindIsIdleWithNoReason()
+    public void ATurbineThatMakesNothingInWindStillSaysItIsGenerating()
     {
         var (json, _) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 0 }, isStill: false);
 
-        Assert.Contains("Turbine, {big}\",\"status\":\"idle\",\"power\":0}", json);
+        Assert.Contains("Turbine, {big}\",\"status\":\"gen\",\"power\":0}", json);
     }
 
     // The game's sum stands only when nothing asks for different power. Any one of these must switch the hooks on.

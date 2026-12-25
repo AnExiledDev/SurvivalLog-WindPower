@@ -6,14 +6,14 @@ Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/3-remove-with-care.png?v=2[/img]
 [img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/wind-power/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
+[url=https://sldb.core-directive.com/mods/wind-power/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
-[*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
 [*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [/list]
 
@@ -34,7 +34,7 @@ Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has,
 No internet. It writes its turbine icons into the game folder, under SurvivalLog_Data\StreamingAssets\WebUI\Res\Mods\WindPower, and nowhere else.
 
 [h2]Uninstall[/h2]
-A turbine package in your bag or storage would be lost without the mod. First turn on UninstallPrep and load your save: every turbine package becomes the solar panel package of its size. Save, and do the same for each save you want to keep. Then quit and delete WindPower.dll from BepInEx\plugins. Placed turbines are saved as solar panels, so they stay.
+A turbine package in your bag or storage would be lost without the mod. First turn on UninstallPrep and load your save: every turbine package becomes the solar panel package of its size. Save, and do the same for each save you want to keep. Then quit and unsubscribe. If you installed it by hand, delete WindPower.dll from BepInEx\plugins. Placed turbines are saved as solar panels, so they stay.
 
 [h2]Links[/h2]
 [url=https://github.com/AnExiledDev/SurvivalLog-WindPower]Source code (MIT)[/url] | [url=https://www.nexusmods.com/survivallog/mods/136]Nexus page[/url] | [url=https://discord.gg/pDrQtqbZgb]Modding Discord[/url]
@@ -46,7 +46,7 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 [*]这是一个 BepInEx 模组。请先按[url=https://sldb.core-directive.com/zh/mods/install/]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
-[*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
 [*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
@@ -67,4 +67,4 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 不联网。它把风机图标写进游戏文件夹里的 SurvivalLog_Data\StreamingAssets\WebUI\Res\Mods\WindPower，别的地方都不碰。
 
 [h2]卸载[/h2]
-没有这个模组，背包或仓库里的风机包裹会丢失。先打开「UninstallPrep」并读档：每个风机包裹会变成同尺寸的太阳能板包裹。保存游戏，每个想保留的存档都这样做一遍。然后退出游戏，从 BepInEx\plugins 中删除 WindPower.dll。已经放下的风机存档时是太阳能板，所以会留下。
+没有这个模组，背包或仓库里的风机包裹会丢失。先打开「UninstallPrep」并读档：每个风机包裹会变成同尺寸的太阳能板包裹。保存游戏，每个想保留的存档都这样做一遍。然后退出游戏并取消订阅。如果是手动安装的，就从 BepInEx\plugins 中删除 WindPower.dll。已经放下的风机存档时是太阳能板，所以会留下。
