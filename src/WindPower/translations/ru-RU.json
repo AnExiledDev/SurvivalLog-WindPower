@@ -41,9 +41,9 @@
       "text": "Средний барабанный ветряк"
     },
     "WindPower.Texts.Medium.Description": {
-      "en": "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-      "zh": "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
-      "text": "Средний барабанный ветряк. Две половины бочки ловят ветер с любой стороны, поэтому он крутится днём и ночью и при сильном ветре даёт больше энергии. Ставится только под открытым небом: во дворе или на террасе 2 этажа."
+      "en": "Medium drum turbine. Its two half drums catch wind from any side, day or night, and it makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "中型筒式风机，两片半圆筒四面来风都能接住，不分昼夜，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在户外：屋外空地或二楼露台。",
+      "text": "Средний барабанный ветряк. Две половины бочки ловят ветер с любой стороны, днём и ночью, и при сильном ветре он даёт больше энергии. Без ветра он стоит, обычно в ясные дни и в сильный смог. Ставится только под открытым небом: во дворе или на террасе 2 этажа."
     },
     "WindPower.Texts.Medium.DyedPackage": {
       "en": "{0} Medium Drum Turbine Package",
@@ -51,9 +51,9 @@
       "text": "Упаковка: средний барабанный ветряк ({0})"
     },
     "WindPower.Texts.Medium.QuestLine": {
-      "en": "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
-      "zh": "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。",
-      "text": "Металлолом мог бы ловить и ветер: если согнуть его в две половины бочки и посадить на вал, он крутился бы днём и ночью. Пожалуй, стоит собрать и средний барабанный ветряк."
+      "en": "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day or night, whenever the wind blows. Clear days and Heavy Smog usually have none. A Medium Drum Turbine might be worth building too.",
+      "zh": "铁皮也能用来接风：弯成两个半圆筒装在转轴上，不管白天晚上，有风就能转。晴天和「大雾霾天」通常无风。做一台中型筒式风机，应该也值得。",
+      "text": "Металлолом мог бы ловить и ветер: если согнуть его в две половины бочки и посадить на вал, он крутился бы и днём, и ночью, пока есть ветер. В ясные дни и в сильный смог ветра обычно нет. Пожалуй, стоит собрать и средний барабанный ветряк."
     },
     "WindPower.Texts.Large.Package": {
       "en": "Large Mast Turbine Package",
@@ -66,9 +66,9 @@
       "text": "Большой мачтовый ветряк"
     },
     "WindPower.Texts.Large.Description": {
-      "en": "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-      "zh": "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。",
-      "text": "Большой мачтовый ветряк. Крутится днём и ночью и при сильном ветре даёт больше энергии. Ставится только под открытым небом: во дворе или на террасе 2 этажа."
+      "en": "Large mast turbine. It turns day or night when there's wind, and makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "大型桅杆风机，不分昼夜，有风就转，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在户外：屋外空地或二楼露台。",
+      "text": "Большой мачтовый ветряк. При ветре крутится днём и ночью, и чем сильнее ветер, тем больше энергии. Без ветра он стоит, обычно в ясные дни и в сильный смог. Ставится только под открытым небом: во дворе или на террасе 2 этажа."
     },
     "WindPower.Texts.Large.DyedPackage": {
       "en": "{0} Large Mast Turbine Package",
@@ -76,9 +76,9 @@
       "text": "Упаковка: большой мачтовый ветряк ({0})"
     },
     "WindPower.Texts.Large.QuestLine": {
-      "en": "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Mast Turbine would keep it coming all night.",
-      "zh": "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。",
-      "text": "А ветер дует и после заката, когда панели молчат. Было бы где хранить энергию, и большой мачтовый ветряк давал бы её всю ночь."
+      "en": "And the wind can blow after dark, when the panels go quiet. A Large Mast Turbine would catch it. Clear days and Heavy Smog usually have no wind, so it's worth storing the power for those.",
+      "zh": "天黑后太阳能板歇了，风却还会吹。再造一台大型桅杆风机，就能把风接住。晴天和「大雾霾天」通常无风，得先把电存起来。",
+      "text": "А ветер может дуть и после заката, когда панели молчат. Большой мачтовый ветряк его поймает. В ясные дни и в сильный смог ветра обычно нет, так что энергию для них стоит запасать."
     },
     "WindPower.Texts.Small.Package": {
       "en": "Small Pole Turbine Package",
@@ -91,9 +91,9 @@
       "text": "Малый ветряк на столбе"
     },
     "WindPower.Texts.Small.Description": {
-      "en": "Small pole turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
-      "zh": "小型立杆风机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。",
-      "text": "Малый ветряк на столбе. Хвост держит его по ветру, поэтому он крутится днём и ночью и при сильном ветре даёт больше энергии. Ставится только на малое место во дворе."
+      "en": "Small pole turbine. Its tail keeps it facing the wind, day or night, and it makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed in a small spot in the yard outside.",
+      "zh": "小型立杆风机，尾翼让它不分昼夜始终迎着风，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在屋外空地的小型位置上。",
+      "text": "Малый ветряк на столбе. Хвост держит его по ветру днём и ночью, и при сильном ветре он даёт больше энергии. Без ветра он стоит, обычно в ясные дни и в сильный смог. Ставится только на малое место во дворе."
     },
     "WindPower.Texts.Small.DyedPackage": {
       "en": "{0} Small Pole Turbine Package",
@@ -256,9 +256,9 @@
       "text": "Wind Power"
     },
     "WindPower.about.Description": {
-      "en": "Adds three craftable wind turbines, a small, a medium and a large, that make power outdoors, day and night.",
-      "zh": "新增三种可制作的风机，有小型、中型和大型，装在户外，昼夜发电。",
-      "text": "Добавляет три ветряка, которые можно изготовить: малый, средний и большой. Они дают энергию под открытым небом днём и ночью."
+      "en": "Adds three craftable wind turbines, a small, a medium and a large, that make power outdoors, day or night, when there's wind.",
+      "zh": "新增三种可制作的风机，有小型、中型和大型，装在户外，不分昼夜，有风就能发电。",
+      "text": "Добавляет три ветряка, которые можно изготовить: малый, средний и большой. Под открытым небом они дают энергию днём и ночью, когда есть ветер."
     },
     "WindPower.config.Dismantle.ReturnPercent": {
       "en": "How much of a turbine's materials taking it down gives back, as a percent of its recipe. 50 is about half, like the game's furniture. 0 gives nothing back and 100 gives back everything. A turbine whose Returns list is filled in gives back that list instead.",
@@ -266,9 +266,9 @@
       "text": "Сколько материалов возвращает разборка ветряка, в процентах от рецепта. 50 даёт около половины, как у мебели в игре. При 0 не вернётся ничего, при 100 вернётся всё. Если у ветряка заполнен список Returns, вернётся то, что в нём."
     },
     "WindPower.config.LargeTurbine.RatedPower": {
-      "en": "The power the Large Mast Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours.",
-      "zh": "大型桅杆风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。",
-      "text": "Сколько энергии в среднем даёт «Большой мачтовый ветряк» при полном ветре (100%, как в сильный мороз). В более тихую погоду он даёт только часть. Variation плавно меняет мощность в течение часов."
+      "en": "The power the Large Mast Turbine makes in full wind (100%, the wind in Severe Cold and Heavy Rain). In calmer weather it makes a share of this, and none when there's no wind.",
+      "zh": "大型桅杆风机在满风力（100%，也就是「重度寒潮」和「暴雨」的风力）时的发电量。风小的天气只发出其中一部分，无风时不发电。",
+      "text": "Сколько энергии даёт «Большой мачтовый ветряк» при полном ветре (100%, как в сильный мороз и сильный дождь). В более тихую погоду он даёт только часть, а без ветра ничего."
     },
     "WindPower.config.LargeTurbine.Materials": {
       "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
@@ -296,9 +296,9 @@
       "text": "Можно ли изготовить и купить большой мачтовый ветряк. В игре нет ветрогенератора такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать."
     },
     "WindPower.config.MediumTurbine.RatedPower": {
-      "en": "The power the Medium Drum Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours. The game's Medium Wind Generator makes 20 in the same wind.",
-      "zh": "中型筒式风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。游戏的「中型风力发电机」在同样的风里发 20。",
-      "text": "Сколько энергии в среднем даёт «Средний барабанный ветряк» при полном ветре (100%, как в сильный мороз). В более тихую погоду он даёт только часть. Variation плавно меняет мощность в течение часов. Средний ветрогенератор игры при таком же ветре даёт 20."
+      "en": "The power the Medium Drum Turbine makes in full wind (100%, the wind in Severe Cold and Heavy Rain). In calmer weather it makes a share of this, and none when there's no wind. The game's Medium Wind Generator makes 20 in the same wind.",
+      "zh": "中型筒式风机在满风力（100%，也就是「重度寒潮」和「暴雨」的风力）时的发电量。风小的天气只发出其中一部分，无风时不发电。游戏的「中型风力发电机」在同样的风里发 20。",
+      "text": "Сколько энергии даёт «Средний барабанный ветряк» при полном ветре (100%, как в сильный мороз и сильный дождь). В более тихую погоду он даёт только часть, а без ветра ничего. Средний ветрогенератор игры при таком же ветре даёт 20."
     },
     "WindPower.config.MediumTurbine.Materials": {
       "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
@@ -326,9 +326,9 @@
       "text": "Можно ли изготовить и купить средний барабанный ветряк. Сначала выключено, потому что в игре теперь есть свой ветрогенератор такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать."
     },
     "WindPower.config.SmallTurbine.RatedPower": {
-      "en": "The power the Small Pole Turbine makes on average in full wind (100%, the wind in Severe Cold). In calmer weather it makes a share of this. Variation moves the power up and down over the hours. The game's Small Wind Generator makes 10 in the same wind.",
-      "zh": "小型立杆风机在满风力（100%，也就是「重度寒潮」的风力）时的平均发电量。风小的天气只发出其中一部分。「Variation」会让它随时间上下浮动。游戏的「小型风力发电机」在同样的风里发 10。",
-      "text": "Сколько энергии в среднем даёт «Малый ветряк на столбе» при полном ветре (100%, как в сильный мороз). В более тихую погоду он даёт только часть. Variation плавно меняет мощность в течение часов. Малый ветрогенератор игры при таком же ветре даёт 10."
+      "en": "The power the Small Pole Turbine makes in full wind (100%, the wind in Severe Cold and Heavy Rain). In calmer weather it makes a share of this, and none when there's no wind. The game's Small Wind Generator makes 10 in the same wind.",
+      "zh": "小型立杆风机在满风力（100%，也就是「重度寒潮」和「暴雨」的风力）时的发电量。风小的天气只发出其中一部分，无风时不发电。游戏的「小型风力发电机」在同样的风里发 10。",
+      "text": "Сколько энергии даёт «Малый ветряк на столбе» при полном ветре (100%, как в сильный мороз и сильный дождь). В более тихую погоду он даёт только часть, а без ветра ничего. Малый ветрогенератор игры при таком же ветре даёт 10."
     },
     "WindPower.config.SmallTurbine.Materials": {
       "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
@@ -411,9 +411,9 @@
       "text": "Сила ветра в погоду: Сильный мороз и сильный мороз с дождём. В процентах от полного ветра. Действует, только когда UseGameWind (раздел Wind) выключен. Ветряк даёт свою RatedPower, умноженную на это. 100 это полный ветер, 0 это штиль, и ветряки стоят. Variation плавно меняет ветер в течение часов."
     },
     "WindPower.config.Wind.Variation": {
-      "en": "How far the wind rises and falls within one weather, as a percent of that weather's average. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting. 0 keeps the wind steady for as long as the weather lasts.",
-      "zh": "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。风会随时间时强时弱，所有风机都一样，几天下来平均仍是该天气设置的风力。0 表示天气不变时风力也不变。",
-      "text": "Насколько ветер усиливается и стихает в пределах одной погоды, в процентах от её среднего. Ветер меняется в течение часов одинаково для всех ветряков, а за несколько дней в среднем выходит значение этой погоды. При 0 ветер ровный, пока держится погода."
+      "en": "How far the wind rises and falls within one weather, as a percent of that weather's average. Only used while UseGameWind is off, since the game's wind stays the same for as long as a weather lasts. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting under Weather. 0 keeps the wind steady.",
+      "zh": "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。只在「UseGameWind」关闭时使用，因为游戏的风力在同一种天气里不会变。风会随时间时强时弱，所有风机都一样，几天下来平均仍是 Weather 下该天气设置的风力。0 表示风力不变。",
+      "text": "Насколько ветер усиливается и стихает в пределах одной погоды, в процентах от её среднего. Действует, только когда UseGameWind выключен: ветер игры не меняется, пока держится погода. Ветер меняется в течение часов одинаково для всех ветряков, а за несколько дней в среднем выходит значение этой погоды из раздела Weather. При 0 ветер ровный."
     },
     "WindPower.config.Wind.UseGameWind": {
       "en": "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.",

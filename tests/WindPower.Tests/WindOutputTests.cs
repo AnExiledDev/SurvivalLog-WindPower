@@ -65,11 +65,10 @@ public class WindOutputTests
     }
 
     [Fact]
-    public void ABrokenGameWindValueCountsAsStillAndAHugeOneIsCapped()
+    public void ABrokenGameWindValueCountsAsStill()
     {
         Assert.Equal(0f, WindOutput.GameShare(float.NaN));
         Assert.Equal(0f, WindOutput.GameShare(-3f));
-        Assert.Equal(WeatherWinds.MostPercent / 100f, WindOutput.GameShare(1000f));
     }
 
     // Power Manager's smog setting gives Heavy Smog a share of a clear day's wind, from whichever table is in use.
@@ -271,7 +270,7 @@ public class WindOutputTests
     [Fact]
     public void ATurbineRowGeneratesItsWindPowerAndKeepsItsName()
     {
-        var (json, added) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 12 });
+        var (json, added) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 12 }, isStill: false);
 
         Assert.Contains("{\"id\":\"22\",\"name\":\"Large \\\"Wind\\\" Turbine, {big}\",\"status\":\"gen\",\"power\":12}", json);
         Assert.DoesNotContain("Night", json);
@@ -281,7 +280,7 @@ public class WindOutputTests
     [Fact]
     public void OtherRowsAreLeftExactlyAsTheGameWroteThem()
     {
-        var (json, _) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 12 });
+        var (json, _) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 12 }, isStill: false);
 
         Assert.StartsWith("[{\"id\":\"11\",\"name\":\"Large Solar Panel\",\"status\":\"gen\",\"power\":24},", json);
         Assert.EndsWith(",{\"id\":\"33\",\"name\":\"Lamp\",\"status\":\"on\",\"power\":3}]", json);
@@ -293,15 +292,53 @@ public class WindOutputTests
     {
         var gave = Panel.Replace("\"power\":0}", "\"power\":5}");
 
-        Assert.Equal(7, WindOutput.Rewrite(gave, new Dictionary<string, int> { ["22"] = 12 }).Added);
+        Assert.Equal(7, WindOutput.Rewrite(gave, new Dictionary<string, int> { ["22"] = 12 }, isStill: false).Added);
     }
 
     [Fact]
     public void AnIdThatIsOnlyThePrefixOfAnotherIsNotRewritten()
     {
-        var (json, added) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["2"] = 12, ["3"] = 9 });
+        var (json, added) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["2"] = 12, ["3"] = 9 }, isStill: false);
 
         Assert.Equal(Panel, json);
         Assert.Equal(0, added);
+    }
+
+    // The game's wind generators say "No wind" in the panel, and a turbine that said "Generating" at 0 looked broken.
+    [Fact]
+    public void ATurbineWithNoWindSaysSoInsteadOfGenerating()
+    {
+        var (json, added) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 0 }, isStill: true);
+
+        Assert.Contains("Turbine, {big}\",\"status\":\"idle\",\"reason\":\"no_wind\",\"power\":0}", json);
+        Assert.Equal(0, added);
+    }
+
+    // RatedPower at 0: there is wind, so "No wind" would be wrong.
+    [Fact]
+    public void ATurbineThatMakesNothingInWindIsIdleWithNoReason()
+    {
+        var (json, _) = WindOutput.Rewrite(Panel, new Dictionary<string, int> { ["22"] = 0 }, isStill: false);
+
+        Assert.Contains("Turbine, {big}\",\"status\":\"idle\",\"power\":0}", json);
+    }
+
+    // The game's sum stands only when nothing asks for different power. Any one of these must switch the hooks on.
+    [Theory]
+    [InlineData(true, 0, 1f, 0f, true)]
+    [InlineData(false, 0, 1f, 0f, false)]
+    [InlineData(true, 20, 1f, 0f, false)]
+    [InlineData(true, 0, 1.5f, 0f, false)]
+    [InlineData(true, 0, 0f, 0f, false)]
+    [InlineData(true, 0, 1f, 0.5f, false)]
+    public void TheGamesSumIsLeftAloneOnlyWithNothingChangingIt(bool useGameWind, int terracePercent, float boost, float calm, bool isGamePower) =>
+        Assert.Equal(isGamePower, WindOutput.IsGamePower(useGameWind, terracePercent, boost, calm));
+
+    // The game's wind is steady for as long as a weather lasts, so a saved Variation must not move it.
+    [Fact]
+    public void VariationOnlyMovesTheWindWithTheModsOwnWeatherSettings()
+    {
+        Assert.Equal(0, WindVariation.InUse(useGameWind: true, percent: 30));
+        Assert.Equal(30, WindVariation.InUse(useGameWind: false, percent: 30));
     }
 }

@@ -120,7 +120,7 @@ internal sealed class TurbineTables
 
             if (returnsProblem != null) _log($"{kind.Name}: {returnsProblem.Log}, so taking it down gives back {wanted.ReturnPercent}% of its materials");
 
-            var plan = TurbineRows.Plan(kind, materials, wanted.ShopPrice, back, wanted.Enabled);
+            var plan = TurbineRows.Plan(kind, materials, wanted.ShopPrice, back, wanted.Enabled, wanted.RatedPower);
             var problems = TurbineRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list, recipe => _ours.Contains(recipe.Pointer)));
 
             if (problems.Count > 0)

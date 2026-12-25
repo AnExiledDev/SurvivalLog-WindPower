@@ -1,14 +1,14 @@
 # Wind Power
 
-Adds a Large Mast Turbine to Survival Log, bigger than the game's wind generators, plus a Small and a Medium you can turn on. They keep making power after dark, and the stronger the wind, the more they make. They only go outdoors: the Small in the yard, the Medium and Large in the yard or on the 2F terrace.
+Adds a Large Mast Turbine to Survival Log, bigger than the game's wind generators, plus a Small and a Medium you can turn on. They can make power after dark, and the stronger the wind, the more they make. With no wind, as on clear days and in Heavy Smog, they make none. They only go outdoors: the Small in the yard, the Medium and Large in the yard or on the 2F terrace.
 
 - **Small Pole Turbine**: It has three blades and a tail vane on a pole. Its head turns to face the wind. It fits a small furniture spot.
 - **Medium Drum Turbine**: an upright rotor of two half drums that catches the wind from any side. It fits a medium furniture spot.
 - **Large Mast Turbine**: It has three blades on a mast. Every so often a gust comes through, and the whole top swings round to meet it. It fits a large furniture spot.
 
-Survival Log 1.2 added Small and Medium Wind Generators, so the Small Pole and Medium Drum Turbines are off at first. Turn on `Enabled` in their section if you want them too. The Large Mast Turbine is on, since the game has no wind generator that big. By default the turbines feel the same wind as the game's generators and make the same power for their size: the Small matches the game's Small, the Medium matches its Medium, and the Large makes twice the Medium. What the mod adds on top is a wind that rises and falls over the hours, the gusts that swing the Large one round, and a setting for every number.
+Survival Log 1.2 added Small and Medium Wind Generators, so the Small Pole and Medium Drum Turbines are off at first. Turn on `Enabled` in their section if you want them too. The Large Mast Turbine is on, since the game has no wind generator that big. By default the turbines work exactly like the game's generators, with the same wind and the same power for their size: the Small matches the game's Small, the Medium matches its Medium, and the Large makes twice the Medium. What the mod adds is the Large size, the gusts that swing its top round, and a setting for every number.
 
-Each turbine has its own model and icon, and can be dyed like the game's furniture: the olive paint takes the color, and the orange stripes and blades stay as they are. You can also craft one already colored, by picking a dye on its recipe card at the workbench. The wind picks up and dies down over the hours, and the rotors speed up and slow down smoothly with it. On clear days and in Heavy Smog there's no wind at the default settings, so they stand still, the same as the game's generators. Hover over a turbine to see, at its base, what it makes now and how strong the wind is. The weather box on the screen gets a Turbine Wind line too, such as Moderate (50%/100%). The word tells you how strong the wind is, and the percent is how hard it blows compared to full wind. A gust can push it past 100%, up to Gale (130%/100%) at the default settings. What each word means is under Power below.
+Each turbine has its own model and icon, and can be dyed like the game's furniture: the olive paint takes the color, and the orange stripes and blades stay as they are. You can also craft one already colored, by picking a dye on its recipe card at the workbench. The rotors speed up and slow down smoothly when the wind changes. On clear days and in Heavy Smog there's no wind at the default settings, so they stand still, the same as the game's generators. Hover over a turbine to see, at its base, what it makes now and how strong the wind is. The weather box on the screen gets a Turbine Wind line too, such as Moderate (50%/100%). The word tells you how strong the wind is, and the percent is how hard it blows compared to full wind. What each word means is under Power below.
 
 The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's `Language` setting.
 
@@ -38,15 +38,17 @@ These are the game's winds. Turn `UseGameWind` off to set each weather's wind yo
 
 The 2F terrace is no different from the yard by default. The `TerraceBonus` setting makes a turbine there make more, such as 20 for 20% more. The terrace has no small spots.
 
-A turbine's `RatedPower` is what it makes in full wind, the wind in Severe Cold. The Turbine Wind line in the weather box shows how hard the wind blows compared to that, such as Moderate (50%/100%). A turbine makes its `RatedPower` times that percent, so a Large set to 40 makes 20 at 50%. 100% isn't the top, since a gust can push it past 100%. Here's what each word means:
+A turbine's `RatedPower` is what it makes in full wind, the wind in Severe Cold and Heavy Rain. The Turbine Wind line in the weather box shows how hard the wind blows compared to that, such as Moderate (50%/100%). A turbine makes its `RatedPower` times that percent, so a Large set to 40 makes 20 at 50%. Here's what each word means:
 
 - **Calm** (0%): clear days and Heavy Smog. The turbines stand still.
-- **Light** (1-39%): a cloudy day's wind at its lowest.
+- **Light** (1-39%): only with your own `Weather` settings, since the game has no wind this light.
 - **Moderate** (40-69%): Cloudy.
 - **Strong** (70-94%): rain and the milder cold snaps.
 - **Gale** (95% and up): Severe Cold and Heavy Rain.
 
-These are averages. Within a weather the wind rises and falls over the hours, by up to 30% either way at the default setting, so a rainy afternoon might give a Large turbine 21 one hour and 39 the next. Every turbine feels the same wind, and over several days it evens out to the numbers above. The `Variation` setting widens or narrows the swing, and 0 keeps the wind steady.
+The wind stays the same for as long as a weather lasts, like it does for the game's generators. With `UseGameWind` off, it rises and falls over the hours around the `Weather` settings, and the `Variation` setting controls how much.
+
+The game shows a wind generator's power at a normal wind of 1, and full wind is 2. So the furniture details and the hover show 20 for a Large turbine set to 40, and the hover then multiplies it by the wind.
 
 With [Power Manager](https://www.nexusmods.com/survivallog/mods/126) 0.4.0 or newer, its `WindMultiplier` setting makes every turbine stronger or weaker, like its `SolarMultiplier` setting does for the solar panels. Hovering over a turbine then shows its Rated number with that setting included, and the wind reading stays as it is. With Power Manager 0.5.0 or newer, its `SmogOutput` setting can also give Heavy Smog some wind, as a share of a Clear day's. A Clear day has no wind while `UseGameWind` is on, so this only does something with it off.
 
@@ -70,7 +72,7 @@ Then delete `WindPower.dll` from the `BepInEx\plugins` folder. To remove its set
 
 ## Requirements
 
-- Survival Log 1.2.24806.
+- Survival Log 1.2.25264.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.33.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.

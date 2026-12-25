@@ -15,8 +15,11 @@ internal static class WindSettings
 
     public static IReadOnlyList<TurbineSettings> Current => _current;
 
-    /// <summary>How far the wind swings above and below the weather's average, in percent of it.</summary>
+    /// <summary>The Variation setting: how far the wind swings above and below the weather's average, in percent of it.</summary>
     public static int VariationPercent { get; set; } = WindVariation.DefaultPercent;
+
+    /// <summary>The swing in use now.</summary>
+    public static int SwingPercent => WindVariation.InUse(UseGameWind, VariationPercent);
 
     /// <summary>Whether the turbines follow the game's wind for each weather, instead of the Weather settings.</summary>
     public static bool UseGameWind { get; set; } = true;

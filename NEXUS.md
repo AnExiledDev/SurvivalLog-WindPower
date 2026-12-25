@@ -1,31 +1,31 @@
 Name: Wind Power
-Summary: Adds a Large wind turbine that makes power day and night, twice what the game's Medium Wind Generator makes, plus Small and Medium ones you can turn on. It feels the same wind as the game's generators, but the wind rises and falls over the hours, with gusts. You set its power, materials, prices and stock, and it can be dyed.
+Summary: Adds a Large wind turbine that makes twice the power of the game's Medium Wind Generator, day or night, plus Small and Medium ones you can turn on. They work like the game's generators: strong in rain and cold snaps, and stopped on clear days, when there's no wind. You set each one's power, materials, price and stock, and can dye them.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
 
-Wind Power adds a Large Mast Turbine to Survival Log, a bigger wind generator than the game has, plus a Small and a Medium you can turn on. They keep making power after dark, so your home still has power at night once the solar panels stop, and the stronger the wind, the more they make. Survival Log 1.2 added its own Small and Medium Wind Generators, so by default the turbines feel the same wind as those and make the same power for their size. The Large makes twice the Medium.
+Wind Power adds a Large Mast Turbine to Survival Log, a bigger wind generator than the game has, plus a Small and a Medium you can turn on. They can make power after dark, once the solar panels stop, and the stronger the wind, the more they make. Clear days and Heavy Smog have no wind, so they make nothing then. Survival Log 1.2 added its own Small and Medium Wind Generators, so by default the turbines work exactly like those and make the same power for their size. The Large makes twice the Medium.
 
 [size=5]Main features[/size]
 [list]
 [*][b]Three turbines[/b]: the Large is on from the start. The Small and Medium are off, since the game has its own now, and the Enabled setting in their sections turns them on. The Small has three blades and a tail on a pole, and turns itself to face the wind. The Medium is an upright rotor made of two half drums, so it catches wind from any side. The Large has three blades on a tall mast, and every so often a gust comes through and swings the whole top around. Each one has its own model and icon.[/*]
-[*][b]Power day and night[/b]: at the default settings clear days and Heavy Smog stop them completely, and Severe Cold and Heavy Rain are the windiest, where they average 10, 20 and 40. Every weather's numbers are under Power output below.[/*]
-[*][b]The wind changes[/b]: the wind picks up and dies down over the hours, by up to 30% either way at the default setting, and the turbines and their blades follow it. It averages out over a few days. The Variation setting controls how much it swings, and 0 turns it off.[/*]
+[*][b]Power day or night, when there's wind[/b]: at the default settings clear days and Heavy Smog stop them completely, and Severe Cold and Heavy Rain are the windiest, where they make 10, 20 and 40. Every weather's numbers are under Power output below.[/*]
+[*][b]Your own wind, if you want it[/b]: turn UseGameWind off to set each weather's wind yourself. The wind then also rises and falls over the hours, and the Variation setting controls how much.[/*]
 [*][b]2F terrace bonus, if you want it[/b]: the TerraceBonus setting makes a turbine on the 2F terrace make more than one in the yard. It starts at 0. The Small only fits the yard, since the terrace has no small spots.[/*]
 [*][b]Outdoors only[/b]: each turbine goes in an outdoor furniture spot of its size, never indoors.[/*]
 [*][b]Unlocked by the story[/b]: once turned on, the Small and Medium recipes unlock with the Medium Solar Panel's, when [Main Quest] Assemble Solar Panels starts. The Large unlocks with the Lead-Acid Battery Pack's, at [Main Quest] Store the Electricity. If your save is already past those quests, you get the recipes when it loads.[/*]
 [*][b]Crafting[/b]: by default the Small Pole Turbine Package takes 3 Scrap Metal, 1 Wire and 1 Electronic Components. The Medium takes 4 Scrap Metal, 2 Wire and 2 Electronic Components. The Large takes 5 Scrap Metal, 3 Wire, 3 Electronic Components and 1 Stainless Steel Plate. Taking one down gives you back about half.[/*]
 [*][b]Buying[/b]: before the disaster, the Classic Furniture shop sells the turbines too. By default it has 2 Large for 200, and once turned on, 2 Small for 50 and 2 Medium for 100, the prices of the game's wind generators.[/*]
 [*][b]Dyeable[/b]: dye them in any of the game's 8 colors like your other furniture, or pick a dye on the recipe card to craft one already colored. Only the olive paint changes color. The orange stripes and the blades stay the same.[/*]
-[*][b]Wind readout[/b]: the weather box shows a Turbine Wind line, such as Moderate (50%/100%), and hovering over a turbine shows what it's making right now and how strong the wind is. 100% is full wind, and a gust can go past it.[/*]
+[*][b]Wind readout[/b]: the weather box shows a Turbine Wind line, such as Moderate (50%/100%), and hovering over a turbine shows what it's making right now and how strong the wind is. 100% is full wind.[/*]
 [*][b]Fully configurable[/b]: you set each turbine's power, whether it's on, materials, what it gives back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a turbine would give back more than its recipe costs.[/*]
 [*][b]Safe to remove[/b]: the game saves each turbine as the solar panel of its size, so your save still loads without the mod. Turn on UninstallPrep before you remove it, or the turbine packages in your bag and storage are lost. The steps are under Uninstall below.[/*]
-[*][b]Matches the game's wind generators[/b]: by default the turbines use the game's wind for each weather, the one on the Wind Force line, so a turbine and the game's generator of the same size make the same power on average. Turn UseGameWind off to set each weather's wind yourself, like earlier versions of the mod.[/*]
+[*][b]Matches the game's wind generators[/b]: by default the turbines use the game's wind for each weather, the one on the Wind Force line, so a turbine and the game's generator of the same size always make the same power.[/*]
 [*][b]Six languages[/b]: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
 [/list]
 
 [size=5]Power output[/size]
-This is what each turbine makes on average in each weather at the default settings (RatedPower 10, 20 and 40). The Small and Medium make the same as the game's Small and Medium Wind Generators. The wind moves these numbers up and down over the hours, by up to 30% at the default setting. How to read the wind in game is under Reading the wind below.
+This is what each turbine makes in each weather at the default settings (RatedPower 10, 20 and 40). The Small and Medium make the same as the game's Small and Medium Wind Generators. The wind stays the same for as long as a weather lasts. How to read the wind in game is under Reading the wind below.
 [list]
 [*][b]Clear, Frosty/Clear, Cold/Clear, Chilly/Clear and Heavy Smog[/b]: 0, the turbines stand still.[/*]
 [*][b]Cloudy[/b] (50% wind): Small 5, Medium 10, Large 20.[/*]
@@ -34,19 +34,19 @@ This is what each turbine makes on average in each weather at the default settin
 [/list]
 
 [size=5]Reading the wind[/size]
-The weather box has a Turbine Wind line, such as [b]Moderate (50%/100%)[/b]. The word tells you how strong the wind is. The percent tells you how hard it's blowing compared to full wind, which is the wind in Severe Cold. 100% isn't the top: a gust can push it past 100%, up to 130% at the default settings.
+The weather box has a Turbine Wind line, such as [b]Moderate (50%/100%)[/b]. The word tells you how strong the wind is. The percent tells you how hard it's blowing compared to full wind, which is the wind in Severe Cold and Heavy Rain.
 
-A turbine makes its RatedPower times that percent. The Large is set to 40, so at 50% it makes 20, at 100% it makes 40, and in a 130% gust it makes 52.
+A turbine makes its RatedPower times that percent. The Large is set to 40, so at 50% it makes 20, and at 100% it makes 40.
 
 What each word means, and the weather you'll usually see it in:
 [list]
 [*][b]Calm[/b] (0%): clear days and Heavy Smog. The turbines stand still.[/*]
-[*][b]Light[/b] (1-39%): a cloudy day's wind at its lowest.[/*]
+[*][b]Light[/b] (1-39%): only with your own Weather settings, since the game has no wind this light.[/*]
 [*][b]Moderate[/b] (40-69%): Cloudy.[/*]
 [*][b]Strong[/b] (70-94%): rain and the milder cold snaps.[/*]
 [*][b]Gale[/b] (95% and up): Severe Cold and Heavy Rain.[/*]
 [/list]
-Hover over a turbine to see what it's making right now, with its RatedPower and the same wind reading below it, such as [i]Rated 40, Cloudy, wind Moderate (50%/100%)[/i].
+Hover over a turbine to see what it's making right now, just like the game's generators. The game shows a wind generator's power at a wind of 1, and full wind is 2. So the hover and the furniture details show 20 for a Large set to 40, and the hover multiplies it by the wind.
 
 With [url=https://www.nexusmods.com/survivallog/mods/126]Power Manager[/url] 0.4.0 or newer, its WindMultiplier setting makes every turbine stronger or weaker, like its SolarMultiplier setting does for the solar panels. Hovering over a turbine then shows its Rated number with WindMultiplier included, and the wind reading stays as it is. With Power Manager 0.5.0 or newer, its SmogOutput setting can also give Heavy Smog some wind, as a share of a Clear day's. A Clear day has no wind while UseGameWind is on, so this only does something with it off.
 
@@ -58,7 +58,7 @@ UninstallPrep only changes the save you load while it's on, so load and save eac
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
@@ -89,28 +89,28 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [line]
 [size=5]简体中文[/size]
 
-风力发电为《Survival Log》新增一台大型桅杆风机，比游戏里的风力发电机更大，另有小型和中型可以自己打开。天黑以后它们照样发电，太阳能板停了，家里晚上也有电用。风越大，发的电越多。《Survival Log》1.2 加入了小型和中型风力发电机，所以默认设置下风机和它们吹同样的风，同尺寸发同样多的电。大型是中型的两倍。
+风力发电为《Survival Log》新增一台大型桅杆风机，比游戏里的风力发电机更大，另有小型和中型可以自己打开。天黑以后太阳能板停了，只要有风，它们照样发电。风越大，发的电越多。晴天和「大雾霾天」没有风，不发电。《Survival Log》1.2 加入了小型和中型风力发电机，所以默认设置下风机和它们完全一样，吹同样的风，同尺寸发同样多的电。大型是中型的两倍。
 
 [size=5]主要功能[/size]
 [list]
 [*][b]三种风机[/b]：大型一开始就能用。小型和中型默认关闭，因为游戏现在也有了。在它们那一节打开「Enabled」就能用。小型是杆子上装着三片叶片和一个尾翼，会自己转向迎风。中型是一根竖轴配两片半圆筒，哪个方向来的风都能接住。大型是高桅杆上的三片叶片，时不时来一阵风，整个机头会跟着转过去。每种都有自己的模型和图标。[/*]
-[*][b]白天晚上都发电[/b]：默认设置下晴天和「大雾霾天」完全不转，「重度寒潮」和暴雨风最大，三种平均分别发 10、20 和 40。每种天气的数字见下面的「发电量」。[/*]
-[*][b]风会变[/b]：风会随时间时大时小，默认上下最多浮动 30%，发电量和叶片转速也跟着变，几天下来会平均回来。「Variation」设置控制浮动幅度，设为 0 就没有浮动。[/*]
+[*][b]不分昼夜，有风就发电[/b]：默认设置下晴天和「大雾霾天」完全不转，「重度寒潮」和暴雨风最大，三种分别发 10、20 和 40。每种天气的数字见下面的「发电量」。[/*]
+[*][b]自己设置风力（可选）[/b]：关掉「UseGameWind」就能自己设置每种天气的风力。这时风还会随时间时大时小，「Variation」设置控制浮动幅度。[/*]
 [*][b]二楼露台加成（可选）[/b]：「TerraceBonus」设置能让装在二楼露台的风机比装在屋外空地的多发电，默认为 0。露台没有小型家具位，所以小型只能装在屋外空地。[/*]
 [*][b]只能装在户外[/b]：每种都要装在户外同尺寸的家具位上，室内装不了。[/*]
 [*][b]跟着剧情解锁[/b]：打开以后，主线任务「拼装太阳能板」开始时，小型和中型的配方会和中型太阳能发电板的配方一起出现。主线任务「把电存下来」开始时，大型的配方会和铅酸蓄电池包裹的配方一起出现。存档已经过了这两个任务的话，读档时就会拿到配方。[/*]
 [*][b]制作[/b]：默认情况下，小型立杆风机包裹需要 3 个铁皮、1 个铁丝和 1 个电器元件。中型需要 4 个铁皮、2 个铁丝和 2 个电器元件。大型需要 5 个铁皮、3 个铁丝、3 个电器元件和 1 个不锈钢板。拆掉时大约返还一半材料。[/*]
 [*][b]购买[/b]：灾难前，「经典家具综合」商店也卖风机。默认有 2 台大型，200 一台。打开小型和中型以后，各 2 台，小型 50，中型 100，和游戏的风力发电机同价。[/*]
 [*][b]可以染色[/b]：和其他家具一样能染成游戏里的 8 种颜色，也可以在配方卡上选好染料，直接做出彩色的。只有橄榄绿的漆会变色，橙色条纹和叶片不变。[/*]
-[*][b]风力显示[/b]：天气框里多一行「风机风力」，例如「和风 (50%/100%)」，鼠标悬停在风机上，能看到它现在的发电量和风有多大。100% 是满风力，阵风时可以超过。[/*]
+[*][b]风力显示[/b]：天气框里多一行「风机风力」，例如「和风 (50%/100%)」，鼠标悬停在风机上，能看到它现在的发电量和风有多大。100% 是满风力。[/*]
 [*][b]全部可以设置[/b]：每台风机的发电量、是否启用、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
 [*][b]可以放心移除[/b]：游戏会把每台风机存成同尺寸的太阳能板，所以没有本模组存档也能读取。移除前先打开 UninstallPrep，不然背包和储物里的风机包裹会丢失。步骤见下面的「卸载」。[/*]
-[*][b]和游戏的风力发电机一致[/b]：默认设置下风机用游戏里每种天气的风力，也就是天气框里「风力」那一行，所以同尺寸的风机和游戏的风力发电机平均发电一样多。关掉「UseGameWind」就能像旧版本一样自己设置每种天气的风力。[/*]
+[*][b]和游戏的风力发电机一致[/b]：默认设置下风机用游戏里每种天气的风力，也就是天气框里「风力」那一行，所以同尺寸的风机和游戏的风力发电机发电始终一样多。[/*]
 [*][b]六种语言[/b]：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [size=5]发电量[/size]
-下面是默认设置下（「RatedPower」为 10、20 和 40）每种风机在各种天气里的平均发电量。小型和中型发的电和游戏的小型、中型风力发电机一样多。风会让这些数字随时间上下浮动，默认最多 30%。游戏里怎么看风力，见下面的「怎么看风力」。
+下面是默认设置下（「RatedPower」为 10、20 和 40）每种风机在各种天气里的发电量。小型和中型发的电和游戏的小型、中型风力发电机一样多。同一种天气里风力不变。游戏里怎么看风力，见下面的「怎么看风力」。
 [list]
 [*][b]晴天、霜晴、寒晴、凛晴和大雾霾天[/b]：0，风机不转。[/*]
 [*][b]阴天[/b]（风力 50%）：小型 5，中型 10，大型 20。[/*]
@@ -119,19 +119,19 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [/list]
 
 [size=5]怎么看风力[/size]
-天气框里有一行「风机风力」，例如「和风 (50%/100%)」。前面的词告诉你风有多大，后面的百分比是现在的风相当于满风力的多少，满风力就是「重度寒潮」里的风力。100% 不是上限：阵风时会超过 100%，默认设置下最高到 130%。
+天气框里有一行「风机风力」，例如「和风 (50%/100%)」。前面的词告诉你风有多大，后面的百分比是现在的风相当于满风力的多少，满风力就是「重度寒潮」和「暴雨」里的风力。
 
-风机的发电量，就是它的「RatedPower」设置乘以这个百分比。大型默认是 40，风力 50% 时发 20，100% 时发 40，130% 的阵风里发 52。
+风机的发电量，就是它的「RatedPower」设置乘以这个百分比。大型默认是 40，风力 50% 时发 20，100% 时发 40。
 
 每个词的意思，以及通常在什么天气里看到：
 [list]
 [*][b]无风[/b]（0%）：晴天和大雾霾天，风机不转。[/*]
-[*][b]微风[/b]（1-39%）：阴天风最小的时候。[/*]
+[*][b]微风[/b]（1-39%）：游戏里没有这么小的风，只有自己设置天气风力时才会出现。[/*]
 [*][b]和风[/b]（40-69%）：阴天。[/*]
 [*][b]强风[/b]（70-94%）：下雨和较轻的寒潮。[/*]
 [*][b]大风[/b]（95% 以上）：重度寒潮和暴雨。[/*]
 [/list]
-鼠标悬停在风机上，能看到它现在的发电量，下面写着它的「RatedPower」设置和同样的风力，例如「额定 40, 阴天风力 和风 (50%/100%)」。
+鼠标悬停在风机上，能看到它现在的发电量，和游戏的风力发电机一样。游戏显示的是风力为 1 时的发电量，而满风力是 2。所以大型设为 40 时，悬停和家具详情里显示 20，悬停时再乘以风力。
 
 装了 [url=https://www.nexusmods.com/survivallog/mods/126]Power Manager[/url] 0.4.0 或更新版本时，它的 WindMultiplier 设置能让所有风机变强或变弱，就像它的 SolarMultiplier 设置对太阳能板一样。这时悬停显示的额定值会算上这个设置，风力显示不变。装了 Power Manager 0.5.0 或更新版本时，它的 SmogOutput 设置还能让「大雾霾天」也有风（为晴天风力的一部分）。打开「UseGameWind」时晴天没有风，所以只有关掉它这个设置才有用。
 
@@ -142,7 +142,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 
 [size=5]前置需求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.25264。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每台风机的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]

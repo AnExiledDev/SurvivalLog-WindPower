@@ -14,19 +14,19 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [/list]
 
-Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has, plus a Small and a Medium you can turn on. They keep making power after dark, and the stronger the wind, the more they make. By default they feel the same wind as the game's Wind Generators, and the Large makes twice what the game's Medium does.
+Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has, plus a Small and a Medium you can turn on. They can make power after dark, and the stronger the wind, the more they make. Clear days and Heavy Smog have no wind, so they make nothing then. By default they work exactly like the game's Wind Generators, and the Large makes twice what the game's Medium does.
 
 [h2]Features[/h2]
 [list]
 [*][b]A Large turbine:[/b] three blades on a tall mast, 40 power in full wind. The Small and Medium are off by default, since the game has its own now. Turn on Enabled in their sections to get them.[/*]
-[*][b]Wind that changes:[/b] it rises and falls over the hours, with gusts, and the blades follow it. Clear days and Heavy Smog have no wind, the same as for the game's generators.[/*]
+[*][b]The game's wind:[/b] cloudy is half power, rain and milder cold snaps are three quarters, and Severe Cold and Heavy Rain are full power. Clear days and Heavy Smog are 0. You can also set each weather's wind yourself.[/*]
 [*][b]Craft or buy:[/b] the Large recipe comes with [Main Quest] Store the Electricity, and the Classic Furniture shop sells it before the disaster.[/*]
 [*][b]Dyeable:[/b] dye it in any of the game's 8 colors, or pick a dye on the recipe card.[/*]
 [*][b]Wind readout:[/b] the weather box gets a Turbine Wind line, and hovering over a turbine shows what it makes now.[/*]
-[*][b]Fully configurable:[/b] power, materials, prices, shop stock, how much the wind changes, and an optional 2F terrace bonus.[/*]
+[*][b]Fully configurable:[/b] power, materials, prices, shop stock, wind, and an optional 2F terrace bonus.[/*]
 [*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
 [/list]
 
@@ -47,19 +47,19 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
-风力发电新增一台大型桅杆风机，比游戏里的风力发电机更大，另有小型和中型可以自己打开。天黑以后它们照样发电，风越大，发的电越多。默认设置下风机和游戏的风力发电机吹同样的风，大型的发电量是游戏中型的两倍。
+风力发电新增一台大型桅杆风机，比游戏里的风力发电机更大，另有小型和中型可以自己打开。天黑以后只要有风，它们照样发电，风越大，发的电越多。晴天和「大雾霾天」没有风，不发电。默认设置下风机和游戏的风力发电机完全一样，大型的发电量是游戏中型的两倍。
 
 [h2]主要功能[/h2]
 [list]
 [*][b]大型风机：[/b]高桅杆上的三片叶片，满风力时发 40 电。小型和中型默认关闭，因为游戏现在也有了。在它们那一节打开「Enabled」就能用。[/*]
-[*][b]风会变：[/b]风随时间时大时小，还有阵风，叶片也跟着转。晴天和「大雾霾天」没有风，和游戏的风力发电机一样。[/*]
+[*][b]和游戏一样的风：[/b]阴天发一半，下雨和较轻的寒潮发四分之三，「重度寒潮」和「暴雨」发满。晴天和「大雾霾天」为 0。也可以自己设置每种天气的风力。[/*]
 [*][b]制作或购买：[/b]主线任务「把电存下来」开始时出现大型的配方，灾难前「经典家具综合」商店也卖。[/*]
 [*][b]可以染色：[/b]能染成游戏里的 8 种颜色，也可以在配方卡上选好染料。[/*]
 [*][b]风力显示：[/b]天气框里多一行「风机风力」，鼠标悬停在风机上能看到它现在的发电量。[/*]
-[*][b]全部可以设置：[/b]发电量、材料、价格、商店库存、风的浮动幅度，还有可选的二楼露台加成。[/*]
+[*][b]全部可以设置：[/b]发电量、材料、价格、商店库存、风力，还有可选的二楼露台加成。[/*]
 [*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 

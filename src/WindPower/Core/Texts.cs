@@ -15,15 +15,15 @@ public static class Texts
         public static readonly Phrase Name = new("Medium Drum Turbine", "中型筒式风机");
 
         public static readonly Phrase Description = new(
-            "Medium drum turbine. Its two half drums catch wind from any side, so it turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-            "中型筒式风机，两片半圆筒四面来风都能接住，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。");
+            "Medium drum turbine. Its two half drums catch wind from any side, day or night, and it makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+            "中型筒式风机，两片半圆筒四面来风都能接住，不分昼夜，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在户外：屋外空地或二楼露台。");
 
         /// <summary>{0} is the dye's color.</summary>
         public static readonly Phrase DyedPackage = new("{0} Medium Drum Turbine Package", "{0}中型筒式风机包裹");
 
         public static readonly Phrase QuestLine = new(
-            "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day and night. A Medium Drum Turbine might be worth building too.",
-            "铁皮也能用来接风：弯成两个半圆筒装在转轴上，风一吹就能日夜转个不停。做一台中型筒式风机，应该也值得。");
+            "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day or night, whenever the wind blows. Clear days and Heavy Smog usually have none. A Medium Drum Turbine might be worth building too.",
+            "铁皮也能用来接风：弯成两个半圆筒装在转轴上，不管白天晚上，有风就能转。晴天和「大雾霾天」通常无风。做一台中型筒式风机，应该也值得。");
     }
 
     public static class Large
@@ -32,15 +32,15 @@ public static class Texts
         public static readonly Phrase Name = new("Large Mast Turbine", "大型桅杆风机");
 
         public static readonly Phrase Description = new(
-            "Large mast turbine. It turns day and night and makes more power the stronger the wind blows. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
-            "大型桅杆风机，昼夜都能转动，风越大发电越多。只能装在户外：屋外空地或二楼露台。");
+            "Large mast turbine. It turns day or night when there's wind, and makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+            "大型桅杆风机，不分昼夜，有风就转，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在户外：屋外空地或二楼露台。");
 
         /// <summary>{0} is the dye's color.</summary>
         public static readonly Phrase DyedPackage = new("{0} Large Mast Turbine Package", "{0}大型桅杆风机包裹");
 
         public static readonly Phrase QuestLine = new(
-            "And the wind keeps blowing after dark, when the panels go quiet. With somewhere to store the power, a Large Mast Turbine would keep it coming all night.",
-            "天黑后太阳能板歇了，风却还在吹。有了存电的地方，再造一台大型桅杆风机，整夜都能有电进来。");
+            "And the wind can blow after dark, when the panels go quiet. A Large Mast Turbine would catch it. Clear days and Heavy Smog usually have no wind, so it's worth storing the power for those.",
+            "天黑后太阳能板歇了，风却还会吹。再造一台大型桅杆风机，就能把风接住。晴天和「大雾霾天」通常无风，得先把电存起来。");
     }
 
     public static class Small
@@ -49,8 +49,8 @@ public static class Texts
         public static readonly Phrase Name = new("Small Pole Turbine", "小型立杆风机");
 
         public static readonly Phrase Description = new(
-            "Small pole turbine. Its tail keeps it facing the wind, so it turns day and night and makes more power the stronger the wind blows. It can only be installed in a small spot in the yard outside.",
-            "小型立杆风机，尾翼让它始终迎着风，昼夜都能转动，风越大发电越多。只能装在屋外空地的小型位置上。");
+            "Small pole turbine. Its tail keeps it facing the wind, day or night, and it makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed in a small spot in the yard outside.",
+            "小型立杆风机，尾翼让它不分昼夜始终迎着风，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在屋外空地的小型位置上。");
 
         /// <summary>{0} is the dye's color.</summary>
         public static readonly Phrase DyedPackage = new("{0} Small Pole Turbine Package", "{0}小型立杆风机包裹");

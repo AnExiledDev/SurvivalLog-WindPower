@@ -23,8 +23,11 @@ internal static class RecipeWakes
 
         var isPlaced = true;
 
-        foreach (var method in new[] { "Initialize", "LoadGame", "AddProductionRecords", "AddProductionCraftUnlocks", "TryCreateItem" })
-            isPlaced &= hooks.Patch(typeof(RecipeWakes), typeof(ToolTableManager), method, postfix: nameof(Wake), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(RecipeWakes), typeof(ToolTableManager), "Initialize", postfix: nameof(Wake), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(RecipeWakes), typeof(ToolTableManager), "LoadGame", postfix: nameof(Wake), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(RecipeWakes), typeof(ToolTableManager), "AddProductionRecords", postfix: nameof(Wake), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(RecipeWakes), typeof(ToolTableManager), "AddProductionCraftUnlocks", postfix: nameof(Wake), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(RecipeWakes), typeof(ToolTableManager), "TryCreateItem", postfix: nameof(Wake), consequence: consequence);
 
         if (!isPlaced) IsPolling = true;
     }

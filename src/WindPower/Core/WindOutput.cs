@@ -6,10 +6,10 @@ using System.Text;
 namespace WindPower.Core;
 
 /// <summary>
-/// How much power a wind turbine makes. It turns day and night at a share of its rating that the weather sets. By
-/// default that share comes from the game's wind (Config_Weather.WindValue, which the game's wind generators
-/// in 1.2 use), so the turbines and the game's generators feel the same wind. The UseGameWind setting can switch to
-/// the mod's own table instead (see <see cref="WeatherWinds"/>, each weather's wind a setting).
+/// How much power a wind turbine makes. By default the game works it out as it does for its own wind generators: the
+/// weather's wind (Config_Weather.WindValue) times the BasePower in the turbine's power row. The sums here give the same
+/// number for that case, and the different one when a setting or another mod changes it. With UseGameWind off the wind
+/// comes from the mod's own table (see <see cref="WeatherWinds"/>, each weather's wind a setting).
 /// </summary>
 public static class WindOutput
 {
@@ -21,10 +21,19 @@ public static class WindOutput
 
     /// <summary>
     /// The share of the rating the game's wind value gives: its full wind of 2 is 100%. A missing or broken value
-    /// counts as still air, and no value goes past the most a weather setting allows.
+    /// counts as still air. The game has no upper limit, so there is none here.
     /// </summary>
-    public static float GameShare(float windValue) =>
-        float.IsNaN(windValue) ? 0f : Math.Clamp(windValue / GameFullWind, 0f, WeatherWinds.MostPercent / 100f);
+    public static float GameShare(float windValue) => float.IsNaN(windValue) ? 0f : Math.Max(0f, windValue / GameFullWind);
+
+    /// <summary>The BasePower that makes the game give a turbine its rating in full wind.</summary>
+    public static float BasePower(float rated) => Math.Max(0f, rated) / GameFullWind;
+
+    /// <summary>
+    /// Whether the game's sum is already the turbine's power: the game's wind, no terrace bonus, and no other mod
+    /// changing the turbines (<see cref="WindBoosts"/>).
+    /// </summary>
+    public static bool IsGamePower(bool useGameWind, int terracePercent, float boost, float calm) =>
+        useGameWind && terracePercent <= 0 && boost == 1f && calm <= 0f;
 
     /// <summary>The share of the rating each weather gives at the default settings, by Config_Weather id.</summary>
     public static float Share(int weatherId) => Share(weatherId, WeatherWinds.Defaults);
@@ -118,17 +127,19 @@ public static class WindOutput
     }
 
     /// <summary>
-    /// Rewrites the turbines' rows in the power panel's facility list. The game builds each row the way it builds a
-    /// solar panel's, so a turbine shows idle at night and 0 power; each row named in <paramref name="powerById"/> gets
-    /// status "gen" and its wind power instead, keeping its name and any other field. Returns the new list and how
-    /// much the panel's total must change.
+    /// Rewrites the turbines' rows in the power panel's facility list, for when their power is not what the game worked out.
+    /// Each row named in <paramref name="powerById"/> gets its power and the status the game gives a wind generator:
+    /// "gen", or "idle" when it makes nothing, with the reason "no_wind" when the air is still
+    /// (<paramref name="isStill"/>). Its name and any other field stay. Returns the new list and how much the panel's
+    /// total must change.
     /// </summary>
-    public static (string Json, int Added) Rewrite(string json, IReadOnlyDictionary<string, int> powerById)
+    public static (string Json, int Added) Rewrite(string json, IReadOnlyDictionary<string, int> powerById, bool isStill)
     {
         var added = 0;
 
         foreach (var pair in powerById)
         {
+            var status = pair.Value > 0 ? "\"status\":\"gen\"," : isStill ? "\"status\":\"idle\",\"reason\":\"no_wind\"," : "\"status\":\"idle\",";
             var prefix = "{\"id\":\"" + pair.Key + "\",";
             var from = 0;
 
@@ -153,7 +164,7 @@ public static class WindOutput
 
                     row.Append('"').Append(field.Key).Append("\":").Append(field.Value).Append(',');
 
-                    if (field.Key == "name") row.Append("\"status\":\"gen\",");
+                    if (field.Key == "name") row.Append(status);
                 }
 
                 row.Append("\"power\":").Append(pair.Value.ToString(CultureInfo.InvariantCulture)).Append('}');

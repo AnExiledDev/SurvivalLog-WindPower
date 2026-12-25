@@ -3,7 +3,7 @@ using System;
 namespace WindPower.Core;
 
 /// <summary>
-/// How the wind rises and falls within one weather. The weather sets the wind's average (<see cref="WindOutput.Share"/>);
+/// How the wind rises and falls within one weather while UseGameWind is off. The weather sets the wind's average (<see cref="WindOutput.Share"/>);
 /// on top of it the wind swells and slackens over the hours: a slow swing over most of a day and a quicker one over an
 /// hour or two. Both come from the game clock alone, so every turbine feels the same wind, a save loads into the same
 /// wind it left, and over a long spell the average stays the weather's own. Still air (Heavy Smog) stays still.
@@ -21,6 +21,9 @@ public static class WindVariation
     private const double QuickSeconds = 1.5 * 3600;
     private const float SlowWeight = 0.7f;
     private const float QuickWeight = 0.3f;
+
+    /// <summary>The swing to use: none while the turbines follow the game's wind, which holds steady for as long as a weather lasts.</summary>
+    public static int InUse(bool useGameWind, int percent) => useGameWind ? 0 : percent;
 
     /// <summary>The wind's share of the rating at <paramref name="gameSeconds"/>: the weather's share pushed up or down by up to <paramref name="percent"/>%.</summary>
     public static float Share(float weatherShare, int percent, double gameSeconds)

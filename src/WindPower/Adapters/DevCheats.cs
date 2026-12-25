@@ -120,16 +120,16 @@ public static class DevCheats
     }
 
     [DisplayName("Show the wind for 12 hours\n查看未来 12 小时风力")]
-    [Description("Shows the wind hour by hour for the next 12 game hours if the weather stays as it is, so you can see it rise and fall without waiting. A Variation of 0 shows it steady.\n如果天气不变，逐小时显示未来 12 个游戏小时的风力，不用等就能看到起伏。「Variation」为 0 时风力不变。")]
+    [Description("Shows the wind hour by hour for the next 12 game hours if the weather stays as it is, so you can see it rise and fall without waiting. While UseGameWind is on, or with a Variation of 0, it stays steady.\n如果天气不变，逐小时显示未来 12 个游戏小时的风力，不用等就能看到起伏。「UseGameWind」打开时，或「Variation」为 0 时，风力不变。")]
     public static string ShowWindForecast()
     {
         var (id, name) = WindPatches.Weather();
 
         if (id < 0) return NotInGame;
 
-        var lines = new List<string> { $"weather {name} ({id}), Variation {WindSettings.VariationPercent}%" };
+        var lines = new List<string> { $"weather {name} ({id}), Variation {WindSettings.SwingPercent}%{(WindSettings.UseGameWind ? " (not used while UseGameWind is on)" : "")}" };
 
-        lines.AddRange(TurbineReport.Forecast(WindPatches.WeatherShare(id), WindSettings.VariationPercent, WindPatches.GameSeconds(), ForecastHours));
+        lines.AddRange(TurbineReport.Forecast(WindPatches.WeatherShare(id), WindSettings.SwingPercent, WindPatches.GameSeconds(), ForecastHours));
 
         return string.Join("\n", lines);
     }

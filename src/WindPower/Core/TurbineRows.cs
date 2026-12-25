@@ -48,7 +48,7 @@ public enum Slot
 /// <summary>
 /// The three turbines and the table rows that make each one: the recipe, the package it crafts, the unpack action and
 /// its effect, the furniture, and its power row. Each is a copy of the solar panel of its size's row with its links,
-/// text and parts given back changed, so everything the panel does that is not named here (install time, slot size)
+/// text and parts given back changed, and its power row turned into a wind generator's, so everything the panel does that is not named here (install time, slot size)
 /// the turbine does too.
 /// </summary>
 public static class TurbineRows
@@ -178,6 +178,9 @@ public static class TurbineRows
         DyedPackage = Texts.Small.DyedPackage,
     };
 
+    /// <summary>The ElectricalType of the game's wind generators.</summary>
+    public const int WindGenerator = 8;
+
     // The small one last, so its line in the solar quest comes after the medium one's and older settings keep their place.
     public static readonly IReadOnlyList<TurbineKind> All = new[] { Medium, Large, Small };
 
@@ -187,8 +190,9 @@ public static class TurbineRows
     /// <param name="materials">The recipe's materials, each id once per piece.</param>
     /// <param name="price">What the pre-disaster shop asks for it, in gold.</param>
     /// <param name="givenBack">What taking it down gives back, each id once per piece; by default half the materials.</param>
+    /// <param name="ratedPower">What it makes in full wind; by default its default rating.</param>
     /// <param name="isCraftable">False for a turned-off turbine: the game hides its recipe and won't craft it.</param>
-    public static TurbinePlan Plan(TurbineKind kind, IReadOnlyList<int> materials, int price, IReadOnlyList<int>? givenBack = null, bool isCraftable = true)
+    public static TurbinePlan Plan(TurbineKind kind, IReadOnlyList<int> materials, int price, IReadOnlyList<int>? givenBack = null, bool isCraftable = true, float? ratedPower = null)
     {
         var ids = kind.Ids;
         var package = kind.Key("Package");
@@ -247,6 +251,7 @@ public static class TurbineRows
                 new RowField("Des", des),
                 new RowField("Des_Local", Zh(des)),
                 new RowField("ElectricalFurnitureID", ids.Electrical),
+                new RowField("ElectricalType", WindGenerator),
                 new RowField("ResName", kind.ResName),
                 new RowField("ICON", kind.WebIcon),
                 new RowField("FurniturePrice", price),
@@ -257,9 +262,9 @@ public static class TurbineRows
             {
                 new RowField("ID", ids.Electrical),
                 new RowField("AllowedRooms", OutdoorRooms.ToArray()),
-                // Kept a solar-type row so the game lists, saves and shows it like a panel, with no sunlight power of
-                // its own: the wind power is added by the mod, and the solar talent has nothing to multiply.
-                new RowField("BasePower", 0f),
+                // The type the game gives its wind generators, so it works out, counts and shows the power itself.
+                new RowField("ElectricalType", WindGenerator),
+                new RowField("BasePower", WindOutput.BasePower(ratedPower ?? kind.Defaults.RatedPower)),
             }),
         };
 

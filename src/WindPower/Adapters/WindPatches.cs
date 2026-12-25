@@ -10,12 +10,13 @@ using Il2CppFurnitures = Il2CppSystem.Collections.Generic.List<GameCore.HotUpdat
 namespace WindPower.Adapters;
 
 /// <summary>
-/// Makes the turbines' power come from the wind. Each one's power row is a solar row with no power of its own, so the
-/// game lists it, saves it and draws it like a panel; these hooks add its wind power to the city's supply and show it
-/// in the power panel, the power hover and the name hover. The power hover is moved down to the turbine's foot, since
-/// the game puts it over the top, which is off screen when zoomed in on a tall turbine. The game's sunlight sum (CalcSolarOutput) is left alone, since
-/// Power Manager already hooks it. Every target was checked in GameAssembly.dll: no relative jump or call in its first
-/// 14 bytes. A hook that fails reports once and lets the game's answer through.
+/// The turbines are wind generators to the game (see <see cref="TurbineRows"/>), so the game works out their
+/// power, counts it and shows it by itself, exactly as it does for its own. These hooks only step in when a setting or
+/// another mod asks for different power (see <see cref="IsGamePower"/>): they add the difference to the city's supply
+/// and correct the power panel and the power hover. The hover is always moved down to the turbine's foot, since the
+/// game puts it over the top, which is off screen when zoomed in on a tall turbine. Every target was checked in
+/// GameAssembly.dll: no relative jump or call in its first 14 bytes. A hook that fails reports once and lets the
+/// game's answer through.
 /// </summary>
 internal static class WindPatches
 {
@@ -44,20 +45,19 @@ internal static class WindPatches
         _hooks = hooks;
 
         hooks.Patch(typeof(WindPatches), typeof(PowerManager), "CalculateGeneration", postfix: nameof(AddWindPower), consequence: IfMissed);
-        hooks.Patch(typeof(WindPatches), typeof(PowerManager), "BuildSolarFloatData", postfix: nameof(ShowWindInPowerHover), consequence: IfMissed);
+        hooks.Patch(typeof(WindPatches), typeof(PowerManager), "BuildHoverFloatData", postfix: nameof(ShowWindInPowerHover), consequence: IfMissed);
         hooks.Patch(typeof(WindPatches), typeof(PowerManager), "CollectFacilitiesJson", postfix: nameof(ShowWindInPowerPanel), consequence: IfMissed);
-        hooks.Patch(typeof(WindPatches), typeof(Furniture), "GetElectricalHoverText", postfix: nameof(ShowWindInNameHover), consequence: IfMissed);
     }
 
     /// <summary>
-    /// The wind's share of the rating now: the weather's average, risen or fallen with the hour (see
-    /// <see cref="WindVariation"/>). With no weather (the main menu) it is still.
+    /// The wind's share of the rating now: the game's wind as it is, or the Weather settings' average, risen or fallen
+    /// with the hour (see <see cref="WindVariation"/>). With no weather (the main menu) it is still.
     /// </summary>
     public static float Wind()
     {
         var id = WeatherId();
 
-        return id < 0 ? 0f : WindVariation.Share(WeatherShare(id), WindSettings.VariationPercent, _gameSeconds);
+        return id < 0 ? 0f : WindVariation.Share(WeatherShare(id), WindSettings.SwingPercent, _gameSeconds);
     }
 
     /// <summary>
@@ -73,12 +73,14 @@ internal static class WindPatches
             : WindOutput.Share(weatherId, WindSettings.WeatherPercents, _calm);
     }
 
-    /// <summary>The share the game's wind value gives a weather; a weather the table lacks is still air.</summary>
-    private static float GameShare(int weatherId)
+    private static float GameShare(int weatherId) => WindOutput.GameShare(GameWindValue(weatherId));
+
+    /// <summary>The game's wind value for a weather; a weather the table lacks is still air.</summary>
+    private static float GameWindValue(int weatherId)
     {
         var table = GameSingleton.Existing<ConfigManager>()?._Config_Weather_Dict;
 
-        return table != null && table.TryGetValue(weatherId, out var row) && row != null ? WindOutput.GameShare(row.WindValue) : 0f;
+        return table != null && table.TryGetValue(weatherId, out var row) && row != null ? row.WindValue : 0f;
     }
 
     /// <summary>The weather's Config_Weather id and the game clock, read at most once a second; -1 when there is no weather.</summary>
@@ -136,7 +138,29 @@ internal static class WindPatches
         return WindSettings.Of(kind).RatedPower * _boost;
     }
 
+    /// <summary>Whether the turbines make just what the game works out for them, so there is nothing to add or correct.</summary>
+    private static bool IsGamePower()
+    {
+        WeatherId();
+
+        return WindOutput.IsGamePower(WindSettings.UseGameWind, WindSettings.TerracePercent, _boost, _calm);
+    }
+
     private static float Power(Furniture furniture, TurbineKind kind) => WindOutput.Power(Rated(kind), Wind(), IsOnTerrace(furniture), WindSettings.TerracePercent);
+
+    /// <summary>The turbine's power row, or null while the tables are not there.</summary>
+    private static Config_FurnitureElectrical? RowOf(TurbineKind kind)
+    {
+        var table = GameSingleton.Existing<ConfigManager>()?._Config_FurnitureElectrical_Dict;
+
+        return table != null && table.TryGetValue(kind.Ids.Electrical, out var row) ? row : null;
+    }
+
+    /// <summary>
+    /// The wind the game uses this moment. Not the once-a-second reading: what the game already counted is taken off
+    /// again, and an old reading would take off the wrong amount when the weather changes.
+    /// </summary>
+    private static float GameWindNow() => GameSingleton.Existing<BattleLogicWorld>()?._WeatherManager is { } weather ? GameWindValue(weather.GetWeatherConfigId()) : 0f;
 
     /// <summary>The turbine whose furniture row has this id, or null.</summary>
     private static TurbineKind? KindOf(int furnitureId)
@@ -180,10 +204,13 @@ internal static class WindPatches
     {
         try
         {
-            if (__0 == null) return;
+            if (__0 == null || IsGamePower()) return;
+
+            var gameWind = GameWindNow();
 
             for (var i = 0; i < __0.Count; i++)
-                if (__0[i] is { } furniture && KindOf(furniture.AgentConfigId) is { } kind) __result += Power(furniture, kind);
+                if (__0[i] is { } furniture && KindOf(furniture.AgentConfigId) is { } kind && RowOf(kind) is { } row && PowerManager.IsWindExposed(furniture, row))
+                    __result += Power(furniture, kind) - gameWind * row.BasePower;
         }
         catch (Exception ex)
         {
@@ -209,14 +236,7 @@ internal static class WindPatches
         {
             if (kind == null || __result == null || __0 == null) return;
 
-            var rated = Rated(kind);
-            var share = Wind();
-            var isOnTerrace = IsOnTerrace(__0);
-            var note = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, Texts.WindNote.En), Local(TurbineRows.TerraceNoteKey, Texts.TerraceNote.En), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace, WindSettings.TerracePercent);
-
-            __result.PowerCur = WindOutput.Shown(WindOutput.Power(rated, share, isOnTerrace, WindSettings.TerracePercent));
-            __result.NoteText = note;
-            __result.IsIdle = false;
+            if (!IsGamePower() && PowerManager.IsWindExposed(__0, __2)) ShowPowerInHover(__0, kind, __result);
         }
         catch (Exception ex)
         {
@@ -231,6 +251,18 @@ internal static class WindPatches
         {
             _hooks?.Fail("moving the power hover to a turbine's foot", ex);
         }
+    }
+
+    private static void ShowPowerInHover(Furniture furniture, TurbineKind kind, SolarFloatData hover)
+    {
+        var rated = Rated(kind);
+        var share = Wind();
+        var isOnTerrace = IsOnTerrace(furniture);
+        var power = WindOutput.Power(rated, share, isOnTerrace, WindSettings.TerracePercent);
+
+        hover.PowerCur = WindOutput.Shown(power);
+        hover.NoteText = WindOutput.Note(Local(RatedKey, "Rated {0}"), Local(TurbineRows.WindNoteKey, Texts.WindNote.En), Local(TurbineRows.TerraceNoteKey, Texts.TerraceNote.En), _weatherName, rated, share, StrengthWord(WindOutput.Percent(share)), isOnTerrace, WindSettings.TerracePercent);
+        hover.IsIdle = power <= 0f;
     }
 
     /// <summary>Where the game's sum puts the hover, measured from the turbine's foot instead of its head bar.</summary>
@@ -250,11 +282,11 @@ internal static class WindPatches
         hover.ScreenY = Math.Clamp(1f - point.y, 0f, 1f);
     }
 
-    private static void ShowWindInPowerPanel(ref int __0, ref string __result)
+    private static void ShowWindInPowerPanel(ref int __1, ref string __result)
     {
         try
         {
-            if (string.IsNullOrEmpty(__result)) return;
+            if (string.IsNullOrEmpty(__result) || IsGamePower()) return;
 
             var agents = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager;
 
@@ -268,36 +300,22 @@ internal static class WindPatches
             {
                 var turbines = agents.GetFurnituresByConfigId(kind.Ids.Furniture);
 
-                if (turbines == null) continue;
+                if (turbines == null || RowOf(kind) is not { } row) continue;
 
                 for (var i = 0; i < turbines.Count; i++)
-                    if (turbines[i] is { } turbine) powerById[turbine.InstanceId.ToString()] = WindOutput.Shown(Power(turbine, kind));
+                    if (turbines[i] is { } turbine && PowerManager.IsWindExposed(turbine, row)) powerById[turbine.InstanceId.ToString()] = WindOutput.Shown(Power(turbine, kind));
             }
 
             if (powerById.Count == 0) return;
 
-            var (json, added) = WindOutput.Rewrite(__result, powerById);
+            var (json, added) = WindOutput.Rewrite(__result, powerById, Wind() <= 0f);
 
             __result = json;
-            __0 += added;
+            __1 += added;
         }
         catch (Exception ex)
         {
             _hooks?.Fail("showing the turbines' wind power in the power panel", ex);
-        }
-    }
-
-    private static void ShowWindInNameHover(Furniture __instance, Config_FurnitureElectrical __0, ref string __result)
-    {
-        try
-        {
-            if (KindOf(__0) is not { } kind || __instance == null) return;
-
-            __result = string.Format(GameKey.Text_Power_HoverGeneration, (float)WindOutput.Shown(Power(__instance, kind)));
-        }
-        catch (Exception ex)
-        {
-            _hooks?.Fail("showing a turbine's wind power in the name hover", ex);
         }
     }
 
