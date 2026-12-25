@@ -7,7 +7,7 @@
 - `Variation` now only does something while `UseGameWind` is off.
 - Fixed: hovering over a turbine always showed 0 power, even in strong wind. The turbine was still powering your home.
 - Fixed: the power panel's total could leave out the turbines during a blackout.
-- The furniture details now show a turbine as a wind generator with its power. Before, they showed a solar panel with 0 W.
+- The furniture details now show a turbine as a wind generator. Before, they showed a solar panel with 0 W.
 - The turbines' power now counts toward the game's wind power achievement. It counts what the game's wind gives, so changing the wind or adding `TerraceBonus` doesn't change it.
 - The turbine descriptions and quest notes now say that there's usually no wind on clear days and in Heavy Smog, so the turbines stop then.
 
