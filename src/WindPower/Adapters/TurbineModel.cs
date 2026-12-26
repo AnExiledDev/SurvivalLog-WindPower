@@ -49,6 +49,8 @@ internal static class TurbineModel
 
         _log = log;
 
+        foreach (var look in Looks) look.Build = ModelBuilds.Add("Wind Power", look.Kind.Name, () => Template(look));
+
         hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadGameObject", new[] { typeof(string) }, postfix: nameof(FindRotor), consequence: ifMissed);
@@ -105,17 +107,7 @@ internal static class TurbineModel
     {
         if (LookAt(__0) is not { } look) return true;
 
-        try
-        {
-            __result = Template(look) ?? BattleResource.LoadPrefabWithFallback(look.StockPath);
-        }
-        catch (Exception ex)
-        {
-            if (!look.HasFailed) _log($"the {look.Kind.Name}'s model could not be built, so it looks like a solar panel: {ex}");
-
-            look.HasFailed = true;
-            __result = BattleResource.LoadPrefabWithFallback(look.StockPath);
-        }
+        __result = look.Build?.Get() ?? BattleResource.LoadPrefabWithFallback(look.StockPath);
 
         return false;
     }
@@ -169,15 +161,12 @@ internal static class TurbineModel
     {
         if (look.Template != null && !look.Template.WasCollected) return look.Template;
 
-        if (look.HasFailed) return null;
-
         var kind = look.Kind;
         var stock = BattleResource.LoadPrefabWithFallback(look.StockPath);
 
         if (stock == null)
         {
             _log($"the solar panel's prefab {kind.StockPrefab} is missing, so the {kind.Name} has no model");
-            look.HasFailed = true;
 
             return null;
         }
@@ -537,7 +526,8 @@ internal static class TurbineModel
 
         public Model? Model { get; set; }
 
-        public bool HasFailed { get; set; }
+        /// <summary>The Toolkit builds this model while a map loads.</summary>
+        public ModelBuild? Build { get; set; }
     }
 
     internal static byte[] Resource(string name)
