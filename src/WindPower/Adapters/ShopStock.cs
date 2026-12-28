@@ -20,13 +20,19 @@ internal static class ShopStock
     /// <summary>The shops in the world now, by pointer. A shop that is taken down has its id set to 0.</summary>
     private static readonly Dictionary<IntPtr, BuildShopComponent> Live = new();
 
+    /// <summary>The sold out lines already logged this launch, since a shop loads twice with each save.</summary>
+    private static readonly HashSet<string> Noted = new();
+
     private const string IfMissed = "the shops in a run you already started may not sell the turbines";
 
     private static PatchKit? _hooks;
 
-    public static void Apply(PatchKit hooks)
+    private static Action<string> _log = _ => { };
+
+    public static void Apply(PatchKit hooks, Action<string> log)
     {
         _hooks = hooks;
+        _log = log;
 
         hooks.Patch(typeof(ShopStock), typeof(BuildShopComponent), "OnInit", postfix: nameof(Fill), consequence: IfMissed);
         hooks.Patch(typeof(ShopStock), typeof(BuildShopComponent), "LoadGame", postfix: nameof(Fill), consequence: IfMissed);
@@ -108,6 +114,8 @@ internal static class ShopStock
             Live[__instance.Pointer] = __instance;
 
             if (Settle(__instance)) __instance.SyncStockSnapshot();
+
+            NoteSoldOut(__instance);
         }
         catch (Exception ex)
         {
@@ -122,28 +130,19 @@ internal static class ShopStock
     private static bool Settle(BuildShopComponent shop)
     {
         var stock = shop.StockDict;
-        var shops = GameSingleton.Existing<ConfigManager>()?._Config_ShopFurniture_Dict;
-        var id = shop.buildShopConfigId;
 
         // Uninstall prep takes the marks out, so writing them back here would leave them in the next save. Shops
         // that never sell a turbine get no marks either.
-        if (UninstallPrep.IsOn || !System.Linq.Enumerable.Contains(TurbineRows.Shops, id)) return false;
-        if (stock == null || shops == null || !shops.ContainsKey(id)) return false;
+        var row = Row(shop.buildShopConfigId);
 
-        var row = shops[id];
-        var ids = row?.ItemIdList;
-        var counts = row?.ItemCountList;
+        if (stock == null || row == null) return false;
+
         var isChanged = false;
 
         foreach (var kind in TurbineRows.All)
         {
             var furniture = kind.Ids.Furniture;
-            var listed = 0;
-
-            if (ids != null)
-                for (var i = 0; i < ids.Count; i++)
-                    if (ids[i] == furniture) listed = counts != null && i < counts.Count ? counts[i] : 0;
-
+            var listed = Listed(row, furniture);
             var mark = ShopMarks.Key(furniture);
             int? current = stock.ContainsKey(furniture) ? stock[furniture] : null;
             int? applied = stock.ContainsKey(mark) ? ShopMarks.Decode(stock[mark]) : null;
@@ -164,5 +163,46 @@ internal static class ShopStock
         }
 
         return isChanged;
+    }
+
+    /// <summary>Logs each turbine the shop's list offers but it has none of, once per shop, turbine and count.</summary>
+    private static void NoteSoldOut(BuildShopComponent shop)
+    {
+        var stock = shop.StockDict;
+        var row = Row(shop.buildShopConfigId);
+
+        if (stock == null || row == null) return;
+
+        foreach (var kind in TurbineRows.All)
+        {
+            var furniture = kind.Ids.Furniture;
+            int? count = stock.ContainsKey(furniture) ? stock[furniture] : null;
+
+            if (ShopMarks.SoldOutNote(kind.Name, shop.buildShopConfigId, count, Listed(row, furniture)) is { } note && Noted.Add(note)) _log(note);
+        }
+    }
+
+    /// <summary>The shop's config row, or null for a shop that never sells a turbine or while uninstall prep is on.</summary>
+    private static Config_ShopFurniture? Row(int id)
+    {
+        if (UninstallPrep.IsOn || !System.Linq.Enumerable.Contains(TurbineRows.Shops, id)) return null;
+
+        var shops = GameSingleton.Existing<ConfigManager>()?._Config_ShopFurniture_Dict;
+
+        return shops != null && shops.ContainsKey(id) ? shops[id] : null;
+    }
+
+    /// <summary>The stock the shop's list gives this furniture; 0 when the list doesn't have it.</summary>
+    private static int Listed(Config_ShopFurniture row, int furniture)
+    {
+        var ids = row.ItemIdList;
+        var counts = row.ItemCountList;
+        var listed = 0;
+
+        if (ids != null)
+            for (var i = 0; i < ids.Count; i++)
+                if (ids[i] == furniture) listed = counts != null && i < counts.Count ? counts[i] : 0;
+
+        return listed;
     }
 }

@@ -17,7 +17,7 @@ namespace WindPower;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.11.1";
+    private const string Version = "0.11.2";
 
     public override void Load()
     {
@@ -66,7 +66,7 @@ public sealed class Plugin : BasePlugin
         WindBoosts.OnFailed = source => Log.LogWarning($"{source}'s wind multiplier failed, so it no longer counts");
         SavePatches.Apply(hooks);
         RecipeWakes.Apply(hooks);
-        ShopStock.Apply(hooks);
+        ShopStock.Apply(hooks, message => Log.LogInfo(message));
         TurbineModel.Apply(hooks, message => Log.LogInfo(message));
 
         WindTicker.Log = message => Log.LogError(message);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.2
+
+- When a shop before the disaster has sold out of a turbine, the log now says so. The shop sells out when you buy them all, and it can also sell out on its own as the disaster gets close.
+
 ## 0.11.1
 
 - Fixed: the game could freeze for a moment the first time you placed a turbine. The models are now made while your save loads, so the first load after you start the game takes a little longer.

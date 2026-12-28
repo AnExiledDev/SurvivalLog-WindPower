@@ -7,6 +7,24 @@ namespace WindPower.Tests;
 // through the setting the shop last took, without handing back turbines the player already bought.
 public class ShopMarksTests
 {
+    // A player who can't find a turbine in the shop sends the log, so it has to say when the shop has sold out.
+    [Fact]
+    public void ASoldOutTurbineGetsALogLine()
+    {
+        var note = ShopMarks.SoldOutNote("Large Mast Turbine", 1, count: 0, listed: 2);
+
+        Assert.NotNull(note);
+        Assert.Contains("shop 1 has no Large Mast Turbine left of the 2 it stocks", note);
+    }
+
+    [Fact]
+    public void ATurbineInStockOrTurnedOffGetsNoLogLine()
+    {
+        Assert.Null(ShopMarks.SoldOutNote("Large Mast Turbine", 1, count: 1, listed: 2));
+        Assert.Null(ShopMarks.SoldOutNote("Medium Drum Turbine", 1, count: 0, listed: 0));
+        Assert.Null(ShopMarks.SoldOutNote("Medium Drum Turbine", 1, count: null, listed: 0));
+    }
+
     [Fact]
     public void ASettingRaisedWhileTheShopWasAwayAddsTheDifference()
     {

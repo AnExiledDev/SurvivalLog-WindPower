@@ -45,4 +45,13 @@ public static class ShopMarks
 
         return current is int count && applied is int before ? Math.Max(setting, before - count) : setting;
     }
+
+    /// <summary>
+    /// A log line for a shop that has none of a turbine left while its stock setting offers some, so a report of a
+    /// missing turbine shows why. The shop still lists it as sold out. Null when the shop has some, or the setting is 0.
+    /// </summary>
+    public static string? SoldOutNote(string turbine, int shop, int? count, int listed) =>
+        listed > 0 && count is not > 0
+            ? $"shop {shop} has no {turbine} left of the {listed} it stocks, so it shows as sold out: bought already, or sold off as the disaster got close"
+            : null;
 }
