@@ -21,10 +21,13 @@ namespace WindPower.Adapters;
 /// comes with (see <see cref="RecipeWakes"/>). Each write is
 /// reported to Exiled's Toolkit, so Mod Manager can tell which mod changed what.
 /// </summary>
-internal sealed class TurbineTables
+internal sealed partial class TurbineTables
 {
     private const float CheckSeconds = 1f;
     private const double RevealPollSeconds = 5;
+
+    /// <summary>Every row of our turbines, with upgrades and without. The game's generators can't be dyed.</summary>
+    private static readonly int[] DyeableIds = TurbineUpgrades.All.Where(target => target.Kind != null).SelectMany(target => target.UpgradedRows.Prepend(target.Furniture)).ToArray();
 
     // The six row tables, the reward sets, the quests, the shop lists, and the English, Chinese and pack text.
     private const int Watched = 12;
@@ -72,26 +75,20 @@ internal sealed class TurbineTables
         tables.Pointers(_seen, text);
 
         var settings = WindSettings.Current;
+        var upgrades = WindSettings.Upgrades;
 
-        if (ReferenceEquals(settings, _appliedSettings) && _seen.AsSpan().SequenceEqual(_applied)) return;
+        if (ReferenceEquals(settings, _appliedSettings) && ReferenceEquals(upgrades, _appliedUpgrades) && _seen.AsSpan().SequenceEqual(_applied)) return;
 
         // Marked as applied only once the write is through, so one that fails partway is tried again at the next check.
-        Write(config, tables, text, settings);
+        Write(config, tables, text, settings, upgrades);
         _seen.CopyTo(_applied, 0);
         _appliedSettings = settings;
+        _appliedUpgrades = upgrades;
     }
 
-    private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<TurbineSettings> settings)
+    private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<TurbineSettings> settings, UpgradeSettings upgrades)
     {
-        var views = new Dictionary<Table, ITableView>
-        {
-            [Table.Item] = new TableView<Config_Item>(tables.Items!, () => new Config_Item()),
-            [Table.Furniture] = new TableView<Config_Furniture>(tables.Furniture!, () => new Config_Furniture()),
-            [Table.Electrical] = new TableView<Config_FurnitureElectrical>(tables.Electrical!, () => new Config_FurnitureElectrical()),
-            [Table.Recipe] = new TableView<Config_ProductionList>(tables.Recipes!, () => new Config_ProductionList()),
-            [Table.Action] = new TableView<Config_Action>(tables.Actions!, () => new Config_Action()),
-            [Table.Effect] = new TableView<Config_Effect>(tables.Effects!, () => new Config_Effect()),
-        };
+        var views = ViewsOf(tables);
 
         // Our rows from the last write, where they still are: a table loaded afresh has none of them.
         var before = _ours;
@@ -102,6 +99,12 @@ internal sealed class TurbineTables
         foreach (var ids in Dyes.All.Select(dye => Dyes.Ids(kind.Ids, dye)).Prepend(kind.Ids))
         foreach (var (table, id) in RowsOf(ids))
             views[table].Keep(id, before, _ours);
+
+        foreach (var id in TurbineUpgrades.All.SelectMany(target => target.UpgradedRows))
+        {
+            views[Table.Furniture].Keep(id, before, _ours);
+            views[Table.Electrical].Keep(id, before, _ours);
+        }
 
         WriteLines(text, TurbineRows.SharedLines);
 
@@ -143,6 +146,9 @@ internal sealed class TurbineTables
         }
 
         Written = written.Select(done => done.Kind).ToList();
+
+        // The game's generators take upgrades too, so this runs even when none of ours could be added.
+        Step("upgrades", () => WriteUpgrades(config, tables, views, settings, upgrades));
 
         if (written.Count == 0) return;
 
@@ -204,7 +210,7 @@ internal sealed class TurbineTables
 
     /// <summary>
     /// Puts the turbines' prefab names on the game's list of furniture that can be dyed, which it loads once a run
-    /// starts, and makes the game rebuild its lookup from it. Three lookups a second while they are there.
+    /// starts, and makes the game rebuild its lookup from it. A dozen lookups a second while they are there.
     /// </summary>
     private void KeepDyeable(ConfigManager config)
     {
@@ -222,8 +228,8 @@ internal sealed class TurbineTables
         var furniture = config._Config_Furniture_Dict;
 
         if (ids != null && furniture != null && config._dyeableSourceDict?.Pointer == furniture.Pointer)
-            foreach (var kind in TurbineRows.All)
-                if (furniture.ContainsKey(kind.Ids.Furniture) && !ids.Contains(kind.Ids.Furniture)) stale = true;
+            foreach (var id in DyeableIds)
+                if (furniture.ContainsKey(id) && !ids.Contains(id)) stale = true;
 
         if (!stale) return;
 
@@ -425,6 +431,16 @@ internal sealed class TurbineTables
 
         return values;
     }
+
+    private static Dictionary<Table, ITableView> ViewsOf(Tables tables) => new()
+    {
+        [Table.Item] = new TableView<Config_Item>(tables.Items!, () => new Config_Item()),
+        [Table.Furniture] = new TableView<Config_Furniture>(tables.Furniture!, () => new Config_Furniture()),
+        [Table.Electrical] = new TableView<Config_FurnitureElectrical>(tables.Electrical!, () => new Config_FurnitureElectrical()),
+        [Table.Recipe] = new TableView<Config_ProductionList>(tables.Recipes!, () => new Config_ProductionList()),
+        [Table.Action] = new TableView<Config_Action>(tables.Actions!, () => new Config_Action()),
+        [Table.Effect] = new TableView<Config_Effect>(tables.Effects!, () => new Config_Effect()),
+    };
 
     private sealed record Reveal(TurbineKind Kind, Config_ProductionList Ours, Config_ProductionList ComesWith);
 

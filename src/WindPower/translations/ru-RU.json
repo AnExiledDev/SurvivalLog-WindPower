@@ -351,9 +351,9 @@
       "text": "Можно ли изготовить и купить малый ветряк на столбе. Сначала выключено, потому что в игре теперь есть свой ветрогенератор такого размера. Если выключить, рецепт скрыт и магазины его не продают. Уже поставленные и упакованные ветряки продолжают работать."
     },
     "WindPower.config.Uninstall.UninstallPrep": {
-      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
-      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
-      "text": "Включите это перед удалением Wind Power, затем загрузите сохранение. Каждая упаковка ветряка в сохранении, будь она в сумке, в хранилище или на полу, станет упаковкой солнечной панели того же размера и цвета, а магазины перестанут продавать ветряки. Поставленные ветряки и те, что упакованы обратно на месте, уже сохранены как солнечные панели, с ними ничего делать не нужно. Затем сохраните игру, выйдите и удалите WindPower.dll. Все изменения записаны в LogOutput.log. Если выключить это снова, упаковки обратно не превратятся."
+      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. The game's Wind Generators stay, without their upgrades. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
+      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。游戏的风力发电机会留下，但没有升级。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Включите это перед удалением Wind Power, затем загрузите сохранение. Каждая упаковка ветряка в сохранении, будь она в сумке, в хранилище или на полу, станет упаковкой солнечной панели того же размера и цвета, а магазины перестанут продавать ветряки. Поставленные ветряки и те, что упакованы обратно на месте, уже сохранены как солнечные панели, с ними ничего делать не нужно. Ветрогенераторы самой игры останутся, но без улучшений. Затем сохраните игру, выйдите и удалите WindPower.dll. Все изменения записаны в LogOutput.log. Если выключить это снова, упаковки обратно не превратятся."
     },
     "WindPower.config.Weather.HeavySmog": {
       "en": "How hard the wind blows in Heavy Smog, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some of Clear's wind.",
@@ -419,6 +419,191 @@
       "en": "How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to 100.",
       "zh": "风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 100。",
       "text": "На сколько процентов больше энергии даёт ветряк на террасе 2 этажа. При 0 терраса не отличается от двора. До 100."
+    },
+    "WindPower.Texts.Upgrades.GameMedium": {
+      "en": "Medium Wind Generator",
+      "zh": "中型风力发电机",
+      "text": "Средний ветрогенератор"
+    },
+    "WindPower.Texts.Upgrades.GameSmall": {
+      "en": "Small Wind Generator",
+      "zh": "小型风力发电机",
+      "text": "Малый ветрогенератор"
+    },
+    "WindPower.Texts.Upgrades.Power": {
+      "en": "Power",
+      "zh": "发电",
+      "text": "Энергия"
+    },
+    "WindPower.Texts.Upgrades.Level": {
+      "en": "Production level {0}",
+      "zh": "生产等级 {0}",
+      "text": "«Производство», уровень {0}"
+    },
+    "WindPower.Texts.Upgrades.Yours": {
+      "en": "Yours",
+      "zh": "你的风机",
+      "text": "Ваш ветряк"
+    },
+    "WindPower.Texts.Upgrades.FullWind": {
+      "en": "Power in full wind",
+      "zh": "满风发电",
+      "text": "Мощность при полном ветре"
+    },
+    "WindPower.Texts.Upgrades.Boost": {
+      "en": "Extra power",
+      "zh": "额外发电",
+      "text": "Прибавка мощности"
+    },
+    "WindPower.Texts.Upgrades.Number": {
+      "en": "{0}",
+      "zh": "{0}",
+      "text": "{0}"
+    },
+    "WindPower.Texts.Upgrades.Percent": {
+      "en": "+{0}%",
+      "zh": "+{0}%",
+      "text": "+{0}%"
+    },
+    "WindPower.Texts.Upgrades.Controller": {
+      "en": "Charge Controller",
+      "zh": "充电控制器",
+      "text": "Контроллер заряда"
+    },
+    "WindPower.Texts.Upgrades.ControllerText": {
+      "en": "Keeps the turbine at its best speed, so it makes more power.",
+      "zh": "让风机保持在最合适的转速，发电更多。",
+      "text": "Держит лучшую скорость вращения, и ветряк даёт больше энергии."
+    },
+    "WindPower.Texts.Upgrades.Transformer": {
+      "en": "Transformer",
+      "zh": "变压器",
+      "text": "Трансформатор"
+    },
+    "WindPower.Texts.Upgrades.TransformerText": {
+      "en": "Less power gets lost in the wires.",
+      "zh": "减少线路上的电力损耗。",
+      "text": "В проводах теряется меньше энергии."
+    },
+    "WindPower.Texts.Upgrades.Flywheel": {
+      "en": "Flywheel",
+      "zh": "飞轮",
+      "text": "Маховик"
+    },
+    "WindPower.Texts.Upgrades.FlywheelText": {
+      "en": "Stores each gust and gives it back when the wind drops.",
+      "zh": "把阵风的能量存起来，风小时再放出来。",
+      "text": "Запасает силу порывов и отдаёт её, когда ветер стихает."
+    },
+    "WindPower.config.Upgrades.Enabled": {
+      "en": "Adds an Upgrade button to every wind turbine, the game's Small and Medium Wind Generators too. Each has three upgrades that make it produce more power, one after the other. Turning this off takes the button away. Turbines you already upgraded keep their upgrades.",
+      "zh": "给每台风机加上「升级」按钮，游戏的「小型风力发电机」和「中型风力发电机」也有。每台可以依次升级三次，发电更多。关掉后按钮消失，已经升级的风机保留升级。",
+      "text": "Добавляет кнопку улучшения каждому ветряку, а также малому и среднему ветрогенераторам самой игры. У каждого три улучшения, их ставят по очереди, и с каждым он даёт больше энергии. Если выключить, кнопка пропадёт. Уже улучшенные ветряки сохранят улучшения."
+    },
+    "WindPower.config.Upgrades.ChargeControllerPower": {
+      "en": "How much power the Charge Controller upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「充电控制器」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "Сколько энергии добавляет улучшение «Контроллер заряда», в процентах от того, что ветряк даёт без улучшений. При 0 ничего не добавляется."
+    },
+    "WindPower.config.SmallUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Контроллер заряда». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.SmallUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Контроллер заряда». При 0 уровень не нужен."
+    },
+    "WindPower.config.MediumUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Контроллер заряда». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.MediumUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Контроллер заряда». При 0 уровень не нужен."
+    },
+    "WindPower.config.LargeUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Контроллер заряда». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.LargeUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Контроллер заряда». При 0 уровень не нужен."
+    },
+    "WindPower.config.Upgrades.TransformerPower": {
+      "en": "How much power the Transformer upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「变压器」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "Сколько энергии добавляет улучшение «Трансформатор», в процентах от того, что ветряк даёт без улучшений. При 0 ничего не добавляется."
+    },
+    "WindPower.config.SmallUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Трансформатор». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.SmallUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Трансформатор». При 0 уровень не нужен."
+    },
+    "WindPower.config.MediumUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Трансформатор». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.MediumUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Трансформатор». При 0 уровень не нужен."
+    },
+    "WindPower.config.LargeUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Трансформатор». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.LargeUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Трансформатор». При 0 уровень не нужен."
+    },
+    "WindPower.config.Upgrades.FlywheelPower": {
+      "en": "How much power the Flywheel upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「飞轮」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "Сколько энергии добавляет улучшение «Маховик», в процентах от того, что ветряк даёт без улучшений. При 0 ничего не добавляется."
+    },
+    "WindPower.config.SmallUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Маховик». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.SmallUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Маховик». При 0 уровень не нужен."
+    },
+    "WindPower.config.MediumUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Маховик». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.MediumUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Маховик». При 0 уровень не нужен."
+    },
+    "WindPower.config.LargeUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Сколько стоит улучшение «Маховик». Пишется парами id предмета:количество через запятую. При none оно бесплатное. До 7 разных предметов, до 99 каждого. Если игра не может использовать список, берётся список по умолчанию, а причина записывается в LogOutput.log."
+    },
+    "WindPower.config.LargeUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "Какой уровень навыка «Производство» нужен для улучшения «Маховик». При 0 уровень не нужен."
     }
   }
 }

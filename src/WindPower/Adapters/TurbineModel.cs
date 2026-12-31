@@ -289,7 +289,7 @@ internal static class TurbineModel
         return holders;
     }
 
-    private static MeshRenderer MakeMesh(Transform parent, string name, ModelMesh source, Material material, int layer)
+    internal static MeshRenderer MakeMesh(Transform parent, string name, ModelMesh source, Material material, int layer)
     {
         var piece = new GameObject(name) { layer = layer };
 
@@ -389,7 +389,7 @@ internal static class TurbineModel
         _log($"{kind.Name} dyes: {entries.Count} painted materials on {shader.name}, {colours.Count} colors each");
     }
 
-    private static Material MakeMaterial(Material stock, ModelMaterial source, IReadOnlyList<byte[]> images)
+    internal static Material MakeMaterial(Material stock, ModelMaterial source, IReadOnlyList<byte[]> images)
     {
         var material = new Material(stock) { name = ModelName + "_" + source.Name };
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using GameCore.HotUpdate.Battle.Show;
@@ -147,14 +148,20 @@ internal static class WindPatches
         return WindOutput.IsGamePower(WindSettings.UseGameWind, WindSettings.TerracePercent, _boost, _calm);
     }
 
-    private static float Power(Furniture furniture, TurbineKind kind) => WindOutput.Power(Rated(kind), Wind(), IsOnTerrace(furniture), WindSettings.TerracePercent);
+    /// <summary>A turbine's rating with its upgrades on it.</summary>
+    private static float Rated((TurbineKind Kind, int Steps) turbine) => Rated(turbine.Kind) * TurbineUpgrades.Factor(turbine.Steps, WindSettings.Upgrades.Percents);
 
-    /// <summary>The turbine's power row, or null while the tables are not there.</summary>
-    private static Config_FurnitureElectrical? RowOf(TurbineKind kind)
+    private static float Power(Furniture furniture, (TurbineKind Kind, int Steps) turbine) => WindOutput.Power(Rated(turbine), Wind(), IsOnTerrace(furniture), WindSettings.TerracePercent);
+
+    /// <summary>The power row the game reads for a turbine's furniture row, or null while the tables are not there.</summary>
+    private static Config_FurnitureElectrical? RowOf(int furnitureId)
     {
-        var table = GameSingleton.Existing<ConfigManager>()?._Config_FurnitureElectrical_Dict;
+        var config = GameSingleton.Existing<ConfigManager>();
+        var (pieces, table) = (config?._Config_Furniture_Dict, config?._Config_FurnitureElectrical_Dict);
 
-        return table != null && table.TryGetValue(kind.Ids.Electrical, out var row) ? row : null;
+        if (pieces == null || table == null || !pieces.TryGetValue(furnitureId, out var piece) || piece == null) return null;
+
+        return table.TryGetValue(piece.ElectricalFurnitureID, out var row) ? row : null;
     }
 
     /// <summary>
@@ -162,28 +169,6 @@ internal static class WindPatches
     /// again, and an old reading would take off the wrong amount when the weather changes.
     /// </summary>
     private static float GameWindNow() => GameSingleton.Existing<BattleLogicWorld>()?._WeatherManager is { } weather ? GameWindValue(weather.GetWeatherConfigId()) : 0f;
-
-    /// <summary>The turbine whose furniture row has this id, or null.</summary>
-    private static TurbineKind? KindOf(int furnitureId)
-    {
-        for (var i = 0; i < TurbineRows.All.Count; i++)
-            if (TurbineRows.All[i].Ids.Furniture == furnitureId) return TurbineRows.All[i];
-
-        return null;
-    }
-
-    /// <summary>The turbine whose power row this is, or null.</summary>
-    private static TurbineKind? KindOf(Config_FurnitureElectrical? row)
-    {
-        if (row == null) return null;
-
-        var id = row.ID;
-
-        for (var i = 0; i < TurbineRows.All.Count; i++)
-            if (TurbineRows.All[i].Ids.Electrical == id) return TurbineRows.All[i];
-
-        return null;
-    }
 
     /// <summary>Whether the turbine's furniture spot is on the 2F terrace, asked once a second at most per turbine.</summary>
     private static bool IsOnTerrace(Furniture furniture)
@@ -210,8 +195,8 @@ internal static class WindPatches
             var gameWind = GameWindNow();
 
             for (var i = 0; i < __0.Count; i++)
-                if (__0[i] is { } furniture && KindOf(furniture.AgentConfigId) is { } kind && RowOf(kind) is { } row && PowerManager.IsWindExposed(furniture, row))
-                    __result += Power(furniture, kind) - gameWind * row.BasePower;
+                if (__0[i] is { } furniture && TurbineUpgrades.OursAt(furniture.AgentConfigId) is { } turbine && RowOf(furniture.AgentConfigId) is { } row && PowerManager.IsWindExposed(furniture, row))
+                    __result += Power(furniture, turbine) - gameWind * row.BasePower;
         }
         catch (Exception ex)
         {
@@ -221,11 +206,11 @@ internal static class WindPatches
 
     private static void ShowWindInPowerHover(Furniture __0, Config_FurnitureElectrical __2, SolarFloatData __result)
     {
-        TurbineKind? kind;
+        (TurbineKind Kind, int Steps)? found;
 
         try
         {
-            kind = KindOf(__2);
+            found = __2 == null ? null : TurbineUpgrades.OursByPower(__2.ID);
         }
         catch (Exception ex)
         {
@@ -235,9 +220,9 @@ internal static class WindPatches
 
         try
         {
-            if (kind == null || __result == null || __0 == null) return;
+            if (found is not { } turbine || __result == null || __0 == null) return;
 
-            if (!IsGamePower() && PowerManager.IsWindExposed(__0, __2)) ShowPowerInHover(__0, kind, __result);
+            if (!IsGamePower() && PowerManager.IsWindExposed(__0, __2)) ShowPowerInHover(__0, turbine, __result);
         }
         catch (Exception ex)
         {
@@ -246,7 +231,7 @@ internal static class WindPatches
 
         try
         {
-            if (kind != null && __result != null && __0 != null) PointHoverAtFoot(__0, __result);
+            if (found != null && __result != null && __0 != null) PointHoverAtFoot(__0, __result);
         }
         catch (Exception ex)
         {
@@ -254,9 +239,9 @@ internal static class WindPatches
         }
     }
 
-    private static void ShowPowerInHover(Furniture furniture, TurbineKind kind, SolarFloatData hover)
+    private static void ShowPowerInHover(Furniture furniture, (TurbineKind Kind, int Steps) turbine, SolarFloatData hover)
     {
-        var rated = Rated(kind);
+        var rated = Rated(turbine);
         var share = Wind();
         var isOnTerrace = IsOnTerrace(furniture);
         var power = WindOutput.Power(rated, share, isOnTerrace, WindSettings.TerracePercent);
@@ -285,6 +270,9 @@ internal static class WindPatches
         hover.ScreenY = Math.Clamp(1f - point.y, 0f, 1f);
     }
 
+    /// <summary>Every furniture row of the mod's turbines, with upgrades and without.</summary>
+    private static readonly int[] OurFurniture = TurbineUpgrades.All.Where(target => target.Kind != null).SelectMany(target => target.UpgradedRows.Prepend(target.Furniture)).ToArray();
+
     /// <summary>The total is taken by its name, so an argument the game adds in front of it cannot take its place.</summary>
     private static void ShowWindInPowerPanel(ref int genRowSum, ref string __result)
     {
@@ -300,14 +288,14 @@ internal static class WindPatches
 
             powerById.Clear();
 
-            foreach (var kind in TurbineRows.All)
+            foreach (var id in OurFurniture)
             {
-                var turbines = agents.GetFurnituresByConfigId(kind.Ids.Furniture);
+                var turbines = agents.GetFurnituresByConfigId(id);
 
-                if (turbines == null || RowOf(kind) is not { } row) continue;
+                if (turbines == null || turbines.Count == 0 || TurbineUpgrades.OursAt(id) is not { } found || RowOf(id) is not { } row) continue;
 
                 for (var i = 0; i < turbines.Count; i++)
-                    if (turbines[i] is { } turbine && PowerManager.IsWindExposed(turbine, row)) powerById[turbine.InstanceId.ToString()] = WindOutput.Shown(Power(turbine, kind));
+                    if (turbines[i] is { } turbine && PowerManager.IsWindExposed(turbine, row)) powerById[turbine.InstanceId.ToString()] = WindOutput.Shown(Power(turbine, found));
             }
 
             if (powerById.Count == 0) return;

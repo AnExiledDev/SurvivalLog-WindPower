@@ -19,7 +19,10 @@ public static class ModManagerAnswers
     /// <summary>Each turbine's settings as the config holds them now, in the order of <see cref="TurbineRows.All"/>.</summary>
     internal static Func<IReadOnlyList<TurbineSettings>>? Settings { get; set; }
 
-    public static string Problem(string section, string key) => TurbineChoices.Problem(Choices(), section, key, GameLanguage.IsChinese());
+    /// <summary>What is wrong with an upgrade's cost, null when the setting isn't one of those.</summary>
+    internal static Func<string, string, string?> UpgradeProblem { get; set; } = (_, _) => null;
+
+    public static string Problem(string section, string key) => UpgradeProblem(section, key) ?? TurbineChoices.Problem(Choices(), section, key, GameLanguage.IsChinese());
 
     public static string Blank(string section, string key) => TurbineChoices.Blank(Choices(), section, key);
 

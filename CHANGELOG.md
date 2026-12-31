@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0
+
+- Wind turbines can be upgraded. Click a turbine and pick Upgrade. Each has three upgrades, bought one after the other: Charge Controller, Transformer and Flywheel. Each adds 15% power, so all three make it 45% stronger. The game's Small and Medium Wind Generators can be upgraded too.
+- Upgrades cost materials and need Production level 2, 3 and 4. You can see each one standing at the turbine. Taking the turbine down gives back about half of what the upgrades cost.
+- New settings: `Upgrades` has `Enabled` and how much power each upgrade adds. `SmallUpgrades`, `MediumUpgrades` and `LargeUpgrades` set what each upgrade costs and the Production level it needs.
+- New test button in Cheat Menu: Finish all upgrades.
+- Made for Survival Log 1.3.26018.
+- Needs Exiled's Toolkit 0.53.0 or newer.
+
 ## 0.11.2
 
 - When a shop before the disaster has sold out of a turbine, the log now says so. The shop sells out when you buy them all, and it can also sell out on its own as the disaster gets close.

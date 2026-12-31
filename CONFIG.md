@@ -46,8 +46,30 @@ How hard the wind blows in each weather, as a percent of full wind. These only c
 | --- | --- | --- |
 | `ReturnPercent` | `50` | How much of a turbine's materials taking it down gives back, as a percent of its recipe. `50` is about half, like the game's furniture: the Large Mast Turbine gives back 3 Scrap Metal, 2 Wire and 1 Electronic Components. `0` gives nothing back and `100` gives back everything. A turbine whose `Returns` list is filled in gives back that list instead. Any value from `0` to `100`. |
 
+## Upgrades
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Adds an Upgrade button to every wind turbine, the game's Small and Medium Wind Generators too. Turning this off takes the button away. Turbines you already upgraded keep their upgrades. |
+| `ChargeControllerPower` | `15` | How much power the first upgrade adds, in percent of what the turbine makes with no upgrades. Any value from `0` to `200`. |
+| `TransformerPower` | `15` | The same for the second upgrade. |
+| `FlywheelPower` | `15` | The same for the third upgrade. |
+
+## SmallUpgrades, MediumUpgrades and LargeUpgrades
+
+What each upgrade costs, one section for each turbine size. The game's Small Wind Generator uses `[SmallUpgrades]` and its Medium uses `[MediumUpgrades]`.
+
+| Setting | Small default | Medium default | Large default | What it does |
+| --- | --- | --- | --- | --- |
+| `ChargeControllerMaterials` | `20104:2, 20210:1` | `20004:1, 20104:2, 20210:2` | `20004:2, 20104:3, 20210:3` | What the upgrade costs, written like a turbine's `Materials`. `none` makes it free. |
+| `ChargeControllerLevel` | `2` | `2` | `2` | The Production level the upgrade needs, from `0` to `5`. `0` needs none. |
+| `TransformerMaterials` | `20004:3, 20104:3, 20210:1` | `20004:4, 20104:4, 20210:2` | `20004:5, 20104:5, 20210:3` | The same for the second upgrade. |
+| `TransformerLevel` | `3` | `3` | `3` | The same for the second upgrade. |
+| `FlywheelMaterials` | `20004:4, 20103:2, 20373:1` | `20004:5, 20103:2, 20373:2` | `20004:6, 20103:3, 20373:4` | The same for the third upgrade. 20103 is Plastic Sheet. |
+| `FlywheelLevel` | `4` | `4` | `4` | The same for the third upgrade. |
+
 ## Uninstall
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `UninstallPrep` | `false` | Turn this on before you remove the mod, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the solar panel package of its size and color, and the shops stop selling turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Save the game, quit, and remove `WindPower.dll`. `BepInEx\LogOutput.log` says what was changed. Turning it off again does not turn the packages back. |
+| `UninstallPrep` | `false` | Turn this on before you remove the mod, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the solar panel package of its size and color, and the shops stop selling turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. The game's Wind Generators stay, without their upgrades. Save the game, quit, and remove `WindPower.dll`. `BepInEx\LogOutput.log` says what was changed. Turning it off again does not turn the packages back. |

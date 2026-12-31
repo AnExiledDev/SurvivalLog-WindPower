@@ -11,10 +11,10 @@ Description (Steam BBCode):
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.50.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.53.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
-[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has, plus a Small and a Medium you can turn on. They can make power after dark, and the stronger the wind, the more they make. Clear days and Heavy Smog have no wind, so they make nothing then. By default they work exactly like the game's Wind Generators, and the Large makes twice what the game's Medium does.
@@ -22,6 +22,7 @@ Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has,
 [h2]Features[/h2]
 [list]
 [*][b]A Large turbine:[/b] three blades on a tall mast, 40 power in full wind. The Small and Medium are off by default, since the game has its own now. Turn on Enabled in their sections to get them.[/*]
+[*][b]Upgrades:[/b] add a Charge Controller, a Transformer and a Flywheel for 15% more power each. They work on the game's Small and Medium Wind Generators too.[/*]
 [*][b]The game's wind:[/b] cloudy is half power, rain and milder cold snaps are three quarters, and Severe Cold and Heavy Rain are full power. Clear days and Heavy Smog are 0. You can also set each weather's wind yourself.[/*]
 [*][b]Craft or buy:[/b] the Large recipe comes with [Main Quest] Store the Electricity, and the Classic Furniture shop sells it before the disaster.[/*]
 [*][b]Dyeable:[/b] dye it in any of the game's 8 colors, or pick a dye on the recipe card.[/*]
@@ -44,10 +45,10 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://sldb.core-directive.com/zh/mods/install/]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.50.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.53.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
-[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.3.26018。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 风力发电新增一台大型桅杆风机，比游戏里的风力发电机更大，另有小型和中型可以自己打开。天黑以后只要有风，它们照样发电，风越大，发的电越多。晴天和「大雾霾天」没有风，不发电。默认设置下风机和游戏的风力发电机完全一样，大型的发电量是游戏中型的两倍。
@@ -55,6 +56,7 @@ Every setting and the full power table: [url=https://github.com/AnExiledDev/Surv
 [h2]主要功能[/h2]
 [list]
 [*][b]大型风机：[/b]高桅杆上的三片叶片，满风力时发 40 电。小型和中型默认关闭，因为游戏现在也有了。在它们那一节打开「Enabled」就能用。[/*]
+[*][b]升级：[/b]依次装上充电控制器、变压器和飞轮，每项多发 15% 的电。游戏的小型和中型风力发电机也能升级。[/*]
 [*][b]和游戏一样的风：[/b]阴天发一半，下雨和较轻的寒潮发四分之三，「重度寒潮」和「暴雨」发满。晴天和「大雾霾天」为 0。也可以自己设置每种天气的风力。[/*]
 [*][b]制作或购买：[/b]主线任务「把电存下来」开始时出现大型的配方，灾难前「经典家具综合」商店也卖。[/*]
 [*][b]可以染色：[/b]能染成游戏里的 8 种颜色，也可以在配方卡上选好染料。[/*]

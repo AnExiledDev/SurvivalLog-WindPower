@@ -140,6 +140,27 @@ public static class Texts
             "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。");
     }
 
+    public static class Upgrades
+    {
+        public static readonly Phrase GameMedium = new("Medium Wind Generator", "中型风力发电机");
+        public static readonly Phrase GameSmall = new("Small Wind Generator", "小型风力发电机");
+
+        public static readonly Phrase Power = new("Power", "发电");
+        public static readonly Phrase Level = new("Production level {0}", "生产等级 {0}");
+        public static readonly Phrase Yours = new("Yours", "你的风机");
+        public static readonly Phrase FullWind = new("Power in full wind", "满风发电");
+        public static readonly Phrase Boost = new("Extra power", "额外发电");
+        public static readonly Phrase Number = new("{0}", "{0}");
+        public static readonly Phrase Percent = new("+{0}%", "+{0}%");
+
+        public static readonly Phrase Controller = new("Charge Controller", "充电控制器");
+        public static readonly Phrase ControllerText = new("Keeps the turbine at its best speed, so it makes more power.", "让风机保持在最合适的转速，发电更多。");
+        public static readonly Phrase Transformer = new("Transformer", "变压器");
+        public static readonly Phrase TransformerText = new("Less power gets lost in the wires.", "减少线路上的电力损耗。");
+        public static readonly Phrase Flywheel = new("Flywheel", "飞轮");
+        public static readonly Phrase FlywheelText = new("Stores each gust and gives it back when the wind drops.", "把阵风的能量存起来，风小时再放出来。");
+    }
+
     /// <summary>Mod Manager's notes on a turbine's Returns setting.</summary>
     public static class ReturnsNotes
     {

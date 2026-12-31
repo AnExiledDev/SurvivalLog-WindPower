@@ -21,7 +21,7 @@ The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean,
 - Turning a turbine off hides its recipe and takes it out of the shops. Turbines you already placed or packed up keep working.
 - Taking a turbine down gives back about half of what its package took. The `ReturnPercent` setting changes how much, and each turbine's `Returns` setting can name exactly what it gives back instead.
 - On the Mod Manager's Mods screen (0.14.0 or newer), each turbine's materials and what it gives back show as item cards you pick from every item in the game. The screen shows what the recipe is worth, warns when taking the turbine down would give back more than that, and says when the turbine cannot use a list, such as one with exactly the same materials as another recipe.
-- **Test buttons**: with Cheat Menu installed, its Mod tests tab shows the wind now and what each turbine makes, the wind for the next 12 hours, and what each turbine takes and gives back. It can also show all the recipes right away, and put one of each turbine package, the materials for each, or one of each dye in your bag.
+- **Test buttons**: with Cheat Menu installed, its Mod tests tab shows the wind now and what each turbine makes, the wind for the next 12 hours, and what each turbine takes and gives back. It can also show all the recipes right away, and put one of each turbine package, the materials for each, or one of each dye in your bag. Finish all upgrades gives every placed turbine its three upgrades for free.
 
 ## Power
 
@@ -52,13 +52,25 @@ The game shows a wind generator's power at a normal wind of 1, and full wind is 
 
 With [Power Manager](https://www.nexusmods.com/survivallog/mods/126) 0.4.0 or newer, its `WindMultiplier` setting makes every turbine stronger or weaker, like its `SolarMultiplier` setting does for the solar panels. Hovering over a turbine then shows its Rated number with that setting included, and the wind reading stays as it is. With Power Manager 0.5.0 or newer, its `SmogOutput` setting can also give Heavy Smog some wind, as a share of a Clear day's. A Clear day has no wind while `UseGameWind` is on, so this only does something with it off.
 
+## Upgrades
+
+Click a placed turbine and pick Upgrade. Each turbine has three upgrades, bought one after the other. Each adds 15% of what the turbine makes with no upgrades, so all three make it 45% stronger. The game's Small and Medium Wind Generators can be upgraded too.
+
+| Upgrade | Production level | Small | Medium | Large |
+| --- | --- | --- | --- | --- |
+| Charge Controller | 2 | 2 Wire, 1 Electronic Components | 1 Scrap Metal, 2 Wire, 2 Electronic Components | 2 Scrap Metal, 3 Wire, 3 Electronic Components |
+| Transformer | 3 | 3 Scrap Metal, 3 Wire, 1 Electronic Components | 4 Scrap Metal, 4 Wire, 2 Electronic Components | 5 Scrap Metal, 5 Wire, 3 Electronic Components |
+| Flywheel | 4 | 4 Scrap Metal, 2 Plastic Sheet, 1 Stainless Steel Plate | 5 Scrap Metal, 2 Plastic Sheet, 2 Stainless Steel Plate | 6 Scrap Metal, 3 Plastic Sheet, 4 Stainless Steel Plate |
+
+Each upgrade you buy stands at the foot of the turbine. The game's generators cost the same as the mod's turbine of their size. Taking a turbine down gives back a share of what its upgrades cost, set by `ReturnPercent`. Packing or moving a turbine keeps its upgrades.
+
 ## Settings
 
 Settings live in `BepInEx\config\com.dev.survivallog.windpower.cfg`, created the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, or edit the file while the game is closed. See [CONFIG.md](CONFIG.md) for every setting. Every setting takes effect at once, without restarting the game.
 
 ## Save safety
 
-The game saves each turbine as the solar panel of its size, and the mod turns it back into a turbine when the save loads. Without the mod, your turbines become solar panels and the save still loads.
+The game saves each turbine as the solar panel of its size, and the mod turns it back into a turbine when the save loads. The game's Wind Generators are saved without their upgrades, and the mod puts those back too. Without the mod, your turbines become solar panels, the game's generators lose their upgrades, and the save still loads.
 
 ## Uninstall
 
@@ -72,15 +84,15 @@ Then delete `WindPower.dll` from the `BepInEx\plugins` folder. To remove its set
 
 ## Requirements
 
-- Survival Log 1.2.25264.
+- Survival Log 1.3.26018.
 - BepInEx for Survival Log.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.50.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.53.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.
 
 ## Install
 
 1. Install the [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12) (if no other mods were installed before, start the game once so BepInEx finishes setup, then quit).
-2. Install Exiled's Toolkit 0.50.0 or newer. Download `ExiledToolkit-x.y.z.zip` from [its latest release](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/releases/latest) or from [Nexus Mods](https://www.nexusmods.com/survivallog/mods/61), and extract it into the game folder (the folder with `SurvivalLog.exe`).
+2. Install Exiled's Toolkit 0.53.0 or newer. Download `ExiledToolkit-x.y.z.zip` from [its latest release](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/releases/latest) or from [Nexus Mods](https://www.nexusmods.com/survivallog/mods/61), and extract it into the game folder (the folder with `SurvivalLog.exe`).
 3. Download `WindPower-x.y.z.zip` from the [latest release](https://github.com/AnExiledDev/SurvivalLog-WindPower/releases/latest) or from [Nexus Mods](https://www.nexusmods.com/survivallog/mods/136).
 4. Extract the zip into the game folder. It holds a `BepInEx` folder, so the DLL lands in the right place. When asked, merge the folders. The result should be:
    `C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\WindPower.dll`

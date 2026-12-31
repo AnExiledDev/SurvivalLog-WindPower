@@ -5,6 +5,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
 using ExiledToolkit;
+using ExiledToolkit.Upgrades;
 using ExiledToolkit.Game;
 using HarmonyLib;
 using WindPower.Adapters;
@@ -13,17 +14,17 @@ using WindPower.Core;
 namespace WindPower;
 
 [BepInPlugin(Guid, "Wind Power", Version)]
-[BepInDependency("com.dev.survivallog.exiledtoolkit", ">=0.50.0")]
+[BepInDependency("com.dev.survivallog.exiledtoolkit", ">=0.53.0")]
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.11.2";
+    private const string Version = "0.12.0";
 
     public override void Load()
     {
         _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
-            "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.\n" +
-            "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。");
+            "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. The game's Wind Generators stay, without their upgrades. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.\n" +
+            "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。游戏的风力发电机会留下，但没有升级。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。");
 
         var variation = Config.Bind("Wind", "Variation", WindVariation.DefaultPercent, new ConfigDescription(
             "How far the wind rises and falls within one weather, as a percent of that weather's average. Only used while UseGameWind is off, since the game's wind stays the same for as long as a weather lasts. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting under Weather. 0 keeps the wind steady.\n" +
@@ -50,6 +51,7 @@ public sealed class Plugin : BasePlugin
         BindSettings(TurbineRows.Small, "Small Solar Panel", "小型太阳能电板", 20);
         BindSettings(TurbineRows.Medium, "Medium Solar Panel", "中型太阳能发电板", 40);
         BindSettings(TurbineRows.Large, "Large Solar Panel", "大型太阳能发电板", 80);
+        BindUpgrades();
         ModManagerAnswers.Settings = () => TurbineRows.All.Select(kind => _reads[kind]()).ToList();
         LiveSettings.Watch(_uninstallPrep, isOn =>
         {
@@ -68,6 +70,7 @@ public sealed class Plugin : BasePlugin
         RecipeWakes.Apply(hooks);
         ShopStock.Apply(hooks, message => Log.LogInfo(message));
         TurbineModel.Apply(hooks, message => Log.LogInfo(message));
+        UpgradeModels.Apply(hooks, message => Log.LogWarning(message));
 
         WindTicker.Log = message => Log.LogError(message);
         UninstallPrep.Log = message => Log.LogInfo(message);
@@ -116,6 +119,26 @@ public sealed class Plugin : BasePlugin
 
             LiveSettings.Watch(entry, percent => WindSettings.SetWeather(index, percent));
         }
+    }
+
+    /// <summary>
+    /// What each upgrade adds and costs. Every one applies live: the turbines' rows are rewritten when one changes, the
+    /// upgraded ones already placed too.
+    /// </summary>
+    private void BindUpgrades()
+    {
+        var enabled = Config.Bind(TurbineUpgrades.Section, "Enabled", true,
+            "Adds an Upgrade button to every wind turbine, the game's Small and Medium Wind Generators too. Each has three upgrades that make it produce more power, one after the other. Turning this off takes the button away. Turbines you already upgraded keep their upgrades.\n" +
+            "给每台风机加上「升级」按钮，游戏的「小型风力发电机」和「中型风力发电机」也有。每台可以依次升级三次，发电更多。关掉后按钮消失，已经升级的风机保留升级。");
+        var percents = TurbineUpgrades.StepIds.Select((id, i) => Config.Bind(TurbineUpgrades.Section, id + "Power", TurbineUpgrades.DefaultPercent, new ConfigDescription(
+            UpgradeNotes.Power(TurbineUpgrades.StepNames[i]).En + "\n" + UpgradeNotes.Power(TurbineUpgrades.StepNames[i]).Zh,
+            new AcceptableValueRange<int>(0, TurbineUpgrades.MostPercent)))).ToArray();
+        var costs = TurbineUpgrades.Sizes.Select(size => new UpgradeCostSettings(Config, TurbineUpgrades.CostSection(size), TurbineUpgrades.Options(size), UpgradeNotes.LevelName, TurbineUpgrades.TopLevel)).ToArray();
+
+        LiveSettings.Watch(
+            () => WindSettings.Upgrades = new UpgradeSettings(enabled.Value, percents.Select(percent => percent.Value).ToArray(), costs.Select(cost => cost.Read()).ToArray()),
+            costs.SelectMany(cost => cost.Entries).Concat(percents).Prepend(enabled).ToArray());
+        ModManagerAnswers.UpgradeProblem = (section, key) => costs.Select(cost => cost.Problem(section, key)).FirstOrDefault(problem => problem != null);
     }
 
     /// <summary>One section of settings per turbine. Every one applies live: the turbine's rows are rewritten when one changes.</summary>

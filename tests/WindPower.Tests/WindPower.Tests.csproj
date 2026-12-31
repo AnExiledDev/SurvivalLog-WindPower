@@ -15,6 +15,14 @@
   <ItemGroup>
     <Compile Include="..\..\src\WindPower\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\ItemValues.cs" Link="Toolkit\ItemValues.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\UpgradeSet.cs" Link="Toolkit\UpgradeSet.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\UpgradeCosts.cs" Link="Toolkit\UpgradeCosts.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\UpgradeCostNotes.cs" Link="Toolkit\UpgradeCostNotes.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\UpgradeTexts.cs" Link="Toolkit\UpgradeTexts.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\JoinTexts.cs" Link="Toolkit\JoinTexts.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\ItemList.cs" Link="Toolkit\ItemList.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\ItemListTexts.cs" Link="Toolkit\ItemListTexts.cs" />
     <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
     <None Include="..\..\assets\*" Link="assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

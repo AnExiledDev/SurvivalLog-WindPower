@@ -351,9 +351,9 @@
       "text": "小型ポールタービンを製作、購入できるかどうかです。今はゲームに同じ大きさの風力発電機があるので、最初はオフです。オフにするとレシピが隠れ、店でも売られなくなります。すでに設置した物やしまった物はそのまま使えます。"
     },
     "WindPower.config.Uninstall.UninstallPrep": {
-      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
-      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
-      "text": "Wind Powerを外す前にオンにして、セーブを読み込んでください。セーブ内のタービンのパッケージは、バッグ、収納、床のどこにあっても、同じ大きさと色のソーラーパネルのパッケージに変わり、店でもタービンが売られなくなります。設置したタービンと、その場でしまったタービンは、もともとソーラーパネルとして保存されているので何もいりません。その後ゲームをセーブして終了し、WindPower.dllを削除してください。変わった物はLogOutput.logに書かれます。もう一度オフにしても、パッケージは元に戻りません。"
+      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. The game's Wind Generators stay, without their upgrades. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
+      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。游戏的风力发电机会留下，但没有升级。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Wind Powerを外す前にオンにして、セーブを読み込んでください。セーブ内のタービンのパッケージは、バッグ、収納、床のどこにあっても、同じ大きさと色のソーラーパネルのパッケージに変わり、店でもタービンが売られなくなります。設置したタービンと、その場でしまったタービンは、もともとソーラーパネルとして保存されているので何もいりません。ゲームの風力発電機は、アップグレードのない状態で残ります。その後ゲームをセーブして終了し、WindPower.dllを削除してください。変わった物はLogOutput.logに書かれます。もう一度オフにしても、パッケージは元に戻りません。"
     },
     "WindPower.config.Weather.HeavySmog": {
       "en": "How hard the wind blows in Heavy Smog, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some of Clear's wind.",
@@ -419,6 +419,191 @@
       "en": "How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to 100.",
       "zh": "风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 100。",
       "text": "2階テラスに置いたタービンの発電量が何パーセント増えるかです。0ならテラスも庭も同じです。最大100。"
+    },
+    "WindPower.Texts.Upgrades.GameMedium": {
+      "en": "Medium Wind Generator",
+      "zh": "中型风力发电机",
+      "text": "中型風力発電機"
+    },
+    "WindPower.Texts.Upgrades.GameSmall": {
+      "en": "Small Wind Generator",
+      "zh": "小型风力发电机",
+      "text": "小型風力発電機"
+    },
+    "WindPower.Texts.Upgrades.Power": {
+      "en": "Power",
+      "zh": "发电",
+      "text": "発電"
+    },
+    "WindPower.Texts.Upgrades.Level": {
+      "en": "Production level {0}",
+      "zh": "生产等级 {0}",
+      "text": "生産レベル{0}"
+    },
+    "WindPower.Texts.Upgrades.Yours": {
+      "en": "Yours",
+      "zh": "你的风机",
+      "text": "自分のタービン"
+    },
+    "WindPower.Texts.Upgrades.FullWind": {
+      "en": "Power in full wind",
+      "zh": "满风发电",
+      "text": "最大の風での発電量"
+    },
+    "WindPower.Texts.Upgrades.Boost": {
+      "en": "Extra power",
+      "zh": "额外发电",
+      "text": "追加の発電量"
+    },
+    "WindPower.Texts.Upgrades.Number": {
+      "en": "{0}",
+      "zh": "{0}",
+      "text": "{0}"
+    },
+    "WindPower.Texts.Upgrades.Percent": {
+      "en": "+{0}%",
+      "zh": "+{0}%",
+      "text": "+{0}%"
+    },
+    "WindPower.Texts.Upgrades.Controller": {
+      "en": "Charge Controller",
+      "zh": "充电控制器",
+      "text": "充電コントローラー"
+    },
+    "WindPower.Texts.Upgrades.ControllerText": {
+      "en": "Keeps the turbine at its best speed, so it makes more power.",
+      "zh": "让风机保持在最合适的转速，发电更多。",
+      "text": "タービンを一番いい速さで回し続けて、発電量を増やします。"
+    },
+    "WindPower.Texts.Upgrades.Transformer": {
+      "en": "Transformer",
+      "zh": "变压器",
+      "text": "変圧器"
+    },
+    "WindPower.Texts.Upgrades.TransformerText": {
+      "en": "Less power gets lost in the wires.",
+      "zh": "减少线路上的电力损耗。",
+      "text": "電線で失われる電力が減ります。"
+    },
+    "WindPower.Texts.Upgrades.Flywheel": {
+      "en": "Flywheel",
+      "zh": "飞轮",
+      "text": "フライホイール"
+    },
+    "WindPower.Texts.Upgrades.FlywheelText": {
+      "en": "Stores each gust and gives it back when the wind drops.",
+      "zh": "把阵风的能量存起来，风小时再放出来。",
+      "text": "突風の力をためておき、風が弱まったときに戻します。"
+    },
+    "WindPower.config.Upgrades.Enabled": {
+      "en": "Adds an Upgrade button to every wind turbine, the game's Small and Medium Wind Generators too. Each has three upgrades that make it produce more power, one after the other. Turning this off takes the button away. Turbines you already upgraded keep their upgrades.",
+      "zh": "给每台风机加上「升级」按钮，游戏的「小型风力发电机」和「中型风力发电机」也有。每台可以依次升级三次，发电更多。关掉后按钮消失，已经升级的风机保留升级。",
+      "text": "すべての風力タービンに「アップグレード」ボタンを付けます。ゲームの小型と中型の風力発電機にも付きます。それぞれ3回まで順番にアップグレードでき、そのたびに発電量が増えます。オフにするとボタンが消えます。すでにアップグレードしたタービンはそのままです。"
+    },
+    "WindPower.config.Upgrades.ChargeControllerPower": {
+      "en": "How much power the Charge Controller upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「充电控制器」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "アップグレード「充電コントローラー」で増える発電量です。アップグレードしていないタービンの発電量に対するパーセントで書きます。0なら増えません。"
+    },
+    "WindPower.config.SmallUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「充電コントローラー」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.SmallUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「充電コントローラー」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.MediumUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「充電コントローラー」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.MediumUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「充電コントローラー」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.LargeUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「充電コントローラー」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.LargeUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「充電コントローラー」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.Upgrades.TransformerPower": {
+      "en": "How much power the Transformer upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「变压器」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "アップグレード「変圧器」で増える発電量です。アップグレードしていないタービンの発電量に対するパーセントで書きます。0なら増えません。"
+    },
+    "WindPower.config.SmallUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「変圧器」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.SmallUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「変圧器」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.MediumUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「変圧器」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.MediumUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「変圧器」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.LargeUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「変圧器」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.LargeUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「変圧器」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.Upgrades.FlywheelPower": {
+      "en": "How much power the Flywheel upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「飞轮」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "アップグレード「フライホイール」で増える発電量です。アップグレードしていないタービンの発電量に対するパーセントで書きます。0なら増えません。"
+    },
+    "WindPower.config.SmallUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「フライホイール」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.SmallUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「フライホイール」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.MediumUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「フライホイール」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.MediumUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「フライホイール」に必要な生産レベルです。0なら必要ありません。"
+    },
+    "WindPower.config.LargeUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「フライホイール」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "WindPower.config.LargeUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "アップグレード「フライホイール」に必要な生産レベルです。0なら必要ありません。"
     }
   }
 }

@@ -40,6 +40,9 @@ internal static class WindSettings
         _weatherPercents = next;
     }
 
+    /// <summary>What the upgrades add and cost. Replaced whole when a setting changes.</summary>
+    public static UpgradeSettings Upgrades { get; set; } = UpgradeSettings.Defaults;
+
     public static TurbineSettings Of(TurbineKind kind) => _current[IndexOf(kind)];
 
     public static void Set(TurbineKind kind, TurbineSettings settings)

@@ -9,6 +9,7 @@ Wind Power adds a Large Mast Turbine to Survival Log, a bigger wind generator th
 [size=5]Main features[/size]
 [list]
 [*][b]Three turbines[/b]: the Large is on from the start. The Small and Medium are off, since the game has its own now, and the Enabled setting in their sections turns them on. The Small has three blades and a tail on a pole, and turns itself to face the wind. The Medium is an upright rotor made of two half drums, so it catches wind from any side. The Large has three blades on a tall mast, and every so often a gust comes through and swings the whole top around. Each one has its own model and icon.[/*]
+[*][b]Upgrades[/b]: click a turbine and pick Upgrade to add a Charge Controller, a Transformer and a Flywheel. Each adds 15% power, so all three make it 45% stronger, and you can see them standing at the turbine. They work on the game's Small and Medium Wind Generators too. What each one adds and costs is up to you.[/*]
 [*][b]Power day or night, when there's wind[/b]: at the default settings clear days and Heavy Smog stop them completely, and Severe Cold and Heavy Rain are the windiest, where they make 10, 20 and 40. Every weather's numbers are under Power output below.[/*]
 [*][b]Your own wind, if you want it[/b]: turn UseGameWind off to set each weather's wind yourself. The wind then also rises and falls over the hours, and the Variation setting controls how much.[/*]
 [*][b]2F terrace bonus, if you want it[/b]: the TerraceBonus setting makes a turbine on the 2F terrace make more than one in the yard. It starts at 0. The Small only fits the yard, since the terrace has no small spots.[/*]
@@ -58,9 +59,9 @@ UninstallPrep only changes the save you load while it's on, so load and save eac
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.50.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.53.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
 [/list]
 
@@ -94,6 +95,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [size=5]主要功能[/size]
 [list]
 [*][b]三种风机[/b]：大型一开始就能用。小型和中型默认关闭，因为游戏现在也有了。在它们那一节打开「Enabled」就能用。小型是杆子上装着三片叶片和一个尾翼，会自己转向迎风。中型是一根竖轴配两片半圆筒，哪个方向来的风都能接住。大型是高桅杆上的三片叶片，时不时来一阵风，整个机头会跟着转过去。每种都有自己的模型和图标。[/*]
+[*][b]升级[/b]：点击风机，选「升级」，可以依次装上充电控制器、变压器和飞轮。每项多发 15% 的电，三项都装上多 45%，装好后就能在风机旁看到。游戏的小型和中型风力发电机也能升级。每项加多少、要什么材料都可以设置。[/*]
 [*][b]不分昼夜，有风就发电[/b]：默认设置下晴天和「大雾霾天」完全不转，「重度寒潮」和暴雨风最大，三种分别发 10、20 和 40。每种天气的数字见下面的「发电量」。[/*]
 [*][b]自己设置风力（可选）[/b]：关掉「UseGameWind」就能自己设置每种天气的风力。这时风还会随时间时大时小，「Variation」设置控制浮动幅度。[/*]
 [*][b]二楼露台加成（可选）[/b]：「TerraceBonus」设置能让装在二楼露台的风机比装在屋外空地的多发电，默认为 0。露台没有小型家具位，所以小型只能装在屋外空地。[/*]
@@ -142,9 +144,9 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 
 [size=5]前置需求[/size]
 [list]
-[*]Survival Log 1.2.25264。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.3.26018。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.50.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.53.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每台风机的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]
 [/list]
 

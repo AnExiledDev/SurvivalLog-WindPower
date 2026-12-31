@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using ExiledToolkit.Upgrades;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using ExiledToolkit.Game;
@@ -117,6 +118,22 @@ public static class DevCheats
         if (config == null) return NotInGame;
 
         return string.Join("\n", ModManagerAnswers.Choices().Select(choice => TurbineReport.Recipe(choice, WindSettings.Of(choice.Kind), id => NameOf(config, id))));
+    }
+
+    [DisplayName("Finish all upgrades\n完成所有升级")]
+    [Description("Gives every placed turbine all three upgrades for free, the game's Wind Generators too.\n让已放置的风机免费获得全部三项升级，游戏的风力发电机也算。")]
+    public static string FinishUpgrades()
+    {
+        var lines = new List<string>();
+
+        foreach (var target in TurbineUpgrades.All)
+        {
+            if (FurnitureUpgrades.GiveAll(UpgradeSets.IdOf(target)) is not var (upgraded, placed)) return NotInGame;
+
+            lines.Add($"{target.Name.En}: upgraded {upgraded} of {placed}");
+        }
+
+        return string.Join("\n", lines);
     }
 
     [DisplayName("Show the wind for 12 hours\n查看未来 12 小时风力")]

@@ -25,6 +25,9 @@ public static class WindOutput
     /// </summary>
     public static float GameShare(float windValue) => float.IsNaN(windValue) ? 0f : Math.Max(0f, windValue / GameFullWind);
 
+    /// <summary>What a turbine with this BasePower makes in full wind.</summary>
+    public static float Rated(float basePower) => Math.Max(0f, basePower) * GameFullWind;
+
     /// <summary>The BasePower that makes the game give a turbine its rating in full wind.</summary>
     public static float BasePower(float rated) => Math.Max(0f, rated) / GameFullWind;
 
