@@ -14,11 +14,11 @@ using WindPower.Core;
 namespace WindPower;
 
 [BepInPlugin(Guid, "Wind Power", Version)]
-[BepInDependency("com.dev.survivallog.exiledtoolkit", ">=0.53.0")]
+[BepInDependency("com.dev.survivallog.exiledtoolkit", ">=0.55.0")]
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.12.0";
+    private const string Version = "0.13.0";
 
     public override void Load()
     {

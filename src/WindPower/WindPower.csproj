@@ -34,10 +34,13 @@
   <!-- The turbines' models and icons and the weather tooltip's page script travel inside the DLL, so installing the mod is still one file. -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\assets\WindTurbineMedium.glb" LogicalName="WindTurbineMedium.glb" />
+    <EmbeddedResource Include="..\..\assets\WindTurbineMedium_Xmas.glb" LogicalName="WindTurbineMedium_Xmas.glb" />
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_WindTurbine_M.png" LogicalName="UI_Item_Icon_WindTurbine_M.png" />
     <EmbeddedResource Include="..\..\assets\WindTurbineLarge.glb" LogicalName="WindTurbineLarge.glb" />
+    <EmbeddedResource Include="..\..\assets\WindTurbineLarge_Xmas.glb" LogicalName="WindTurbineLarge_Xmas.glb" />
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_WindTurbine_L.png" LogicalName="UI_Item_Icon_WindTurbine_L.png" />
     <EmbeddedResource Include="..\..\assets\WindTurbineSmall.glb" LogicalName="WindTurbineSmall.glb" />
+    <EmbeddedResource Include="..\..\assets\WindTurbineSmall_Xmas.glb" LogicalName="WindTurbineSmall_Xmas.glb" />
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_WindTurbine_S.png" LogicalName="UI_Item_Icon_WindTurbine_S.png" />
     <EmbeddedResource Include="windpower.js" LogicalName="WindPower.windpower.js" />
     <EmbeddedResource Include="translations\*.json" LogicalName="WindPower.translations.%(Filename)%(Extension)" />

@@ -24,6 +24,7 @@
     <Compile Include="$(ToolkitSrc)\Core\ItemList.cs" Link="Toolkit\ItemList.cs" />
     <Compile Include="$(ToolkitSrc)\Core\ItemListTexts.cs" Link="Toolkit\ItemListTexts.cs" />
     <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\ChristmasFile.cs" Link="Toolkit\ChristmasFile.cs" />
     <None Include="..\..\assets\*" Link="assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

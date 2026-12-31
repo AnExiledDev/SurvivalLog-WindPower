@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+
+- New: all three turbines have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.
+- Needs Exiled's Toolkit 0.55.0 or newer.
+
 ## 0.12.0
 
 - Wind turbines can be upgraded. Click a turbine and pick Upgrade. Each has three upgrades, bought one after the other: Charge Controller, Transformer and Flywheel. Each adds 15% power, so all three make it 45% stronger. The game's Small and Medium Wind Generators can be upgraded too.

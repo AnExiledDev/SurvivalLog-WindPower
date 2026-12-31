@@ -22,7 +22,8 @@ Wind Power adds a Large Mast Turbine to Survival Log, a bigger wind generator th
 [*][b]Fully configurable[/b]: you set each turbine's power, whether it's on, materials, what it gives back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a turbine would give back more than its recipe costs.[/*]
 [*][b]Safe to remove[/b]: the game saves each turbine as the solar panel of its size, so your save still loads without the mod. Turn on UninstallPrep before you remove it, or the turbine packages in your bag and storage are lost. The steps are under Uninstall below.[/*]
 [*][b]Matches the game's wind generators[/b]: by default the turbines use the game's wind for each weather, the one on the Wind Force line, so a turbine and the game's generator of the same size always make the same power.[/*]
-[*][b]Seven languages[/b]: English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
+[*][b]Christmas looks[/b]: All three turbines have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.[/*]
+[*][b]Seven languages[/b]: English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The turbines' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in the Toolkit's Language setting.[/*]
 [/list]
 
 [size=5]Power output[/size]
@@ -61,7 +62,7 @@ UninstallPrep only changes the save you load while it's on, so load and save eac
 [list]
 [*]Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.53.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.55.0 or newer. Wind Power does not load without it. It lets settings changed on the Mod Manager's Mods screen take effect without restarting the game.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each turbine's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
 [/list]
 
@@ -108,7 +109,8 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [*][b]全部可以设置[/b]：每台风机的发电量、是否启用、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
 [*][b]可以放心移除[/b]：游戏会把每台风机存成同尺寸的太阳能板，所以没有本模组存档也能读取。移除前先打开 UninstallPrep，不然背包和储物里的风机包裹会丢失。步骤见下面的「卸载」。[/*]
 [*][b]和游戏的风力发电机一致[/b]：默认设置下风机用游戏里每种天气的风力，也就是天气框里「风力」那一行，所以同尺寸的风机和游戏的风力发电机发电始终一样多。[/*]
-[*][b]七种语言[/b]：英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
+[*][b]圣诞外观[/b]：三种风机都有圣诞外观，用法和游戏里的圣诞外观一样：在规划模式的「装修」页签里选择。需要游戏的免费 DLC「生存日志：末日也要过圣诞」，并在存档里领取「圣诞家具外观」。[/*]
+[*][b]七种语言[/b]：英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。风机的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [size=5]发电量[/size]
@@ -146,7 +148,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [list]
 [*]Survival Log 1.3.26018。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.53.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.55.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每台风机的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]
 [/list]
 

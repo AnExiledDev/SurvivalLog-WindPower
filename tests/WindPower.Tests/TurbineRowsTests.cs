@@ -314,4 +314,14 @@ public class TurbineRowsTests
     private static int? NoOtherRecipe(IReadOnlyList<int> materials) => null;
 
     private static bool IsStockId(TurbineKind kind, int id) => new[] { kind.Stock.Item, kind.Stock.Furniture, kind.Stock.Electrical, kind.Stock.Recipe, kind.Stock.Action, kind.Stock.Effect }.Contains(id);
+
+    [Theory]
+    [InlineData("Furniture/Mod_WindTurbine_L", "Large")]
+    [InlineData("Furniture/Mod_WindTurbine_L_Xmas", "Large")]
+    [InlineData("Furniture/Mod_WindTurbine_S_Xmas", "Small")]
+    [InlineData("Furniture/Mod_WindTurbine_M_Other", null)]
+    [InlineData("Furniture/P_RoofEquipment_009_S1_M01_Middle", null)]
+    [InlineData("Mod_WindTurbine_L", null)]
+    [InlineData(null, null)]
+    public void A_turbine_is_found_by_its_prefab_in_either_look(string? path, string? size) => Assert.Equal(size, TurbineRows.ShownAt(path, "Furniture/")?.Size);
 }

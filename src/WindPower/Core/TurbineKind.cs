@@ -50,6 +50,9 @@ public sealed record TurbineKind
 
     public string ModelFile { get; init; } = "";
 
+    /// <summary>What the Toolkit puts on the model for its Christmas look.</summary>
+    public string ChristmasFile => ModelFile.Replace(".glb", "_Xmas.glb");
+
     public string IconFile { get; init; } = "";
 
     /// <summary>The moving parts by name, each with the axis in its own space it turns about.</summary>

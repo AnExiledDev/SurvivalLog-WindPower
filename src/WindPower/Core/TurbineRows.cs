@@ -180,6 +180,25 @@ public static class TurbineRows
     // The small one last, so its line in the solar quest comes after the medium one's and older settings keep their place.
     public static readonly IReadOnlyList<TurbineKind> All = new[] { Medium, Large, Small };
 
+    private const string ChristmasEnding = "_Xmas";
+
+    /// <summary>The turbine whose prefab is at <paramref name="path"/> in <paramref name="folder"/>, in its normal look or its Christmas one, or null.</summary>
+    public static TurbineKind? ShownAt(string? path, string folder)
+    {
+        if (path == null || !path.StartsWith(folder, StringComparison.Ordinal)) return null;
+
+        foreach (var kind in All)
+        {
+            var rest = path.Length - folder.Length - kind.ResName.Length;
+
+            if (rest != 0 && rest != ChristmasEnding.Length) continue;
+            if (string.CompareOrdinal(path, folder.Length, kind.ResName, 0, kind.ResName.Length) != 0) continue;
+            if (rest == 0 || path.EndsWith(ChristmasEnding, StringComparison.Ordinal)) return kind;
+        }
+
+        return null;
+    }
+
     /// <summary>The key the game files a recipe under: its materials, sorted.</summary>
     public static string MaterialKey(IEnumerable<int> materials) => string.Join(",", materials.OrderBy(id => id));
 

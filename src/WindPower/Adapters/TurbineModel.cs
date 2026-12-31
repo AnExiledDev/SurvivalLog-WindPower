@@ -51,6 +51,8 @@ internal static class TurbineModel
 
         foreach (var look in Looks) look.Build = ModelBuilds.Add("Wind Power", look.Kind.Name, () => Template(look));
 
+        foreach (var kind in TurbineRows.All) ChristmasLooks.Add("Wind Power", kind.Name, kind.Ids.Furniture, kind.ResName, () => Resource(kind.ChristmasFile));
+
         hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
         hooks.Patch(typeof(TurbineModel), typeof(BattleResource), "LoadGameObject", new[] { typeof(string) }, postfix: nameof(FindRotor), consequence: ifMissed);
@@ -103,6 +105,9 @@ internal static class TurbineModel
         return null;
     }
 
+    /// <summary>The turbine a model in the world belongs to, whether it wears its normal look or a Christmas one.</summary>
+    private static Look? TurbineAt(string? path) => TurbineRows.ShownAt(path, Folder) is { } kind ? Array.Find(Looks, look => look.Kind == kind) : null;
+
     private static bool GiveOurModel(string __0, ref GameObject __result)
     {
         if (LookAt(__0) is not { } look) return true;
@@ -139,7 +144,7 @@ internal static class TurbineModel
 
     private static void Track(string path, GameObject model)
     {
-        if (model == null || LookAt(path) is not { } look) return;
+        if (model == null || TurbineAt(path) is not { } look) return;
 
         var top = model.transform.Find(ModelName);
 
