@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "WindPower.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "Abrir paquete: {0}"
+    },
+    "WindPower.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "Abriendo paquete: {0}..."
+    },
+    "WindPower.Texts.TerraceNote": {
+      "en": "2F terrace +{0}%",
+      "zh": "二楼露台 +{0}%",
+      "text": "Terraza (planta alta) +{0}%"
+    },
+    "WindPower.Texts.WindLabel": {
+      "en": "Turbine Wind",
+      "zh": "风机风力",
+      "text": "Viento del aerogenerador"
+    },
+    "WindPower.Texts.Medium.Package": {
+      "en": "Medium Drum Turbine Package",
+      "zh": "中型筒式风机包裹",
+      "text": "Paquete de aerogenerador de tambor mediano"
+    },
+    "WindPower.Texts.Medium.Name": {
+      "en": "Medium Drum Turbine",
+      "zh": "中型筒式风机",
+      "text": "Aerogenerador de tambor mediano"
+    },
+    "WindPower.Texts.Medium.Description": {
+      "en": "Medium drum turbine. Its two half drums catch wind from any side, day or night, and it makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "中型筒式风机，两片半圆筒四面来风都能接住，不分昼夜，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在户外：屋外空地或二楼露台。",
+      "text": "Aerogenerador de tambor mediano. Sus dos medios tambores recogen el viento de cualquier lado, de día o de noche, y produce más electricidad cuanto más fuerte sopla. Se para cuando no hay viento, normalmente en los días soleados y con Esmog denso. Solo se puede instalar al aire libre: en el patio exterior o en la terraza de la planta alta."
+    },
+    "WindPower.Texts.Medium.DyedPackage": {
+      "en": "{0} Medium Drum Turbine Package",
+      "zh": "{0}中型筒式风机包裹",
+      "text": "Paquete de aerogenerador de tambor mediano ({0})"
+    },
+    "WindPower.Texts.Medium.QuestLine": {
+      "en": "The Scrap Metal could catch the wind as well: bent into two half drums and set on a shaft, it would turn day or night, whenever the wind blows. Clear days and Heavy Smog usually have none. A Medium Drum Turbine might be worth building too.",
+      "zh": "铁皮也能用来接风：弯成两个半圆筒装在转轴上，不管白天晚上，有风就能转。晴天和「大雾霾天」通常无风。做一台中型筒式风机，应该也值得。",
+      "text": "La Chapa de hierro también podría aprovechar el viento: doblada en dos medios tambores y montada en un eje, giraría de día o de noche, siempre que sople. En los días soleados y con Esmog denso no suele haber viento. Quizá también valga la pena construir un Aerogenerador de tambor mediano."
+    },
+    "WindPower.Texts.Large.Package": {
+      "en": "Large Mast Turbine Package",
+      "zh": "大型桅杆风机包裹",
+      "text": "Paquete de aerogenerador de mástil grande"
+    },
+    "WindPower.Texts.Large.Name": {
+      "en": "Large Mast Turbine",
+      "zh": "大型桅杆风机",
+      "text": "Aerogenerador de mástil grande"
+    },
+    "WindPower.Texts.Large.Description": {
+      "en": "Large mast turbine. It turns day or night when there's wind, and makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed outdoors: in the yard outside or on the 2F terrace.",
+      "zh": "大型桅杆风机，不分昼夜，有风就转，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在户外：屋外空地或二楼露台。",
+      "text": "Aerogenerador de mástil grande. Gira de día o de noche cuando hay viento, y produce más electricidad cuanto más fuerte sopla. Se para cuando no hay viento, normalmente en los días soleados y con Esmog denso. Solo se puede instalar al aire libre: en el patio exterior o en la terraza de la planta alta."
+    },
+    "WindPower.Texts.Large.DyedPackage": {
+      "en": "{0} Large Mast Turbine Package",
+      "zh": "{0}大型桅杆风机包裹",
+      "text": "Paquete de aerogenerador de mástil grande ({0})"
+    },
+    "WindPower.Texts.Large.QuestLine": {
+      "en": "And the wind can blow after dark, when the panels go quiet. A Large Mast Turbine would catch it. Clear days and Heavy Smog usually have no wind, so it's worth storing the power for those.",
+      "zh": "天黑后太阳能板歇了，风却还会吹。再造一台大型桅杆风机，就能把风接住。晴天和「大雾霾天」通常无风，得先把电存起来。",
+      "text": "Y el viento puede soplar de noche, cuando los paneles se quedan parados. Un Aerogenerador de mástil grande lo aprovecharía. En los días soleados y con Esmog denso no suele haber viento, así que vale la pena almacenar electricidad para esos días."
+    },
+    "WindPower.Texts.Small.Package": {
+      "en": "Small Pole Turbine Package",
+      "zh": "小型立杆风机包裹",
+      "text": "Paquete de aerogenerador de poste pequeño"
+    },
+    "WindPower.Texts.Small.Name": {
+      "en": "Small Pole Turbine",
+      "zh": "小型立杆风机",
+      "text": "Aerogenerador de poste pequeño"
+    },
+    "WindPower.Texts.Small.Description": {
+      "en": "Small pole turbine. Its tail keeps it facing the wind, day or night, and it makes more power the stronger the wind blows. It stops when there's no wind, usually on clear days and in Heavy Smog. It can only be installed in a small spot in the yard outside.",
+      "zh": "小型立杆风机，尾翼让它不分昼夜始终迎着风，风越大发电越多。没有风就会停，晴天和「大雾霾天」通常无风。只能装在屋外空地的小型位置上。",
+      "text": "Aerogenerador de poste pequeño. Su cola lo mantiene de cara al viento, de día o de noche, y produce más electricidad cuanto más fuerte sopla. Se para cuando no hay viento, normalmente en los días soleados y con Esmog denso. Solo se puede instalar en un espacio pequeño del patio exterior."
+    },
+    "WindPower.Texts.Small.DyedPackage": {
+      "en": "{0} Small Pole Turbine Package",
+      "zh": "{0}小型立杆风机包裹",
+      "text": "Paquete de aerogenerador de poste pequeño ({0})"
+    },
+    "WindPower.Texts.Small.QuestLine": {
+      "en": "A smaller one would do for the yard's small spots: three blades and a tail on a pole, a Small Pole Turbine.",
+      "zh": "屋外空地的小位置也能用上：杆子上装三片叶片和一个尾翼，就是一台小型立杆风机。",
+      "text": "Para los espacios pequeños del patio bastaría con uno menor: tres palas y una cola sobre un poste, un Aerogenerador de poste pequeño."
+    },
+    "WindPower.Texts.DyeColors.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "Verde salvia"
+    },
+    "WindPower.Texts.DyeColors.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "Terracota"
+    },
+    "WindPower.Texts.DyeColors.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "Amarillo crema"
+    },
+    "WindPower.Texts.DyeColors.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "Azul crepúsculo"
+    },
+    "WindPower.Texts.DyeColors.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "Rosa cerezo"
+    },
+    "WindPower.Texts.DyeColors.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "Blanco avena"
+    },
+    "WindPower.Texts.DyeColors.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "Violeta bruma"
+    },
+    "WindPower.Texts.DyeColors.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "Rojo ocre"
+    },
+    "WindPower.Texts.Winds.Calm": {
+      "en": "Calm",
+      "zh": "无风",
+      "text": "Calma"
+    },
+    "WindPower.Texts.Winds.Light": {
+      "en": "Light",
+      "zh": "微风",
+      "text": "Suave"
+    },
+    "WindPower.Texts.Winds.Moderate": {
+      "en": "Moderate",
+      "zh": "和风",
+      "text": "Moderado"
+    },
+    "WindPower.Texts.Winds.Strong": {
+      "en": "Strong",
+      "zh": "强风",
+      "text": "Fuerte"
+    },
+    "WindPower.Texts.Winds.Gale": {
+      "en": "Gale",
+      "zh": "大风",
+      "text": "Vendaval"
+    },
+    "WindPower.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "no incluye ningún material"
+    },
+    "WindPower.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "«{0}» no está escrito como id de objeto:cantidad"
+    },
+    "WindPower.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "«{0}» necesita un id de objeto mayor que 0 y una cantidad de 1 a {1}"
+    },
+    "WindPower.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "el objeto {0} aparece {1} veces, más de {2}"
+    },
+    "WindPower.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "incluye {0} materiales distintos, más de los {1} que puede mostrar una receta"
+    },
+    "WindPower.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so the turbine keeps its default materials.",
+      "zh": "材料清单是空的，风机会改用默认材料。",
+      "text": "La lista está vacía, así que el aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so the turbine keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），风机会改用默认材料。",
+      "text": "La lista no se puede leer ({0}), así que el aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so the turbine keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，风机会改用默认材料。",
+      "text": "El juego no tiene ningún objeto {0}, así que el aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.Dye": {
+      "en": "A dye cannot be one of the materials: picking a color adds one when crafting, so the turbine keeps its default materials.",
+      "zh": "染料不能作为材料：制作时选颜色会自动加上一份。风机会改用默认材料。",
+      "text": "Un tinte no puede ser uno de los materiales: al elegir un color ya se añade uno al fabricar, así que el aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.GameRecipe": {
+      "en": "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "La receta del juego «{0}» usa exactamente estos materiales. Dos recetas no pueden usar los mismos materiales, así que este aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.SomeGameRecipe": {
+      "en": "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "Una receta que ya existe en el juego usa exactamente estos materiales. Dos recetas no pueden usar los mismos materiales, así que este aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.OthersDefault": {
+      "en": "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "Estos son los materiales predeterminados de otro aerogenerador ({0}), que los conserva por si su propia lista no se puede usar. Dos recetas no pueden usar los mismos materiales, así que este aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.MaterialsNotes.OtherUses": {
+      "en": "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this turbine keeps its default materials.",
+      "zh": "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台风机会改用默认材料。",
+      "text": "Otro aerogenerador ({0}) ya usa exactamente estos materiales. Dos recetas no pueden usar los mismos materiales, así que este aerogenerador mantiene sus materiales predeterminados."
+    },
+    "WindPower.Texts.ReturnsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so taking the turbine down gives back its Return percent share.",
+      "zh": "这份清单无法读取（{0}），拆除时改按「Return percent」返还。",
+      "text": "La lista no se puede leer ({0}), así que al desmontar el aerogenerador se devuelve la parte que indica ReturnPercent."
+    },
+    "WindPower.Texts.ReturnsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so taking the turbine down gives back its Return percent share.",
+      "zh": "游戏里没有物品 {0}，拆除时改按「Return percent」返还。",
+      "text": "El juego no tiene ningún objeto {0}, así que al desmontar el aerogenerador se devuelve la parte que indica ReturnPercent."
+    },
+    "WindPower.Texts.ReturnsNotes.Blank": {
+      "en": "Follows Return percent: {0}% of the materials.",
+      "zh": "按「Return percent」返还材料的 {0}%。",
+      "text": "Sigue «Return percent»: {0}% de los materiales."
+    },
+    "WindPower.about.Name": {
+      "en": "Wind Power",
+      "zh": "风力发电",
+      "text": "Wind Power"
+    },
+    "WindPower.about.Description": {
+      "en": "Adds three craftable wind turbines, a small, a medium and a large, that make power outdoors, day or night, when there's wind.",
+      "zh": "新增三种可制作的风机，有小型、中型和大型，装在户外，不分昼夜，有风就能发电。",
+      "text": "Añade tres aerogeneradores que puedes fabricar, uno pequeño, uno mediano y uno grande, que producen electricidad al aire libre, de día o de noche, cuando hay viento."
+    },
+    "WindPower.config.Dismantle.ReturnPercent": {
+      "en": "How much of a turbine's materials taking it down gives back, as a percent of its recipe. 50 is about half, like the game's furniture. 0 gives nothing back and 100 gives back everything. A turbine whose Returns list is filled in gives back that list instead.",
+      "zh": "拆除风机时返还多少材料，按配方的百分比计。50 约为一半，和游戏里的家具一样。0 什么都不返还，100 全部返还。填了 Returns 清单的风机按清单返还。",
+      "text": "Qué parte de los materiales de un aerogenerador se devuelve al desmontarlo, en porcentaje de su receta. 50 es más o menos la mitad, como los muebles del juego. 0 no devuelve nada y 100 lo devuelve todo. Un aerogenerador con la lista Returns rellena devuelve lo que diga esa lista."
+    },
+    "WindPower.config.LargeTurbine.RatedPower": {
+      "en": "The power the Large Mast Turbine makes in full wind (100%, the wind in Severe Cold and Heavy Rain). In calmer weather it makes a share of this, and none when there's no wind.",
+      "zh": "大型桅杆风机在满风力（100%，也就是「重度寒潮」和「暴雨」的风力）时的发电量。风小的天气只发出其中一部分，无风时不发电。",
+      "text": "La electricidad que produce el Aerogenerador de mástil grande con el viento al máximo (100%, el viento de Ola de frío intensa y Aguacero). Con un clima más tranquilo produce una parte, y nada cuando no hay viento."
+    },
+    "WindPower.config.LargeTurbine.Materials": {
+      "en": "What crafting a Large Mast Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作大型桅杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta fabricar un Paquete de aerogenerador de mástil grande, escrito como pares id de objeto:cantidad separados por comas. 20004 es Chapa de hierro, 20104 Alambre, 20210 Componente eléctrico y 20373 Placa de acero inoxidable. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar una lista (un objeto desconocido, un tinte o los mismos materiales que otra receta), se usa la predeterminada y LogOutput.log dice por qué."
+    },
+    "WindPower.config.LargeTurbine.Returns": {
+      "en": "What taking a Large Mast Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除大型桅杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "Lo que se devuelve al desmontar un Aerogenerador de mástil grande, escrito como Materials. Déjalo en blanco para devolver la parte de sus materiales que indica ReturnPercent (en Dismantle), o escribe none para no devolver nada. Una lista devuelve exactamente esos objetos, y puede ser cualquier objeto del juego. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar una lista (un objeto desconocido), se devuelve la parte que indica ReturnPercent y LogOutput.log dice por qué."
+    },
+    "WindPower.config.LargeTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Large Mast Turbine before the disaster. The Large Solar Panel costs 80 there.",
+      "zh": "灾难前「经典家具综合」商店卖大型桅杆风机的价格。大型太阳能发电板在那里卖 80。",
+      "text": "Lo que pide la tienda Muebles clásicos por un Aerogenerador de mástil grande antes del desastre. El Panel solar grande cuesta 80 allí."
+    },
+    "WindPower.config.LargeTurbine.ShopStock": {
+      "en": "How many Large Mast Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台大型桅杆风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "Cuántos Aerogeneradores de mástil grandes tiene a la venta la tienda Muebles clásicos antes del desastre. 0 los retira de la venta. Si una tienda ya tiene más, se reduce a esta cantidad. Los aerogeneradores que ya compraste siguen siendo tuyos."
+    },
+    "WindPower.config.LargeTurbine.Enabled": {
+      "en": "Whether the Large Mast Turbine can be crafted and bought. The game has no wind generator this big. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买大型桅杆风机。游戏里没有这么大的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "Si el Aerogenerador de mástil grande se puede fabricar y comprar. El juego no tiene ningún generador eólico tan grande. Desactivado, su receta se oculta y las tiendas dejan de venderlo. Los aerogeneradores que ya colocaste o empaquetaste siguen funcionando."
+    },
+    "WindPower.config.MediumTurbine.RatedPower": {
+      "en": "The power the Medium Drum Turbine makes in full wind (100%, the wind in Severe Cold and Heavy Rain). In calmer weather it makes a share of this, and none when there's no wind. The game's Medium Wind Generator makes 20 in the same wind.",
+      "zh": "中型筒式风机在满风力（100%，也就是「重度寒潮」和「暴雨」的风力）时的发电量。风小的天气只发出其中一部分，无风时不发电。游戏的「中型风力发电机」在同样的风里发 20。",
+      "text": "La electricidad que produce el Aerogenerador de tambor mediano con el viento al máximo (100%, el viento de Ola de frío intensa y Aguacero). Con un clima más tranquilo produce una parte, y nada cuando no hay viento. El Generador eólico mediano del juego produce 20 con el mismo viento."
+    },
+    "WindPower.config.MediumTurbine.Materials": {
+      "en": "What crafting a Medium Drum Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作中型筒式风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta fabricar un Paquete de aerogenerador de tambor mediano, escrito como pares id de objeto:cantidad separados por comas. 20004 es Chapa de hierro, 20104 Alambre, 20210 Componente eléctrico y 20373 Placa de acero inoxidable. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar una lista (un objeto desconocido, un tinte o los mismos materiales que otra receta), se usa la predeterminada y LogOutput.log dice por qué."
+    },
+    "WindPower.config.MediumTurbine.Returns": {
+      "en": "What taking a Medium Drum Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除中型筒式风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "Lo que se devuelve al desmontar un Aerogenerador de tambor mediano, escrito como Materials. Déjalo en blanco para devolver la parte de sus materiales que indica ReturnPercent (en Dismantle), o escribe none para no devolver nada. Una lista devuelve exactamente esos objetos, y puede ser cualquier objeto del juego. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar una lista (un objeto desconocido), se devuelve la parte que indica ReturnPercent y LogOutput.log dice por qué."
+    },
+    "WindPower.config.MediumTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Medium Drum Turbine before the disaster. The Medium Solar Panel costs 40 there.",
+      "zh": "灾难前「经典家具综合」商店卖中型筒式风机的价格。中型太阳能发电板在那里卖 40。",
+      "text": "Lo que pide la tienda Muebles clásicos por un Aerogenerador de tambor mediano antes del desastre. El Panel solar mediano cuesta 40 allí."
+    },
+    "WindPower.config.MediumTurbine.ShopStock": {
+      "en": "How many Medium Drum Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台中型筒式风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "Cuántos Aerogeneradores de tambor medianos tiene a la venta la tienda Muebles clásicos antes del desastre. 0 los retira de la venta. Si una tienda ya tiene más, se reduce a esta cantidad. Los aerogeneradores que ya compraste siguen siendo tuyos."
+    },
+    "WindPower.config.MediumTurbine.Enabled": {
+      "en": "Whether the Medium Drum Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买中型筒式风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "Si el Aerogenerador de tambor mediano se puede fabricar y comprar. Al principio está desactivado porque el juego ya tiene su propio Generador eólico de este tamaño. Desactivado, su receta se oculta y las tiendas dejan de venderlo. Los aerogeneradores que ya colocaste o empaquetaste siguen funcionando."
+    },
+    "WindPower.config.SmallTurbine.RatedPower": {
+      "en": "The power the Small Pole Turbine makes in full wind (100%, the wind in Severe Cold and Heavy Rain). In calmer weather it makes a share of this, and none when there's no wind. The game's Small Wind Generator makes 10 in the same wind.",
+      "zh": "小型立杆风机在满风力（100%，也就是「重度寒潮」和「暴雨」的风力）时的发电量。风小的天气只发出其中一部分，无风时不发电。游戏的「小型风力发电机」在同样的风里发 10。",
+      "text": "La electricidad que produce el Aerogenerador de poste pequeño con el viento al máximo (100%, el viento de Ola de frío intensa y Aguacero). Con un clima más tranquilo produce una parte, y nada cuando no hay viento. El Generador eólico pequeño del juego produce 10 con el mismo viento."
+    },
+    "WindPower.config.SmallTurbine.Materials": {
+      "en": "What crafting a Small Pole Turbine Package takes, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20104 Wire, 20210 Electronic Components and 20373 Stainless Steel Plate. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作小型立杆风机包裹所需的材料，写成「物品id:数量」，用逗号隔开。20004 是铁皮，20104 是铁丝，20210 是电器元件，20373 是不锈钢板。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta fabricar un Paquete de aerogenerador de poste pequeño, escrito como pares id de objeto:cantidad separados por comas. 20004 es Chapa de hierro, 20104 Alambre, 20210 Componente eléctrico y 20373 Placa de acero inoxidable. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar una lista (un objeto desconocido, un tinte o los mismos materiales que otra receta), se usa la predeterminada y LogOutput.log dice por qué."
+    },
+    "WindPower.config.SmallTurbine.Returns": {
+      "en": "What taking a Small Pole Turbine down gives back, written like Materials. Leave it blank to give back the ReturnPercent share of its materials (under Dismantle), or write none to give nothing back. A list gives back exactly those items, and they can be any items in the game. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item) gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除小型立杆风机时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料，写 none 就什么都不返还。写清单就照清单返还，可以是游戏里的任何物品。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在）会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "Lo que se devuelve al desmontar un Aerogenerador de poste pequeño, escrito como Materials. Déjalo en blanco para devolver la parte de sus materiales que indica ReturnPercent (en Dismantle), o escribe none para no devolver nada. Una lista devuelve exactamente esos objetos, y puede ser cualquier objeto del juego. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar una lista (un objeto desconocido), se devuelve la parte que indica ReturnPercent y LogOutput.log dice por qué."
+    },
+    "WindPower.config.SmallTurbine.ShopPrice": {
+      "en": "What the Classic Furniture shop asks for a Small Pole Turbine before the disaster. The Small Solar Panel costs 20 there.",
+      "zh": "灾难前「经典家具综合」商店卖小型立杆风机的价格。小型太阳能电板在那里卖 20。",
+      "text": "Lo que pide la tienda Muebles clásicos por un Aerogenerador de poste pequeño antes del desastre. El Panel solar pequeño cuesta 20 allí."
+    },
+    "WindPower.config.SmallTurbine.ShopStock": {
+      "en": "How many Small Pole Turbines the Classic Furniture shop has for sale before the disaster. 0 takes them off the shelves. A shop that already has more than this is brought down to it. Turbines you already bought stay yours.",
+      "zh": "灾难前「经典家具综合」商店有几台小型立杆风机出售。0 表示不卖。已有更多存货时会减到这个数。已经买下的不受影响。",
+      "text": "Cuántos Aerogeneradores de poste pequeños tiene a la venta la tienda Muebles clásicos antes del desastre. 0 los retira de la venta. Si una tienda ya tiene más, se reduce a esta cantidad. Los aerogeneradores que ya compraste siguen siendo tuyos."
+    },
+    "WindPower.config.SmallTurbine.Enabled": {
+      "en": "Whether the Small Pole Turbine can be crafted and bought. It's off at first because the game now has its own Wind Generator in this size. When this is off, its recipe is hidden and the shops stop selling it. Turbines you already placed or packed up keep working.",
+      "zh": "是否可以制作和购买小型立杆风机。默认关闭，因为游戏现在有同尺寸的风力发电机。关闭时，它的配方会隐藏，商店也不再出售。已经安装或打包的风机照常使用。",
+      "text": "Si el Aerogenerador de poste pequeño se puede fabricar y comprar. Al principio está desactivado porque el juego ya tiene su propio Generador eólico de este tamaño. Desactivado, su receta se oculta y las tiendas dejan de venderlo. Los aerogeneradores que ya colocaste o empaquetaste siguen funcionando."
+    },
+    "WindPower.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Wind Power, then load your save. Every turbine package in the save, whether it's in a bag, in storage or on the floor, becomes the Solar Panel Package of its size and color, and the shops stop selling the turbines. Turbines you have placed, or packed back up where they stood, are already saved as solar panels, so they need nothing. The game's Wind Generators stay, without their upgrades. Then save the game, quit, and remove WindPower.dll. LogOutput.log lists what was changed. Turning this off again does not turn the packages back.",
+      "zh": "移除风力发电模组之前请先打开此项，然后读取存档。存档里的每个风机包裹，不管在背包、储物里还是地上，都会变成同尺寸、同颜色的太阳能板包裹，商店也不再出售风机。已安装的风机，和原地打包起来的风机，本来就按太阳能板保存，不受影响。游戏的风力发电机会留下，但没有升级。然后存档、退出游戏，再删除 WindPower.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Activa esto antes de quitar Wind Power y luego carga tu partida. Cada paquete de aerogenerador de la partida guardada, esté en una mochila, en un almacenamiento o en el suelo, se convierte en el paquete de panel solar de su tamaño y color, y las tiendas dejan de vender los aerogeneradores. Los aerogeneradores que has colocado, o que has vuelto a empaquetar donde estaban, ya están guardados como paneles solares, así que no necesitan nada. Los generadores eólicos del juego se quedan, sin sus mejoras. Después guarda la partida, sal del juego y quita WindPower.dll. LogOutput.log muestra lo que se ha cambiado. Volver a desactivar esto no recupera los paquetes."
+    },
+    "WindPower.config.Weather.HeavySmog": {
+      "en": "How hard the wind blows in Heavy Smog, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. While this is 0, Power Manager's SmogOutput setting can give Heavy Smog some of Clear's wind.",
+      "zh": "「大雾霾天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。此项为 0 时，Power Manager 的「SmogOutput」设置可以让「大雾霾天」有一部分「Clear」的风力。",
+      "text": "Con qué fuerza sopla el viento con Esmog denso, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas. Mientras esto sea 0, el ajuste SmogOutput de Power Manager puede dar al Esmog denso parte del viento de Soleado."
+    },
+    "WindPower.config.Weather.ColdClear": {
+      "en": "How hard the wind blows in Frosty/Clear, Cold/Clear and Chilly/Clear, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「霜晴」「寒晴」和「凛晴」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Soleado con heladas, Soleado y frío y Soleado y gélido, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.Clear": {
+      "en": "How hard the wind blows in Clear, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「晴天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Soleado, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.Cloudy": {
+      "en": "How hard the wind blows in Cloudy, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours. Any weather a game update adds uses this too.",
+      "zh": "「阴天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。游戏更新新增的天气也使用此项。",
+      "text": "Con qué fuerza sopla el viento con Nublado, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas. Cualquier clima que añada una actualización del juego también usa este valor."
+    },
+    "WindPower.config.Weather.Rainy": {
+      "en": "How hard the wind blows in Rainy, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「雨天」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Lluvia, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.ContinuousRain": {
+      "en": "How hard the wind blows in Continuous Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「持续阴雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Lluvia persistente, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.MildCold": {
+      "en": "How hard the wind blows in Mild Cold and Mild Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「轻度寒潮」和「轻度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Ola de frío leve y Lluvia y frío leve, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.HeavyRain": {
+      "en": "How hard the wind blows in Heavy Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「暴雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Aguacero, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.ModerateCold": {
+      "en": "How hard the wind blows in Moderate Cold and Moderate Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「中度寒潮」和「中度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Ola de frío moderada y Lluvia y frío moderado, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Weather.SevereCold": {
+      "en": "How hard the wind blows in Severe Cold and Severe Cold Rain, as a percent of full wind. Only used while UseGameWind (under Wind) is off. A turbine makes its RatedPower times this. 100 is full wind, and 0 is still air, where the turbines stand still. Variation moves the wind up and down over the hours.",
+      "zh": "「重度寒潮」和「重度寒雨」的风力，按满风力的百分比计。只在 Wind 下的「UseGameWind」关闭时使用。风机的发电量为「RatedPower」乘以这个数。100 为满风力，0 为无风，风机不转。「Variation」会让风力随时间上下浮动。",
+      "text": "Con qué fuerza sopla el viento con Ola de frío intensa y Lluvia y frío intenso, en porcentaje del viento máximo. Solo se usa mientras UseGameWind (en Wind) está desactivado. Un aerogenerador produce su RatedPower multiplicado por esto. 100 es el viento máximo y 0 es aire en calma, con los aerogeneradores parados. Variation hace que el viento suba y baje con las horas."
+    },
+    "WindPower.config.Wind.Variation": {
+      "en": "How far the wind rises and falls within one weather, as a percent of that weather's average. Only used while UseGameWind is off, since the game's wind stays the same for as long as a weather lasts. The wind picks up and dies down over the hours, the same for every turbine, and over a few days it averages out to that weather's setting under Weather. 0 keeps the wind steady.",
+      "zh": "同一种天气里风力上下起伏的幅度，按该天气平均风力的百分比计。只在「UseGameWind」关闭时使用，因为游戏的风力在同一种天气里不会变。风会随时间时强时弱，所有风机都一样，几天下来平均仍是 Weather 下该天气设置的风力。0 表示风力不变。",
+      "text": "Cuánto sube y baja el viento dentro de un mismo clima, en porcentaje de la media de ese clima. Solo se usa mientras UseGameWind está desactivado, porque el viento del juego no cambia mientras dura un clima. El viento gana y pierde fuerza con las horas, igual para todos los aerogeneradores, y en unos días la media coincide con el ajuste de ese clima en Weather. 0 mantiene el viento constante."
+    },
+    "WindPower.config.Wind.UseGameWind": {
+      "en": "Turbines feel the same wind as the game's Wind Generators: still on clear days and in Heavy Smog, 50% when it's cloudy, 75% in rain and the milder cold snaps, and 100% in Severe Cold and Heavy Rain. Turn this off to set each weather's wind yourself under Weather.",
+      "zh": "风机和游戏的风力发电机吹同样的风：晴天和「大雾霾天」无风，「阴天」50%，下雨和较轻的寒潮 75%，「重度寒潮」和「暴雨」100%。关掉此项后，可以在 Weather 下自己设置每种天气的风力。",
+      "text": "Los aerogeneradores reciben el mismo viento que los Generadores eólicos del juego: nada en los días soleados y con Esmog denso, 50% cuando está nublado, 75% con lluvia y en las olas de frío más suaves, y 100% con Ola de frío intensa y Aguacero. Desactívalo para ajustar tú el viento de cada clima en Weather."
+    },
+    "WindPower.config.Wind.TerraceBonus": {
+      "en": "How much more power a turbine makes when it stands on the 2F terrace, in percent. 0 means the terrace is no different from the yard. Up to 100.",
+      "zh": "风机装在二楼露台时多发多少电，按百分比计。0 表示露台和屋外空地一样。最多 100。",
+      "text": "Cuánta electricidad de más produce un aerogenerador en la terraza de la planta alta, en porcentaje. 0 significa que la terraza es igual que el patio. Hasta 100."
+    },
+    "WindPower.Texts.Upgrades.GameMedium": {
+      "en": "Medium Wind Generator",
+      "zh": "中型风力发电机",
+      "text": "Generador eólico mediano"
+    },
+    "WindPower.Texts.Upgrades.GameSmall": {
+      "en": "Small Wind Generator",
+      "zh": "小型风力发电机",
+      "text": "Generador eólico pequeño"
+    },
+    "WindPower.Texts.Upgrades.Power": {
+      "en": "Power",
+      "zh": "发电",
+      "text": "Electricidad"
+    },
+    "WindPower.Texts.Upgrades.Level": {
+      "en": "Production level {0}",
+      "zh": "生产等级 {0}",
+      "text": "Nivel de Producción {0}"
+    },
+    "WindPower.Texts.Upgrades.Yours": {
+      "en": "Yours",
+      "zh": "你的风机",
+      "text": "Tu aerogenerador"
+    },
+    "WindPower.Texts.Upgrades.FullWind": {
+      "en": "Power in full wind",
+      "zh": "满风发电",
+      "text": "Electricidad con viento máximo"
+    },
+    "WindPower.Texts.Upgrades.Boost": {
+      "en": "Extra power",
+      "zh": "额外发电",
+      "text": "Electricidad extra"
+    },
+    "WindPower.Texts.Upgrades.Number": {
+      "en": "{0}",
+      "zh": "{0}",
+      "text": "{0}"
+    },
+    "WindPower.Texts.Upgrades.Percent": {
+      "en": "+{0}%",
+      "zh": "+{0}%",
+      "text": "+{0}%"
+    },
+    "WindPower.Texts.Upgrades.Controller": {
+      "en": "Charge Controller",
+      "zh": "充电控制器",
+      "text": "Controlador de carga"
+    },
+    "WindPower.Texts.Upgrades.ControllerText": {
+      "en": "Keeps the turbine at its best speed, so it makes more power.",
+      "zh": "让风机保持在最合适的转速，发电更多。",
+      "text": "Mantiene el aerogenerador a su mejor velocidad, así que produce más."
+    },
+    "WindPower.Texts.Upgrades.Transformer": {
+      "en": "Transformer",
+      "zh": "变压器",
+      "text": "Transformador"
+    },
+    "WindPower.Texts.Upgrades.TransformerText": {
+      "en": "Less power gets lost in the wires.",
+      "zh": "减少线路上的电力损耗。",
+      "text": "Se pierde menos electricidad en los cables."
+    },
+    "WindPower.Texts.Upgrades.Flywheel": {
+      "en": "Flywheel",
+      "zh": "飞轮",
+      "text": "Volante de inercia"
+    },
+    "WindPower.Texts.Upgrades.FlywheelText": {
+      "en": "Stores each gust and gives it back when the wind drops.",
+      "zh": "把阵风的能量存起来，风小时再放出来。",
+      "text": "Guarda la fuerza de cada ráfaga y la devuelve cuando amaina el viento."
+    },
+    "WindPower.config.Upgrades.Enabled": {
+      "en": "Adds an Upgrade button to every wind turbine, the game's Small and Medium Wind Generators too. Each has three upgrades that make it produce more power, one after the other. Turning this off takes the button away. Turbines you already upgraded keep their upgrades.",
+      "zh": "给每台风机加上「升级」按钮，游戏的「小型风力发电机」和「中型风力发电机」也有。每台可以依次升级三次，发电更多。关掉后按钮消失，已经升级的风机保留升级。",
+      "text": "Añade un botón de mejora a cada aerogenerador, también a los generadores eólicos pequeño y mediano del juego. Cada uno tiene tres mejoras, que se compran una tras otra y hacen que produzca más electricidad. Si lo desactivas, el botón desaparece. Los aerogeneradores que ya mejoraste conservan sus mejoras."
+    },
+    "WindPower.config.Upgrades.ChargeControllerPower": {
+      "en": "How much power the Charge Controller upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「充电控制器」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "Cuánta electricidad añade la mejora «Controlador de carga», en porcentaje de lo que produce el aerogenerador sin mejoras. Con 0 no añade nada."
+    },
+    "WindPower.config.SmallUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Controlador de carga», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.SmallUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Controlador de carga». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.MediumUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Controlador de carga», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.MediumUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Controlador de carga». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.LargeUpgrades.ChargeControllerMaterials": {
+      "en": "What the Charge Controller upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「充电控制器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Controlador de carga», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.LargeUpgrades.ChargeControllerLevel": {
+      "en": "The Production level the Charge Controller upgrade needs. 0 needs none.",
+      "zh": "升级「充电控制器」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Controlador de carga». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.Upgrades.TransformerPower": {
+      "en": "How much power the Transformer upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「变压器」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "Cuánta electricidad añade la mejora «Transformador», en porcentaje de lo que produce el aerogenerador sin mejoras. Con 0 no añade nada."
+    },
+    "WindPower.config.SmallUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Transformador», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.SmallUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Transformador». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.MediumUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Transformador», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.MediumUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Transformador». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.LargeUpgrades.TransformerMaterials": {
+      "en": "What the Transformer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「变压器」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Transformador», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.LargeUpgrades.TransformerLevel": {
+      "en": "The Production level the Transformer upgrade needs. 0 needs none.",
+      "zh": "升级「变压器」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Transformador». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.Upgrades.FlywheelPower": {
+      "en": "How much power the Flywheel upgrade adds, in percent of what the turbine makes with no upgrades. 0 adds nothing.",
+      "zh": "「飞轮」升级增加多少发电量，按风机未升级时发电量的百分比计。0 表示不增加。",
+      "text": "Cuánta electricidad añade la mejora «Volante de inercia», en porcentaje de lo que produce el aerogenerador sin mejoras. Con 0 no añade nada."
+    },
+    "WindPower.config.SmallUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Volante de inercia», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.SmallUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Volante de inercia». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.MediumUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Volante de inercia», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.MediumUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Volante de inercia». Con 0 no hace falta ninguno."
+    },
+    "WindPower.config.LargeUpgrades.FlywheelMaterials": {
+      "en": "What the Flywheel upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「飞轮」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta la mejora «Volante de inercia», escrito como pares id de objeto:cantidad separados por comas. Con none es gratis. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "WindPower.config.LargeUpgrades.FlywheelLevel": {
+      "en": "The Production level the Flywheel upgrade needs. 0 needs none.",
+      "zh": "升级「飞轮」需要的生产等级。0 表示没有要求。",
+      "text": "El nivel de Producción que necesita la mejora «Volante de inercia». Con 0 no hace falta ninguno."
+    }
+  }
+}

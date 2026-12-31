@@ -8,6 +8,7 @@
 - New test button in Cheat Menu: Finish all upgrades.
 - Made for Survival Log 1.3.26018.
 - Needs Exiled's Toolkit 0.53.0 or newer.
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 
 ## 0.11.2
 
