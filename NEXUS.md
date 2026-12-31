@@ -1,5 +1,5 @@
 Name: Wind Power
-Summary: Adds a Large wind turbine that makes twice the power of the game's Medium Wind Generator, day or night, plus Small and Medium ones you can turn on. They work like the game's generators: strong in rain and cold snaps, and stopped on clear days, when there's no wind. You set each one's power, materials, price and stock, and can dye them.
+Summary: Adds a Large wind turbine that makes twice the power of the game's Medium Wind Generator, day or night, plus Small and Medium ones you can turn on. Three upgrades add 45% more power, on the game's generators too. The wind is strong in rain and cold snaps, and there's none on clear days. You set the power, materials, price and stock, and can dye them.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
@@ -9,7 +9,7 @@ Wind Power adds a Large Mast Turbine to Survival Log, a bigger wind generator th
 [size=5]Main features[/size]
 [list]
 [*][b]Three turbines[/b]: the Large is on from the start. The Small and Medium are off, since the game has its own now, and the Enabled setting in their sections turns them on. The Small has three blades and a tail on a pole, and turns itself to face the wind. The Medium is an upright rotor made of two half drums, so it catches wind from any side. The Large has three blades on a tall mast, and every so often a gust comes through and swings the whole top around. Each one has its own model and icon.[/*]
-[*][b]Upgrades[/b]: click a turbine and pick Upgrade to add a Charge Controller, a Transformer and a Flywheel. Each adds 15% power, so all three make it 45% stronger, and you can see them standing at the turbine. They work on the game's Small and Medium Wind Generators too. What each one adds and costs is up to you.[/*]
+[*][b]Upgrades[/b]: click a turbine and pick Upgrade to add a Charge Controller, then a Transformer, then a Flywheel. Each adds 15% power, so all three make it 45% stronger, and you can see them standing at the turbine. They cost materials and need Production level 2, 3 and 4. Taking the turbine down gives back about half of what they cost. They work on the game's Small and Medium Wind Generators too. You can change what each one adds and costs.[/*]
 [*][b]Power day or night, when there's wind[/b]: at the default settings clear days and Heavy Smog stop them completely, and Severe Cold and Heavy Rain are the windiest, where they make 10, 20 and 40. Every weather's numbers are under Power output below.[/*]
 [*][b]Your own wind, if you want it[/b]: turn UseGameWind off to set each weather's wind yourself. The wind then also rises and falls over the hours, and the Variation setting controls how much.[/*]
 [*][b]2F terrace bonus, if you want it[/b]: the TerraceBonus setting makes a turbine on the 2F terrace make more than one in the yard. It starts at 0. The Small only fits the yard, since the terrace has no small spots.[/*]
@@ -75,7 +75,7 @@ UninstallPrep only changes the save you load while it's on, so load and save eac
 [/list]
 
 [size=5]Uninstall[/size]
-A turbine package in a bag or in storage would be lost without the mod, so first turn on [font=Courier New]UninstallPrep[/font] and load your save: every turbine package becomes the solar panel package of its size and color. Save the game, and do the same for each save you want to keep. Then quit and delete [font=Courier New]WindPower.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder.
+A turbine package in a bag or in storage would be lost without the mod, so first turn on [font=Courier New]UninstallPrep[/font] and load your save: every turbine package becomes the solar panel package of its size and color. Save the game, and do the same for each save you want to keep. Then quit and delete [font=Courier New]WindPower.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder. The game's Wind Generators stay where they are, but lose their upgrades.
 
 [size=5]Configuration[/size]
 To change settings, edit [font=Courier New]BepInEx\config\com.dev.survivallog.windpower.cfg[/font] while the game is closed, or do it in game on the Mod Manager's Mods screen (see [url=https://github.com/AnExiledDev/SurvivalLog-WindPower/blob/main/CONFIG.md]CONFIG.md[/url] for every setting). Every setting takes effect at once.
@@ -95,7 +95,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [size=5]主要功能[/size]
 [list]
 [*][b]三种风机[/b]：大型一开始就能用。小型和中型默认关闭，因为游戏现在也有了。在它们那一节打开「Enabled」就能用。小型是杆子上装着三片叶片和一个尾翼，会自己转向迎风。中型是一根竖轴配两片半圆筒，哪个方向来的风都能接住。大型是高桅杆上的三片叶片，时不时来一阵风，整个机头会跟着转过去。每种都有自己的模型和图标。[/*]
-[*][b]升级[/b]：点击风机，选「升级」，可以依次装上充电控制器、变压器和飞轮。每项多发 15% 的电，三项都装上多 45%，装好后就能在风机旁看到。游戏的小型和中型风力发电机也能升级。每项加多少、要什么材料都可以设置。[/*]
+[*][b]升级[/b]：点击风机，选「升级」，可以依次装上充电控制器、变压器和飞轮。每项多发 15% 的电，三项都装上多 45%，装好后就能在风机旁看到。升级需要材料，生产等级分别要达到 2、3 和 4。拆掉风机时，大约返还一半升级材料。游戏的小型和中型风力发电机也能升级。每项加多少、要什么材料都可以设置。[/*]
 [*][b]不分昼夜，有风就发电[/b]：默认设置下晴天和「大雾霾天」完全不转，「重度寒潮」和暴雨风最大，三种分别发 10、20 和 40。每种天气的数字见下面的「发电量」。[/*]
 [*][b]自己设置风力（可选）[/b]：关掉「UseGameWind」就能自己设置每种天气的风力。这时风还会随时间时大时小，「Variation」设置控制浮动幅度。[/*]
 [*][b]二楼露台加成（可选）[/b]：「TerraceBonus」设置能让装在二楼露台的风机比装在屋外空地的多发电，默认为 0。露台没有小型家具位，所以小型只能装在屋外空地。[/*]
@@ -160,7 +160,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-WindPower
 [/list]
 
 [size=5]卸载[/size]
-没有本模组时，背包和储物里的风机包裹会丢失，所以请先打开 [font=Courier New]UninstallPrep[/font] 并读取存档：所有风机包裹都会变成同尺寸、同颜色的太阳能板包裹。然后存档。每个想保留的存档都要这样读取一次再存档。全部做完后退出游戏，再从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]WindPower.dll[/font]。
+没有本模组时，背包和储物里的风机包裹会丢失，所以请先打开 [font=Courier New]UninstallPrep[/font] 并读取存档：所有风机包裹都会变成同尺寸、同颜色的太阳能板包裹。然后存档。每个想保留的存档都要这样读取一次再存档。全部做完后退出游戏，再从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]WindPower.dll[/font]。游戏的风力发电机会留在原处，但会失去升级。
 
 [size=5]配置[/size]
 可以在游戏内 Mod Manager 的「模组」界面修改，也可以在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.windpower.cfg[/font]。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-WindPower/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。所有设置都即时生效。
