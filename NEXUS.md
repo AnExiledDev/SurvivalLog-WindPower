@@ -1,5 +1,5 @@
 Name: Wind Power
-Summary: Adds a Large wind turbine that makes twice the power of the game's Medium Wind Generator, day or night, plus Small and Medium ones you can turn on. Three upgrades add 45% more power, on the game's generators too. The wind is strong in rain and cold snaps, and there's none on clear days. You set the power, materials, price and stock, and can dye them.
+Summary: Adds a Large wind turbine that makes twice the power of the game's Medium Wind Generator, day or night, plus Small and Medium ones you can turn on. Three upgrades add 45% more power, on the game's generators too. Wind is strong in rain and cold snaps, and there's none on clear days. You set the power, materials, price and stock, and can dye them.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
