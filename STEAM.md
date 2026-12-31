@@ -26,7 +26,7 @@ Wind Power adds a Large Mast Turbine, a bigger wind generator than the game has,
 [*][b]The game's wind:[/b] cloudy is half power, rain and milder cold snaps are three quarters, and Severe Cold and Heavy Rain are full power. You can also set each weather's wind yourself.[/*]
 [*][b]Craft or buy:[/b] the Large recipe comes with [Main Quest] Store the Electricity, and the Classic Furniture shop sells it before the disaster.[/*]
 [*][b]Dyeable:[/b] dye it in any of the game's 8 colors, or pick a dye on the recipe card.[/*]
-[*][b]Wind readout:[/b] the weather box gets a Turbine Wind line, and hovering over a turbine shows what it makes now.[/*]
+[*][b]Wind readout:[/b] the weather box gets a Turbine Wind line, and hovering over a turbine shows its power now.[/*]
 [*][b]Fully configurable:[/b] power, materials, prices, shop stock, wind, and an optional 2F terrace bonus.[/*]
 [*][b]Christmas looks:[/b] All three turbines have one. Pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, with its Christmas Furniture Skins claimed in your save.[/*]
 [*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. All but English and Chinese are machine translations. The game has no French pack, so only the mod's settings are in French.[/*]
