@@ -37,6 +37,10 @@ internal static class SavePatches
         {
             if (__0 == null) return;
 
+            // This runs for every furniture on every save, so anything that is not a turbine stops here, before the name
+            // and the rest are read.
+            if (!TurbineRows.HasTurbine(__0.AgentConfigId, __0.IsBagFurniture, __0.BagFurnitureConfigId)) return;
+
             var fields = Read(__0);
 
             if (SaveTwin.ToStock(ref fields, TurbineRows.All)) Write(__0, fields);

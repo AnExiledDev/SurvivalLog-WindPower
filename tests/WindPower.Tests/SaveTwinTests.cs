@@ -166,4 +166,44 @@ public class SaveTwinTests
         Assert.Equal(40003, save.AgentConfigId);
         Assert.Null(save.Name);
     }
+
+    // The save hook skips a save on the ids alone, so every turbine must still be found, standing or packed.
+    [Theory]
+    [InlineData("Small")]
+    [InlineData("Medium")]
+    [InlineData("Large")]
+    public void TheIdCheckFindsEveryTurbineStandingOrPacked(string size)
+    {
+        var kind = Kind(size);
+
+        Assert.True(TurbineRows.HasTurbine(kind.Ids.Furniture, false, 0));
+        Assert.True(TurbineRows.HasTurbine(7, true, kind.Ids.Furniture));
+    }
+
+    // Whatever the id check skips must be something the swap would have left alone anyway.
+    [Fact]
+    public void WhatTheIdCheckSkipsTheSwapLeavesAlone()
+    {
+        var ids = new List<int> { 0, 7, 40003 };
+
+        foreach (var kind in Kinds) ids.AddRange(new[] { kind.Ids.Furniture, kind.Stock.Furniture, kind.Ids.Item, kind.Ids.Recipe });
+
+        foreach (var agent in ids)
+            foreach (var isBag in new[] { false, true })
+                foreach (var bag in ids)
+                {
+                    if (TurbineRows.HasTurbine(agent, isBag, bag)) continue;
+
+                    var save = new SaveTwin.Fields { AgentConfigId = agent, IsBagFurniture = isBag, BagFurnitureConfigId = bag };
+
+                    Assert.False(SaveTwin.ToStock(ref save, Kinds));
+                }
+    }
+
+    // A turbine id sitting in the packed field of a save that is not packed is not a turbine.
+    [Fact]
+    public void APackedIdOnAnUnpackedSaveIsNotATurbine()
+    {
+        Assert.False(TurbineRows.HasTurbine(Kind("Small").Stock.Furniture, false, Kind("Small").Ids.Furniture));
+    }
 }

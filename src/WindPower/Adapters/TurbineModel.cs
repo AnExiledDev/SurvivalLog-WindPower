@@ -106,7 +106,16 @@ internal static class TurbineModel
     }
 
     /// <summary>The turbine a model in the world belongs to, whether it wears its normal look or a Christmas one.</summary>
-    private static Look? TurbineAt(string? path) => TurbineRows.ShownAt(path, Folder) is { } kind ? Array.Find(Looks, look => look.Kind == kind) : null;
+    /// <remarks>A plain loop: this runs on every model the game loads, and a lambda over the kind would make garbage on each call.</remarks>
+    private static Look? TurbineAt(string? path)
+    {
+        if (TurbineRows.ShownAt(path, Folder) is not { } kind) return null;
+
+        for (var i = 0; i < Looks.Length; i++)
+            if (Looks[i].Kind == kind) return Looks[i];
+
+        return null;
+    }
 
     private static bool GiveOurModel(string __0, ref GameObject __result)
     {

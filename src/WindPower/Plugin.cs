@@ -18,7 +18,7 @@ namespace WindPower;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.windpower";
-    private const string Version = "0.13.0";
+    private const string Version = "0.13.1";
 
     public override void Load()
     {
@@ -64,6 +64,9 @@ public sealed class Plugin : BasePlugin
         var hooks = new PatchKit(new Harmony(Guid), Warn);
         var iconPlaced = false;
 
+        // Made once: the icon report below runs every frame, and a new lambda there would be new garbage each frame.
+        Action<string> logIcon = message => Log.LogInfo(message);
+
         WindPatches.Apply(hooks);
         WindBoosts.OnFailed = source => Log.LogWarning($"{source}'s wind multiplier failed, so it no longer counts");
         SavePatches.Apply(hooks);
@@ -82,7 +85,7 @@ public sealed class Plugin : BasePlugin
                 TurbineIcon.Place();
             }
 
-            TurbineIcon.Report(message => Log.LogInfo(message));
+            TurbineIcon.Report(logIcon);
 
             tables.Tick(now);
             UninstallPrep.Tick(now);

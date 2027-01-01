@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1
+
+- Saving the game does less work. Wind Power now skips everything that isn't one of its turbines.
+- It also does a little less work while you play.
+
 ## 0.13.0
 
 - New: all three turbines have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.

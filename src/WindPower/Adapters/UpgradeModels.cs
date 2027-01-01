@@ -47,11 +47,19 @@ internal static class UpgradeModels
     /// The game calls this for every model it puts up. It uses models again for other pieces, so parts left from the
     /// last piece are hidden here too.
     /// </summary>
+    /// <remarks>A plain try, no lambda: this runs for every model, and a lambda over the model would make garbage each time.</remarks>
     private static void ShowParts(AgentModel __instance)
     {
         if (_hasFailed) return;
 
-        Try(() => Dress(__instance));
+        try
+        {
+            Dress(__instance);
+        }
+        catch (Exception ex)
+        {
+            Fail(ex);
+        }
     }
 
     private static void Dress(AgentModel model)
@@ -130,9 +138,14 @@ internal static class UpgradeModels
         }
         catch (Exception ex)
         {
-            if (!_hasFailed) _log($"the upgrade parts on the turbines could not be shown, the upgrades still work: {ex}");
-
-            _hasFailed = true;
+            Fail(ex);
         }
+    }
+
+    private static void Fail(Exception ex)
+    {
+        if (!_hasFailed) _log($"the upgrade parts on the turbines could not be shown, the upgrades still work: {ex}");
+
+        _hasFailed = true;
     }
 }
